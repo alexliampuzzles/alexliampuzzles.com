@@ -3854,7 +3854,7 @@ const HintEngine = (function () {
     const arr = Array.isArray(data) ? data : (data && data.puzzles);
     if (!Array.isArray(arr)) throw new Error("Invalid JSON format");
     /* A short file would silently shift or drop puzzles; refuse it instead. */
-    if (arr.length < BOOK_COUNT) throw new Error("expected " + BOOK_COUNT + " puzzles, found " + arr.length);
+    if (arr.length !== BOOK_COUNT) throw new Error("expected " + BOOK_COUNT + " puzzles, found " + arr.length);
     BOOK_CACHE[level] = arr.slice(0, BOOK_COUNT).map(e => ({
       puzzle: gridToString(e.puzzle),
       solution: gridToString(e.solution)
@@ -3967,13 +3967,31 @@ const HintEngine = (function () {
     hidePauseOverlay();
     if (timerEnabled) startTimer();
   }
+  /* A finished puzzle keeps its finishing time: switching the timer off and on,
+     or reopening the puzzle later, shows it again instead of 00:00. */
+  const finishKey = () => "sudokuTime:" + BOOK_ID + ":" + currentLevel + ":" + currentPuzzleNumber;
+  function saveFinishTime(ms) { try { localStorage.setItem(finishKey(), String(Math.round(ms))); } catch (e) {} }
+  function loadFinishTime() {
+    try { const v = localStorage.getItem(finishKey()); return v === null ? null : parseInt(v, 10); } catch (e) { return null; }
+  }
+  function clearFinishTime() { try { localStorage.removeItem(finishKey()); } catch (e) {} }
+  function showFinishTime() {
+    const t = loadFinishTime();
+    if (t !== null && isFinite(t)) timerElapsedMs = t;
+    formatTime(timerElapsedMs);
+  }
+
   function setTimerEnabled(on) {
     timerEnabled = !!on;
     timerToggle.checked = timerEnabled;
     timerContainer.style.display = timerEnabled ? "flex" : "none";
     if (!timerEnabled) {
       clearInterval(timerInterval); timerInterval = null; timerRunning = false;
-      timerElapsedMs = 0; formatTime(0); hidePauseOverlay();
+      if (!puzzleCompleted) { timerElapsedMs = 0; formatTime(0); }
+      hidePauseOverlay();
+    } else if (puzzleCompleted && currentMode !== "solution") {
+      showFinishTime();
+      syncTimerButton();
     } else resetTimer();
   }
   btnTimerPause.addEventListener("click", () => {
@@ -4287,7 +4305,7 @@ const HintEngine = (function () {
        list I can see" — not "start a fresh note containing only this digit".
        Seed from what is displayed so the toggle removes from the visible set,
        which is what the overlay leads you to expect. */
-    if (!notes.length && autoCandOn) {
+    if (!notes.length && autoCandOn && !cell.dataset.autoOff) {
       const idx = (+cell.dataset.row) * 9 + (+cell.dataset.col);
       const shown = SudokuCore.buildCandidates(readGrid())[idx];
       notes = SudokuCore.bitsOf(shown).map(String);
@@ -4349,7 +4367,9 @@ const HintEngine = (function () {
     const out = [];
     for (let i = 0; i < 81; i++) {
       const c = cellAt(i);
-      out.push(c ? (c.dataset.value || "") + "|" + (c.dataset.notes || "") : "|");
+      /* value|notes, plus "|x" when the reader emptied the cell's candidates by
+         hand. Saves made before the flag existed have two parts and still load. */
+      out.push(c ? (c.dataset.value || "") + "|" + (c.dataset.notes || "") + (c.dataset.autoOff ? "|x" : "") : "|");
     }
     return out.join(",");
   }
@@ -4362,7 +4382,8 @@ const HintEngine = (function () {
       const bits = parts[i].split("|");
       const v = (bits[0] || "").replace(/[^1-9]/g, "").slice(0, 1);
       const n = (bits[1] || "").replace(/[^1-9]/g, "");
-      delete cell.dataset.autoOff;
+      if (bits[2] === "x" && !v && !n) cell.dataset.autoOff = "1";
+      else delete cell.dataset.autoOff;
       cell.dataset.value = v;
       cell.querySelector(".cell-value").textContent = v;
       cell.classList.toggle("filled", !!v);
@@ -4393,7 +4414,9 @@ const HintEngine = (function () {
       undoStack.push(before);
       if (undoStack.length > 300) undoStack.shift();
       updateUndoButtons();
+      return true;
     }
+    return false;
   }
   function undo() {
     if (loading || currentMode === "solution" || !undoStack.length) return;
@@ -4523,6 +4546,7 @@ const HintEngine = (function () {
     setStatus("Solved. Nicely done.", "good");
     if (timerEnabled) pauseTimer(false);
     syncTimerButton();
+    if (completedByPlaying && timerEnabled) saveFinishTime(timerElapsedMs);
     if (completedByPlaying)
       track("puzzle_completed", {
         puzzle_id: currentLevel + "-" + currentPuzzleNumber, level: currentLevel,
@@ -4581,9 +4605,22 @@ const HintEngine = (function () {
     recomputeConflicts();
     updateNumberKeyStatus();
     checkCompletionAuto();
+    reopenIfUnfinished();
     refreshAutoCandidates();
     saveProgress();
     if (cell === selectedCell) updateHighlights();
+  }
+  /* Erasing or changing a digit in a finished grid makes it unfinished again:
+     the clock picks up from the finishing time and the puzzle can be completed anew. */
+  function reopenIfUnfinished() {
+    if (!puzzleCompleted || currentMode === "solution" || revealingSolution) return;
+    if (gridMatchesSolution()) return;
+    puzzleCompleted = false;
+    completedByPlaying = false;
+    clearFinishTime();
+    setStatus("");
+    syncTimerButton();
+    if (timerEnabled) startTimer();
   }
   const startedOn = new Set();
   function handleNumInput(value) {
@@ -4595,11 +4632,7 @@ const HintEngine = (function () {
       return;
     }
     const pid = currentLevel + "-" + currentPuzzleNumber;
-    if (!startedOn.has(pid)) {
-      startedOn.add(pid);
-      track("puzzle_started", { puzzle_id: pid, level: currentLevel });
-    }
-    withUndo(() => {
+    const changed = withUndo(() => {
       if (value === "clear") {
         delete selectedCell.dataset.autoOff;
         clearNotes(selectedCell);
@@ -4609,6 +4642,12 @@ const HintEngine = (function () {
       } else if (notesMode) toggleNote(selectedCell, value);
       else trySetCellValue(selectedCell, value);
     });
+    /* Counted once per puzzle per visit, and only for a real edit: a key pressed
+       on a given digit changes nothing. Restart clears it, so a replay counts again. */
+    if (changed && !startedOn.has(pid)) {
+      startedOn.add(pid);
+      track("puzzle_started", { puzzle_id: pid, level: currentLevel });
+    }
     announce(describeCell(selectedCell));
   }
   numKeys.forEach(key => {
@@ -4998,7 +5037,7 @@ const HintEngine = (function () {
   }
 
   function requestHint() {
-    if (!currentPuzzle) return;
+    if (!currentPuzzle || loading) return;
     markCompanionUsed("hint");
     /* Pressing Hint again walks the SAME hint down a level, so you never have
        to reach for "Show me exactly". But only its own hint: a hint left on
@@ -5115,7 +5154,7 @@ const HintEngine = (function () {
   };
 
   function requestHarderPattern() {
-    if (!currentPuzzle) return;
+    if (!currentPuzzle || loading) return;
     markCompanionUsed("advanced_hint");
     const grid = readGrid(), givens = readGivens();
 
@@ -5202,7 +5241,7 @@ const HintEngine = (function () {
      place anything from here. Prefers a cell the current hint already points
      at, so the reveal feels connected to the eliminations shown. */
   function revealOneDigit() {
-    if (!currentPuzzle || !Checker.has()) return;
+    if (!currentPuzzle || !Checker.has() || loading) return;
     const grid = readGrid();
     let target = -1;
     const h = currentHint;
@@ -5281,7 +5320,11 @@ const HintEngine = (function () {
   }
 
   function checkGrid() {
-    if (!currentPuzzle) return;
+    if (!currentPuzzle || loading) return;
+    if (currentMode === "solution") {
+      setStatus("This is the solution, so there is nothing to check. Press Solve Puzzle to check your own grid.", "good");
+      return;
+    }
     markCompanionUsed("check_grid");
     clearHint();
     /* Clears any stale red, then re-flags genuine rule breaches. */
@@ -5406,24 +5449,36 @@ const HintEngine = (function () {
     boardEl.setAttribute("aria-busy", loading ? "true" : "false");
   }
 
-  async function loadPuzzleByNumber(n, mode) {
+  /* `level` is the level being opened. currentLevel only changes once that
+     level's file has arrived, so a failed or slow load can never leave the old
+     grid on screen while saves go to the new level's key. */
+  async function loadPuzzleByNumber(n, mode, level) {
     const requestId = ++loadRequestId;
     setLoading(true);
-    try { await loadPuzzleInner(n, mode, requestId); }
+    try { await loadPuzzleInner(n, mode, requestId, level || currentLevel); }
     finally { if (requestId === loadRequestId) setLoading(false); }
   }
 
-  async function loadPuzzleInner(n, mode, requestId) {
-    const level = currentLevel;
+  function syncLevelButtons() {
+    levelButtons.forEach(x => x.classList.toggle("active", x.dataset.level === currentLevel));
+  }
+
+  async function loadPuzzleInner(n, mode, requestId, level) {
     let list;
     try {
       list = await ensureBookLoaded(level);
     } catch (err) {
       if (requestId !== loadRequestId) return;
-      setStatus("Could not load the puzzle file (" + BOOK_FILES[level] + ": " + err.message + ").", "bad");
+      /* Roll the controls back to the puzzle that is still on screen. */
+      syncLevelButtons();
+      selectEl.value = String(currentPuzzleNumber);
+      setStatus("Could not load the puzzle file (" + BOOK_FILES[level] + ": " + err.message +
+                "). You are still on " + levelLabel(currentLevel) + " #" + currentPuzzleNumber + ".", "bad");
       return;
     }
-    if (requestId !== loadRequestId || level !== currentLevel) return;
+    if (requestId !== loadRequestId) return;
+    currentLevel = level;
+    syncLevelButtons();
     n = Math.min(BOOK_COUNT, Math.max(1, n));
     currentPuzzleNumber = n;
     updatePuzzleDisplay(n);
@@ -5453,17 +5508,19 @@ const HintEngine = (function () {
     }
     updateUndoButtons();
     if (timerEnabled) resetTimer();
+    if (puzzleCompleted && mode !== "solution") showFinishTime();
     syncTimerButton();
   }
 
   levelButtons.forEach(b => b.addEventListener("click", async () => {
-    if (currentLevel === b.dataset.level) return;
-    currentLevel = b.dataset.level;
+    if (currentLevel === b.dataset.level || loading) return;
+    /* Highlight the tapped level while it loads; loadPuzzleInner confirms it on
+       success or rolls it back on failure. */
     levelButtons.forEach(x => x.classList.toggle("active", x === b));
     /* setQueryParams reads currentPuzzleNumber, which loadPuzzleByNumber sets.
        Writing the URL first left a stale n= behind, so a bookmarked or shared
        link pointed at the previous puzzle. */
-    await loadPuzzleByNumber(parseInt(selectEl.value, 10), currentMode);
+    await loadPuzzleByNumber(parseInt(selectEl.value, 10), currentMode, b.dataset.level);
     setQueryParams();
   }));
 
@@ -5492,10 +5549,12 @@ const HintEngine = (function () {
   /* The only genuinely destructive action on the page, so it is the only one
      that asks. Solve Puzzle and Show Solution no longer throw work away. */
   if (btnRestart) btnRestart.addEventListener("click", async () => {
-    if (!currentPuzzle) return;
+    if (!currentPuzzle || loading) return;
     if (boardHasWork() &&
         !window.confirm("Clear everything you have entered on this puzzle and start it again?")) return;
     clearProgress();
+    clearFinishTime();
+    startedOn.delete(currentLevel + "-" + currentPuzzleNumber);
     undoStack.length = 0;
     track("puzzle_restarted", { puzzle_id: currentLevel + "-" + currentPuzzleNumber, level: currentLevel });
     currentMode = "play";
