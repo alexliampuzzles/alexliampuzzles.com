@@ -1966,6 +1966,15 @@
 
     .hint-more .btn { font-size: 0.82rem; padding: 0.35rem 0.8rem; }
 
+    /* Phones: the hint card sits below the board and pad, so offer a way back. */
+    #btn-hint-grid { display: none; }
+    @media (max-width: 880px) { #btn-hint-grid { display: inline-flex; } }
+
+    /* While another puzzle file is loading the board is frozen, so nothing typed
+       can be saved against the wrong puzzle. */
+    .board.is-loading { opacity: 0.55; pointer-events: none; }
+    .timer-pause:disabled { opacity: 0.45; cursor: default; }
+
     .hint-chain {
       margin: 0.5rem 0 0;
       padding-left: 1.1rem;
@@ -2461,6 +2470,7 @@
             <div class="hint-more">
               <button id="btn-hint-more" class="btn btn-outline" type="button">Tell me more</button>
               <button id="btn-hint-close" class="btn btn-outline" type="button">Dismiss</button>
+              <button id="btn-hint-grid" class="btn btn-outline" type="button">Back to grid</button>
             </div>
           </div>
 
@@ -3843,6 +3853,8 @@ const HintEngine = (function () {
     const data = await resp.json();
     const arr = Array.isArray(data) ? data : (data && data.puzzles);
     if (!Array.isArray(arr)) throw new Error("Invalid JSON format");
+    /* A short file would silently shift or drop puzzles; refuse it instead. */
+    if (arr.length < BOOK_COUNT) throw new Error("expected " + BOOK_COUNT + " puzzles, found " + arr.length);
     BOOK_CACHE[level] = arr.slice(0, BOOK_COUNT).map(e => ({
       puzzle: gridToString(e.puzzle),
       solution: gridToString(e.solution)
@@ -3921,8 +3933,15 @@ const HintEngine = (function () {
   function tickTimer() { if (timerRunning) { timerElapsedMs = performance.now() - timerStartMs; formatTime(timerElapsedMs); } }
   function hidePauseOverlay() { if (boardOverlay) boardOverlay.style.display = "none"; }
   function showPauseOverlay() { if (boardOverlay) boardOverlay.style.display = "flex"; }
+  /* The clock only runs while there is something left to solve. */
+  function timerAllowed() { return timerEnabled && !puzzleCompleted && currentMode !== "solution"; }
+  function syncTimerButton() {
+    const frozen = puzzleCompleted || currentMode === "solution";
+    btnTimerPause.disabled = frozen;
+    if (frozen) btnTimerPause.textContent = "Pause";
+  }
   function startTimer() {
-    if (!timerEnabled) return;
+    if (!timerAllowed()) return;
     timerRunning = true;
     timerStartMs = performance.now() - timerElapsedMs;
     clearInterval(timerInterval);
@@ -3940,9 +3959,13 @@ const HintEngine = (function () {
     if (showOverlay) showPauseOverlay();
   }
   function resetTimer() {
+    /* Always stop whatever was running first: the next puzzle may be finished
+       already, or be shown as a solution, and then the clock must stay at zero. */
+    clearInterval(timerInterval); timerInterval = null; timerRunning = false;
     timerElapsedMs = 0; formatTime(0);
+    btnTimerPause.textContent = "Pause";
+    hidePauseOverlay();
     if (timerEnabled) startTimer();
-    else { clearInterval(timerInterval); timerInterval = null; timerRunning = false; }
   }
   function setTimerEnabled(on) {
     timerEnabled = !!on;
@@ -3954,7 +3977,7 @@ const HintEngine = (function () {
     } else resetTimer();
   }
   btnTimerPause.addEventListener("click", () => {
-    if (!timerEnabled) return;
+    if (!timerEnabled || puzzleCompleted || currentMode === "solution") return;
     if (timerRunning) pauseTimer(true); else startTimer();
   });
   if (btnResumeBig) btnResumeBig.addEventListener("click", () => { hidePauseOverlay(); if (timerEnabled) startTimer(); });
@@ -4209,8 +4232,9 @@ const HintEngine = (function () {
     const cand = SudokuCore.buildCandidates(grid);
     for (let i = 0; i < 81; i++) {
       const cell = cellAt(i);
-      // Filled cells and cells the reader has pencilled themselves are skipped.
-      if (grid[i] || (cell.dataset.notes && cell.dataset.notes.length)) {
+      // Filled cells, cells the reader has pencilled, and cells the reader has
+      // emptied of candidates by hand are skipped.
+      if (grid[i] || (cell.dataset.notes && cell.dataset.notes.length) || cell.dataset.autoOff) {
         clearAutoCell(cell);
         if (!grid[i] && !(cell.dataset.notes && cell.dataset.notes.length))
           cell.classList.add("empty");
@@ -4272,6 +4296,10 @@ const HintEngine = (function () {
     if (i >= 0) notes.splice(i, 1); else notes.push(value);
     notes.sort();
     cell.dataset.notes = notes.join("");
+    /* Removing the last mark by hand means "nothing here", not "show the computed
+       candidates again". Erase on the cell brings the overlay back. */
+    if (notes.length) delete cell.dataset.autoOff;
+    else if (autoCandOn) cell.dataset.autoOff = "1";
     if (notes.length) syncNotesView(cell, notes);
     else { clearNotes(cell); if (!cell.dataset.value) cell.classList.add("empty"); }
     refreshCellLabel(cell);
@@ -4334,6 +4362,7 @@ const HintEngine = (function () {
       const bits = parts[i].split("|");
       const v = (bits[0] || "").replace(/[^1-9]/g, "").slice(0, 1);
       const n = (bits[1] || "").replace(/[^1-9]/g, "");
+      delete cell.dataset.autoOff;
       cell.dataset.value = v;
       cell.querySelector(".cell-value").textContent = v;
       cell.classList.toggle("filled", !!v);
@@ -4367,7 +4396,7 @@ const HintEngine = (function () {
     }
   }
   function undo() {
-    if (!undoStack.length) return;
+    if (loading || currentMode === "solution" || !undoStack.length) return;
     const wasCompleted = puzzleCompleted;
     applySnapshot(undoStack.pop());
     /* Stepping back off a finished grid has to un-finish it. Without this the
@@ -4379,6 +4408,7 @@ const HintEngine = (function () {
     if (!nowComplete) completedByPlaying = false;
     if (wasCompleted && !nowComplete) {
       setStatus("");
+      syncTimerButton();
       if (timerEnabled && !timerRunning) startTimer();
     }
     updateUndoButtons();
@@ -4395,7 +4425,7 @@ const HintEngine = (function () {
   const progressKey = () =>
     "sudokuProgress:" + BOOK_ID + ":" + currentLevel + ":" + currentPuzzleNumber;
   function saveProgress() {
-    if (revealingSolution || currentMode === "solution" || !currentPuzzle) return;
+    if (loading || revealingSolution || currentMode === "solution" || !currentPuzzle) return;
     try { localStorage.setItem(progressKey(), snapshot()); } catch (e) { /* private mode */ }
   }
   function loadProgress() {
@@ -4475,9 +4505,16 @@ const HintEngine = (function () {
       const v = getCellValue(c);
       if (v >= "1" && v <= "9") counts[v] = (counts[v] || 0) + 1;
     });
+    /* Nine copies that break a rule are not a finished digit. Rules only, never
+       the answer key, so the tick gives nothing away. */
+    const clash = new Set();
+    if (boardEl.children.length === 81) {
+      const g = readGrid();
+      Validator.findDuplicates(g).forEach(i => clash.add(String(g[i])));
+    }
     for (let d = 1; d <= 9; d++) {
       const k = digitKeyMap[String(d)];
-      if (k) k.classList.toggle("completed", (counts[String(d)] || 0) >= 9);
+      if (k) k.classList.toggle("completed", (counts[String(d)] || 0) >= 9 && !clash.has(String(d)));
     }
   }
   function showCompletionMessage() {
@@ -4485,6 +4522,12 @@ const HintEngine = (function () {
     puzzleCompleted = true;
     setStatus("Solved. Nicely done.", "good");
     if (timerEnabled) pauseTimer(false);
+    syncTimerButton();
+    if (completedByPlaying)
+      track("puzzle_completed", {
+        puzzle_id: currentLevel + "-" + currentPuzzleNumber, level: currentLevel,
+        seconds: timerEnabled ? Math.round(timerElapsedMs / 1000) : undefined
+      });
   }
 
   function gridMatchesSolution() {
@@ -4519,6 +4562,7 @@ const HintEngine = (function () {
     const v = cell.querySelector(".cell-value");
     cell.dataset.value = value || "";
     if (value) {
+      delete cell.dataset.autoOff;
       clearNotes(cell); v.textContent = value;
       cell.classList.add("filled"); cell.classList.remove("empty");
     } else {
@@ -4541,10 +4585,23 @@ const HintEngine = (function () {
     saveProgress();
     if (cell === selectedCell) updateHighlights();
   }
+  const startedOn = new Set();
   function handleNumInput(value) {
-    if (!selectedCell) return;
+    if (!selectedCell || loading) return;
+    /* The solution is for looking at. Editing it would look like progress but
+       is never saved, so say how to get back to the reader's own grid. */
+    if (currentMode === "solution") {
+      setStatus("This is the solution. Press Solve Puzzle to go back to your own grid.", "good");
+      return;
+    }
+    const pid = currentLevel + "-" + currentPuzzleNumber;
+    if (!startedOn.has(pid)) {
+      startedOn.add(pid);
+      track("puzzle_started", { puzzle_id: pid, level: currentLevel });
+    }
     withUndo(() => {
       if (value === "clear") {
+        delete selectedCell.dataset.autoOff;
         clearNotes(selectedCell);
         setCellValue(selectedCell, "");
         selectedCell.classList.add("empty");
@@ -4635,6 +4692,7 @@ const HintEngine = (function () {
     completedByPlaying = false;
     setStatus("Solution shown.", "good");
     if (timerEnabled) pauseTimer(false);
+    syncTimerButton();
   }
 
   /* =====================================================================
@@ -4660,6 +4718,11 @@ const HintEngine = (function () {
     if (selectedCell) updateHighlights();
   }
   btnHintClose.addEventListener("click", clearHint);
+  const btnHintGrid = document.getElementById("btn-hint-grid");
+  if (btnHintGrid) btnHintGrid.addEventListener("click", () => {
+    const target = (selectedCell && selectedCell.scrollIntoView) ? selectedCell : boardEl;
+    target.scrollIntoView({ block: "center", behavior: "smooth" });
+  });
 
   function paintHint(h, level) {
     clearHintHighlights();
@@ -4998,6 +5061,7 @@ const HintEngine = (function () {
     }
 
     setStatus("");
+    track("hint_requested", { puzzle_id: currentLevel + "-" + currentPuzzleNumber, level: currentLevel, technique: h.tech });
     currentHint = h;
     hintLevel = 1;
     /* Some positions are solvable only via a chain, which this tier won't show.
@@ -5112,6 +5176,7 @@ const HintEngine = (function () {
     const pick = least[Math.floor(Math.random() * least.length)];
     patternShown[pick.tech] = (patternShown[pick.tech] || 0) + 1;
     lastPattern = pick.tech;
+    track("advanced_hint_requested", { puzzle_id: currentLevel + "-" + currentPuzzleNumber, level: currentLevel, technique: pick.tech });
 
     const h = HintEngine.getHint(grid, { only: pick.index, cand: advCand });
     if (h.tech === "Solved" || h.tech === "Stuck") {
@@ -5331,15 +5396,31 @@ const HintEngine = (function () {
      the newer one. */
   let loadRequestId = 0;
 
+  /* currentLevel switches before the new file arrives. Anything typed on the old
+     board in that gap would be saved under the NEW puzzle's key and then loaded
+     onto it, so input, undo and saving all wait until the load has finished. */
+  let loading = false;
+  function setLoading(on) {
+    loading = !!on;
+    boardEl.classList.toggle("is-loading", loading);
+    boardEl.setAttribute("aria-busy", loading ? "true" : "false");
+  }
+
   async function loadPuzzleByNumber(n, mode) {
     const requestId = ++loadRequestId;
+    setLoading(true);
+    try { await loadPuzzleInner(n, mode, requestId); }
+    finally { if (requestId === loadRequestId) setLoading(false); }
+  }
+
+  async function loadPuzzleInner(n, mode, requestId) {
     const level = currentLevel;
     let list;
     try {
       list = await ensureBookLoaded(level);
     } catch (err) {
       if (requestId !== loadRequestId) return;
-      setStatus("Could not load the puzzle file (" + BOOK_FILES[level] + ").", "bad");
+      setStatus("Could not load the puzzle file (" + BOOK_FILES[level] + ": " + err.message + ").", "bad");
       return;
     }
     if (requestId !== loadRequestId || level !== currentLevel) return;
@@ -5360,9 +5441,19 @@ const HintEngine = (function () {
        solution and back. Nothing is written to storage while the solution is
        on screen, so looking never overwrites solving. */
     if (mode === "solution") { showSolution(); markCompanionUsed("solution"); }
-    else loadProgress();
+    else {
+      loadProgress();
+      /* A saved grid that is already complete reopens as finished, not as a
+         live puzzle with the clock running. */
+      if (gridMatchesSolution()) {
+        puzzleCompleted = true;
+        completedByPlaying = true;
+        setStatus("Already solved. Press Restart to play it again.", "good");
+      }
+    }
     updateUndoButtons();
     if (timerEnabled) resetTimer();
+    syncTimerButton();
   }
 
   levelButtons.forEach(b => b.addEventListener("click", async () => {
@@ -5406,6 +5497,7 @@ const HintEngine = (function () {
         !window.confirm("Clear everything you have entered on this puzzle and start it again?")) return;
     clearProgress();
     undoStack.length = 0;
+    track("puzzle_restarted", { puzzle_id: currentLevel + "-" + currentPuzzleNumber, level: currentLevel });
     currentMode = "play";
     btnPlay.classList.add("btn-solution-active");
     btnShowSolution.classList.remove("btn-solution-active");
