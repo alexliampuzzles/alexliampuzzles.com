@@ -1,21 +1,20 @@
-
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <title>Redirecting…</title>
-
-  <!-- Instant redirect -->
-  <meta http-equiv="refresh" content="0; url=/books/sudoku_1800v2">
-
-  <!-- Canonical / fallback -->
-  <link rel="canonical" href="/books/sudoku_1800v2">
+  <link rel="canonical" href="https://www.alexliampuzzles.com/books/sudoku_1800v2/">
   <script>
-    window.location.replace("/books/sudoku_1800v2");
+    /* Keep ?level=…&n=… from the book's QR code. */
+    window.location.replace("/books/sudoku_1800v2/" + window.location.search + window.location.hash);
   </script>
+  <noscript><meta http-equiv="refresh" content="0; url=/books/sudoku_1800v2/"></noscript>
 </head>
 <body>
-  <p>Redirecting to the Sudoku 1800 v2 page…</p>
-  <p>If you are not redirected, <a href="/books/sudoku_1800v2">click here</a>.</p>
+  <p>Redirecting to the 1800 Sudoku companion page…</p>
+  <p>If you are not redirected, <a id="go" href="/books/sudoku_1800v2/">click here</a>.</p>
+  <script>
+    document.getElementById("go").href = "/books/sudoku_1800v2/" + window.location.search + window.location.hash;
+  </script>
 </body>
 </html>
