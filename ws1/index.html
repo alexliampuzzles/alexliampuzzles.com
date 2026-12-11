@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8" />
   <title>Redirecting…</title>
-
-  <!-- Instant redirect -->
-  <meta http-equiv="refresh" content="0; url=/books/ws12000">
-
-  <!-- Canonical / fallback -->
-  <link rel="canonical" href="/books/ws12000">
+  <link rel="canonical" href="https://www.alexliampuzzles.com/books/ws12000/">
   <script>
-    window.location.replace("/books/ws12000");
+    /* Keep ?level=…&n=… from the book's QR code. */
+    window.location.replace("/books/ws12000/" + window.location.search + window.location.hash);
   </script>
+  <noscript><meta http-equiv="refresh" content="0; url=/books/ws12000/"></noscript>
 </head>
 <body>
-  <p>Redirecting to the word search 12000</p>
-  <p>If you are not redirected, <a href="/books/ws12000">click here</a>.</p>
+  <p>Redirecting to the 1200 Word Search companion page…</p>
+  <p>If you are not redirected, <a id="go" href="/books/ws12000/">click here</a>.</p>
+  <script>
+    document.getElementById("go").href = "/books/ws12000/" + window.location.search + window.location.hash;
+  </script>
 </body>
 </html>
