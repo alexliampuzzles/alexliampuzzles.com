@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LVF4WGKHE0"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LVF4WGKHE0');
+  </script>
+
+  <meta charset="UTF-8">
+  <title>300 Word Search Puzzles &ndash; Play Online, Hints &amp; Solutions | Official Companion Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Official companion page for the 300 Word Search Puzzles book by Alex Liam. Play any puzzle from the book online, get step-by-step hints for a single word, reveal one puzzle's solution or download all solutions as a PDF.">
+  <meta property="og:title" content="300 Word Search Puzzles &ndash; Official Companion Page">
+  <meta property="og:description" content="Play, get hints and check solutions for all 300 puzzles from the book.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.alexliampuzzles.com/ws1/">
+  <meta property="og:image" content="https://www.alexliampuzzles.com/assets/social-onlineplay-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://www.alexliampuzzles.com/ws1/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Game",
+    "name": "300 Word Search Puzzles – Companion Player",
+    "description": "Play, get hints and view solutions for the 300 Classic, Challenging and Expert word search puzzles from the book.",
+    "genre": "Puzzle",
+    "applicationCategory": "Game",
+    "operatingSystem": "All",
+    "url": "https://www.alexliampuzzles.com/ws1/"
+  }
+  </script>
+
+  <style>
+    :root {
+      --accent: #f97316;
+      --accent-soft: rgba(249, 115, 22, 0.12);
+      --accent-strong: rgba(249, 115, 22, 0.18);
+      --accent-glow: 0 4px 10px rgba(249, 115, 22, 0.20);
+      --text: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(148, 163, 184, 0.35);
+      --btn-bg: #111827;
+      --btn-hover: #1f2933;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.9);
+      --board-bg: #0f172a;
+      --letter: #e5e7eb;
+      --bg-light-1: #f5f7fc;
+      --bg-light-2: #eef1f8;
+      --bg-light-3: #e7ebf5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      display: flex; justify-content: center;
+      padding: 1.25rem 1.25rem 0;
+      color: var(--text);
+      background: radial-gradient(circle at top left, #111827 0, #020617 38%, #020617 100%);
+      overflow-x: hidden;
+    }
+    body.theme-light {
+      color: #111827;
+      background: linear-gradient(180deg, var(--bg-light-1) 0%, var(--bg-light-2) 45%, var(--bg-light-3) 100%);
+      --text: #111827; --text-muted: #6b7280; --btn-bg: #ffffff; --btn-hover: #f3f4f6;
+      --shadow-soft: 0 18px 35px rgba(15, 23, 42, 0.12);
+      --board-bg: #ffffff; --letter: #111827;
+    }
+    .page-shell { max-width: 1100px; width: 100%; margin: auto; display: grid; grid-template-rows: auto 1fr auto; gap: 1.8rem; }
+
+    /* ---------- Header (same as the rest of the site) ---------- */
+    header { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0 1.75rem; color: var(--text-muted); font-size: 0.9rem; }
+    .brand { display: flex; align-items: center; gap: 0.8rem; text-decoration: none; }
+    .logo-img { height: 36px; width: auto; display: block; }
+    .brand-text { display: flex; flex-direction: column; gap: 0.1rem; }
+    .brand-title { font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; font-size: 1.14rem; color: #e5e7eb; }
+    body.theme-light .brand-title { color: #111827; }
+    .brand-sub { font-size: 0.9rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+    .header-right { display: flex; align-items: center; gap: 1.2rem; }
+    .nav-links { display: flex; gap: 1.5rem; font-size: 0.95rem; align-items: center; }
+    .nav-item { position: relative; }
+    .nav-link { text-decoration: none; color: var(--accent); font-weight: 600; }
+    .nav-link:hover { opacity: 0.85; }
+    .dropdown-menu { position: absolute; top: 110%; left: 0; min-width: 190px; background: rgba(15, 23, 42, 0.97); border: 1px solid rgba(148, 163, 184, 0.55); border-radius: 0.75rem; padding: 0.4rem 0; display: none; flex-direction: column; z-index: 50; box-shadow: 0 18px 30px rgba(0, 0, 0, 0.35); }
+    .dropdown-menu.show { display: flex; }
+    .dropdown-menu a { display: block; text-decoration: none; padding: 0.55rem 0.9rem; font-size: 0.85rem; color: #e5e7eb; }
+    .dropdown-menu a:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+    .dropdown-menu hr { border: none; margin: 0.4rem 0; height: 1px; background: rgba(148, 163, 184, 0.3); }
+    body.theme-light .dropdown-menu { background: #ffffff; border-color: rgba(148, 163, 184, 0.5); }
+    body.theme-light .dropdown-menu a { color: #111827; }
+    body.theme-light .dropdown-menu a:hover { background: #f3f4f6; }
+    .btn-theme { border-radius: 999px; border: 1px solid rgba(148, 163, 184, 0.6); background: rgba(15, 23, 42, 0.95); color: #e5e7eb; font-size: 0.78rem; padding: 0.25rem 0.75rem; cursor: pointer; letter-spacing: 0.08em; text-transform: uppercase; }
+    body.theme-light .btn-theme { background: #ffffff; color: #111827; border-color: rgba(148, 163, 184, 0.7); }
+
+    /* ---------- Layout ---------- */
+    main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); gap: 1.8rem; align-items: flex-start; }
+    @media (max-width: 900px) { main { grid-template-columns: minmax(0, 1fr); } }
+    .board-card, .side-card {
+      background: radial-gradient(circle at top left, #111827 0, #020617 55%);
+      border-radius: 1.4rem; border: 1px solid rgba(148, 163, 184, 0.45);
+      box-shadow: var(--shadow-soft); padding: 1.4rem 1.5rem 1.5rem; position: relative;
+    }
+    body.theme-dark .side-card { background: linear-gradient(145deg, #0f172a 0%, #0b1220 100%); }
+    body.theme-light .board-card, body.theme-light .side-card { background: #ffffff; border-color: rgba(148, 163, 184, 0.45); box-shadow: 0 18px 35px rgba(15, 23, 42, 0.10); }
+    .side-column { display: flex; flex-direction: column; gap: 1.2rem; }
+    .side-heading { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.4rem; letter-spacing: 0.04em; }
+    .side-sub { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 0.9rem; line-height: 1.45; }
+    body.theme-light .side-card .side-sub, body.theme-light .side-card .feature-list li, body.theme-light .legend { color: #334155; }
+    .side-section-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted); margin: 0.4rem 0 0.5rem; font-weight: 700; }
+    .feature-list { list-style: none; display: grid; gap: 0.45rem; font-size: 0.95rem; margin-bottom: 0.6rem; }
+    .feature-list li { display: flex; align-items: flex-start; gap: 0.5rem; line-height: 1.4; }
+    .feature-list li > span:last-child { flex: 1 1 auto; min-width: 0; }
+    .feature-bullet { flex: 0 0 7px; margin-top: 0.45em; width: 7px; height: 7px; border-radius: 999px; background: linear-gradient(135deg, #f97316, #facc15); }
+    .legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem 1rem; font-size: 0.9rem; color: var(--text-muted); }
+    .key { font-weight: 600; color: var(--text); }
+    .side-card a.text-link { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .side-card a.text-link:hover { text-decoration: underline; }
+    .link-list { display: grid; gap: 0.55rem; font-size: 0.95rem; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      border-radius: 999px; border: 1px solid rgba(148, 163, 184, 0.6); background: rgba(15, 23, 42, 0.95); color: #e5e7eb;
+      font: inherit; font-size: 0.8rem; padding: 0.4rem 0.85rem; cursor: pointer; display: inline-flex; align-items: center;
+      justify-content: center; gap: 0.4rem; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+    }
+    .btn:hover { background: #111827; border-color: #e5e7eb; }
+    body.theme-light .btn { background: #ffffff; color: #111827; border-color: rgba(148, 163, 184, 0.7); }
+    body.theme-light .btn:hover { background: #f3f4f6; border-color: rgba(55, 65, 81, 0.7); }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.45; cursor: default; }
+    .btn-primary, body.theme-light .btn-primary { background: linear-gradient(135deg, #f97316, #fb923c); color: #111827; border-color: transparent; box-shadow: var(--accent-glow); font-weight: 700; }
+    .btn-primary:hover, body.theme-light .btn-primary:hover { background: linear-gradient(135deg, #fb923c, #fdba74); border-color: transparent; }
+    .btn.tone-go { border-color: rgba(34, 197, 94, 0.8); }
+    .btn.tone-alert { border-color: rgba(239, 68, 68, 0.75); }
+    .btn.armed { background: rgba(239, 68, 68, 0.18); }
+    body.theme-light .btn.armed { background: #fee2e2; }
+    .btn-wide { width: 100%; font-weight: 700; }
+
+    /* ---------- Control deck ---------- */
+    .deck { display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 0.9rem; }
+    .deck-row { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+    .deck-row.split { justify-content: space-between; }
+    .deck-row.centre { justify-content: center; }
+    .board-title { font-size: 1.15rem; font-weight: 600; letter-spacing: 0.03em; }
+    .level-switch { display: inline-flex; gap: 0.2rem; padding: 0.2rem; border: 1px solid var(--border-subtle); border-radius: 999px; background: var(--btn-bg); }
+    .level-switch button { appearance: none; border: 0; background: transparent; color: var(--text-muted); font: inherit; font-size: 0.85rem; font-weight: 500; padding: 0.35rem 0.85rem; border-radius: 999px; cursor: pointer; }
+    .level-switch button:hover { color: var(--text); }
+    .level-switch button.active { background: var(--accent-strong); color: var(--accent); }
+    .framed-display { padding: 0.35rem 0.85rem; border-radius: 999px; border: 1px solid rgba(148, 163, 184, 0.6); background: rgba(15, 23, 42, 0.9); font-weight: 700; letter-spacing: 0.03em; }
+    body.theme-light .framed-display { background: #ffffff; color: #111827; }
+    .puzzle-nav { display: grid; grid-template-columns: auto 1fr auto auto; gap: 0.5rem; align-items: stretch; }
+    .puzzle-label { display: flex; flex-direction: column; justify-content: center; min-width: 0; border-radius: 1rem; padding: 0.35rem 0.9rem; }
+    .puzzle-label .num { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 1.05rem; }
+    .puzzle-label .theme { font-weight: 600; font-size: 0.92rem; color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-arrow { padding: 0.35rem 0.75rem; font-size: 1rem; }
+    select#puzzle-select { font: inherit; font-size: 0.9rem; border-radius: 999px; padding: 0.35rem 0.6rem; border: 1px solid rgba(148, 163, 184, 0.6); background: #0f172a; color: #e5e7eb; }
+    body.theme-light select#puzzle-select { background: #ffffff; color: #111827; }
+    .page-mates { font-size: 0.88rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+    .page-mates button { appearance: none; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 700; cursor: pointer; padding: 0.1rem 0.2rem; border-radius: 6px; }
+    .page-mates button.current { color: var(--text); background: var(--accent-strong); cursor: default; }
+    .helper-pill { cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; color: var(--text-muted); padding: 0.2rem 0.75rem; border-radius: 999px; border: 1px solid rgba(148, 163, 184, 0.6); background: rgba(15, 23, 42, 0.9); }
+    body.theme-light .helper-pill { background: #f9fafb; color: #4b5563; }
+    .helper-pill input { appearance: none; width: 14px; height: 14px; border-radius: 999px; border: 1px solid rgba(148, 163, 184, 0.8); position: relative; }
+    .helper-pill input:checked::after { content: ""; position: absolute; inset: 2px; border-radius: 999px; background: linear-gradient(135deg, #f97316, #facc15); }
+    .timer-container { display: none; align-items: center; gap: 0.6rem; padding: 0.18rem 0.7rem; border-radius: 999px; border: 1px solid rgba(148, 163, 184, 0.6); background: rgba(15, 23, 42, 0.95); }
+    body.theme-light .timer-container { background: #f9fafb; }
+    .timer-container.on { display: inline-flex; }
+    .timer-time { font-weight: 600; font-size: 1rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; min-width: 5ch; text-align: center; }
+    .timer-pause { border-radius: 999px; border: 1px solid rgba(148, 163, 184, 0.6); background: transparent; color: inherit; font-size: 0.72rem; padding: 0.15rem 0.6rem; cursor: pointer; text-transform: uppercase; letter-spacing: 0.08em; }
+    .progress { display: flex; align-items: center; gap: 0.6rem; font-size: 0.9rem; color: var(--text-muted); }
+    .progress-bar { flex: 1; height: 6px; border-radius: 999px; background: var(--border-subtle); overflow: hidden; min-width: 80px; }
+    .progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, #f97316, #facc15); transition: width 0.3s ease; }
+
+    /* ---------- Board ---------- */
+    .board-wrapper { position: relative; border-radius: 1.1rem; padding: 0.6rem; background: var(--board-bg); border: 1px solid rgba(148, 163, 184, 0.35); }
+    #board { display: block; width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; }
+    #board text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 0.58px; font-weight: 600; fill: var(--letter); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+    #board .cap { fill: none; stroke-linecap: round; stroke-width: 0.78; }
+    #board .cap.found { stroke-opacity: 0.38; }
+    body.theme-light #board .cap.found { stroke-opacity: 0.32; }
+    #board .cap.hinted { stroke-opacity: 0.30; }
+    #board .ring { fill: none; stroke-linecap: round; stroke-width: 0.07; }
+    #board .cap.sel { stroke: var(--accent); stroke-opacity: 0.45; }
+    #board .cap.bad { stroke: #ef4444; stroke-opacity: 0.45; }
+    #board .area { fill: rgba(249, 115, 22, 0.16); stroke: var(--accent); stroke-width: 0.06; stroke-dasharray: 0.2 0.12; }
+    #board .first { fill: rgba(249, 115, 22, 0.45); }
+    #board .arrow { stroke: var(--accent); stroke-width: 0.09; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    #board .tapstart { fill: rgba(249, 115, 22, 0.35); }
+    #board .soln { fill: none; stroke: #ef4444; stroke-width: 0.06; stroke-linecap: round; }
+    .board-overlay { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 0.9rem; border-radius: 1.1rem; background: var(--board-bg); z-index: 3; }
+    .board-overlay.show { display: flex; }
+    .overlay-title { font-size: 1.4rem; font-weight: 700; letter-spacing: 0.05em; }
+    .done-banner { display: none; margin-top: 0.8rem; padding: 0.75rem 1rem; border-radius: 1rem; border: 1px solid rgba(34, 197, 94, 0.6); background: rgba(34, 197, 94, 0.12); align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; }
+    .done-banner.show { display: flex; }
+    .solution-banner { display: none; margin-top: 0.8rem; padding: 0.6rem 1rem; border-radius: 1rem; border: 1px solid rgba(239, 68, 68, 0.6); background: rgba(239, 68, 68, 0.10); align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; font-size: 0.92rem; }
+    .solution-banner.show { display: flex; }
+
+    /* ---------- Word list ---------- */
+    .words { margin-top: 0.9rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.15rem 0.6rem; }
+    @media (max-width: 560px) { .words { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .word { appearance: none; border: 0; background: none; color: var(--text); font: inherit; font-size: 0.86rem; font-weight: 500; letter-spacing: 0.03em; text-align: left; padding: 0.22rem 0.35rem; border-radius: 6px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 0.3rem; }
+    .word:hover { background: var(--accent-soft); }
+    .word.found { color: var(--text-muted); text-decoration: line-through; text-decoration-thickness: 2px; }
+    .word.hinted::after { content: "\2731"; font-size: 0.7rem; color: var(--accent); text-decoration: none; }
+    .word.target { background: var(--accent-strong); outline: 1px solid var(--accent); }
+    .word .swatch { flex: 0 0 auto; width: 8px; height: 8px; border-radius: 999px; background: transparent; }
+    .tool-row { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; margin-top: 0.9rem; }
+
+    /* ---------- Hint panel ---------- */
+    .hint-panel { margin-top: 0.6rem; border-radius: 1rem; border: 1px solid var(--border-subtle); padding: 0.8rem 0.9rem; background: var(--accent-soft); display: none; }
+    .hint-panel.show { display: block; }
+    .hint-word { font-weight: 700; letter-spacing: 0.05em; margin-bottom: 0.3rem; }
+    .hint-steps { display: flex; gap: 0.3rem; margin-bottom: 0.45rem; }
+    .hint-steps span { flex: 1; height: 4px; border-radius: 999px; background: var(--border-subtle); }
+    .hint-steps span.on { background: var(--accent); }
+    .hint-body { font-size: 0.93rem; line-height: 1.45; }
+    .hint-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem; }
+    .status-line { min-height: 1.3em; font-size: 0.9rem; color: var(--text-muted); margin-top: 0.6rem; }
+
+    footer { margin-top: 0.5rem; font-size: 0.78rem; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-top: 1px solid rgba(148, 163, 184, 0.3); padding: 0.8rem 0 1.6rem; }
+    footer a { color: #60a5fa; text-decoration: none; }
+    .footer-note { text-align: right; max-width: 34rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    @media (max-width: 700px) {
+      header { flex-direction: column; align-items: flex-start; gap: 0.9rem; }
+      .header-right { width: 100%; justify-content: space-between; }
+      .nav-links { gap: 1rem; flex-wrap: wrap; }
+      footer { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+      .footer-note { text-align: left; }
+    }
+    @media (max-width: 520px) {
+      body { padding: 0.75rem 0.5rem 0; }
+      .board-card { padding: 1rem 0.6rem 1rem; border-radius: 1.1rem; }
+      .side-card { padding: 1.1rem 1rem; }
+      .board-wrapper { padding: 0.2rem; border-radius: 0.8rem; }
+      .nav-links { font-size: 0.82rem; }
+      .level-switch button { padding: 0.3rem 0.6rem; font-size: 0.8rem; }
+      .puzzle-nav { grid-template-columns: auto 1fr auto; }
+      .puzzle-nav select { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body class="theme-dark">
+<div class="page-shell">
+  <header>
+    <a class="brand" href="/">
+      <img src="/assets/MyLogo.png" alt="Alex Liam Puzzles Logo" class="logo-img" onerror="this.style.display='none'">
+      <div class="brand-text">
+        <div class="brand-title">Alex Liam Puzzles</div>
+        <div class="brand-sub">Relaxing logic puzzles</div>
+      </div>
+    </a>
+    <div class="header-right">
+      <nav class="nav-links">
+        <div class="nav-item"><a class="nav-link" href="/">Home</a></div>
+        <div class="nav-item dropdown">
+          <a href="#" class="nav-link" id="header-printables-toggle" aria-haspopup="true" aria-expanded="false">Printables ▾</a>
+          <div class="dropdown-menu" id="header-printables-menu" role="menu" aria-label="Printables">
+            <a href="/printables/wordsearch.html">Word Search Printables</a>
+            <a href="/printables/easy-sudoku.html">Sudoku Printables</a>
+            <hr>
+            <a href="/bonus/" role="menuitem">Bonus Puzzles</a>
+          </div>
+        </div>
+        <div class="nav-item"><a class="nav-link" href="/sudoku/play/">Play Sudoku</a></div>
+        <div class="nav-item"><a class="nav-link" href="/catalogue/">My Books</a></div>
+      </nav>
+      <button id="theme-toggle" class="btn-theme" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="board-card" aria-label="Puzzle">
+      <div class="deck">
+        <div class="deck-row split">
+          <h1 class="board-title">300 Word Search Puzzles</h1>
+          <div class="level-switch" role="group" aria-label="Book section">
+            <button type="button" data-level="classic">Classic</button>
+            <button type="button" data-level="challenging">Challenging</button>
+            <button type="button" data-level="expert">Expert</button>
+          </div>
+        </div>
+
+        <div class="puzzle-nav">
+          <button id="btn-prev" class="btn nav-arrow" type="button" aria-label="Previous puzzle">&#8249;</button>
+          <div class="framed-display puzzle-label">
+            <span class="num">Puzzle <span id="pz-num">1</span> <span style="opacity:.6;font-weight:500">/ 300</span></span>
+            <span class="theme" id="pz-theme">&nbsp;</span>
+          </div>
+          <button id="btn-next" class="btn nav-arrow" type="button" aria-label="Next puzzle">&#8250;</button>
+          <select id="puzzle-select" aria-label="Choose puzzle number"></select>
+        </div>
+
+        <div class="deck-row split">
+          <div class="page-mates" id="page-mates"></div>
+          <div class="deck-row">
+            <label class="helper-pill"><input type="checkbox" id="toggle-timer"><span>Timer</span></label>
+            <div id="timer-container" class="timer-container">
+              <span id="timer-time" class="timer-time">00:00</span>
+              <button id="btn-timer-pause" class="timer-pause" type="button">Pause</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress"><span id="progress-text">0 / 40 found</span><div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div></div>
+      </div>
+
+      <div class="board-wrapper">
+        <svg id="board" viewBox="0 0 17 17" role="img" aria-label="Word search grid. Drag across a word, or tap its first and last letter."></svg>
+        <div id="board-overlay" class="board-overlay">
+          <div class="overlay-title" id="overlay-title">Paused</div>
+          <button id="btn-resume" class="btn btn-primary" type="button">Resume</button>
+        </div>
+      </div>
+
+      <div id="solution-banner" class="solution-banner">
+        <span>Showing the solution. Words you hadn&rsquo;t found yet are outlined in red. Your progress is kept.</span>
+        <button id="btn-hide-solution" class="btn" type="button">Back to my puzzle</button>
+      </div>
+      <div id="done-banner" class="done-banner">
+        <span id="done-text"><b>Puzzle complete!</b></span>
+        <button id="btn-done-next" class="btn btn-primary" type="button">Next puzzle &#8250;</button>
+      </div>
+
+      <div id="words" class="words" aria-label="Word list"></div>
+
+      <div class="tool-row">
+        <button id="btn-hint" class="btn tone-go" type="button">Hint</button>
+        <button id="btn-solution" class="btn tone-alert" type="button">Show solution</button>
+        <button id="btn-restart" class="btn" type="button">Restart</button>
+      </div>
+      <div id="status-line" class="status-line" aria-live="polite"></div>
+      <div id="hint-panel" class="hint-panel" aria-live="polite">
+        <div class="hint-word" id="hint-word"></div>
+        <div class="hint-steps"><span></span><span></span><span></span></div>
+        <div class="hint-body" id="hint-body"></div>
+        <div class="hint-actions">
+          <button id="btn-hint-more" class="btn tone-go" type="button">Next step</button>
+          <button id="btn-hint-close" class="btn" type="button">Close</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="side-column">
+      <aside class="side-card">
+        <h2 class="side-heading">Stuck? Get a hint</h2>
+        <p class="side-sub">
+          Tap a word in the list under the grid, then press <b>Hint</b>. Each press gives a little more, and only for that word:
+          first the area to search, then the first letter and direction, and finally the word itself.
+          Press <b>Hint</b> without choosing a word and one is picked for you.
+        </p>
+      </aside>
+
+      <aside class="side-card" aria-labelledby="pdf-heading">
+        <h2 id="pdf-heading" class="side-heading">Download the solutions</h2>
+        <p class="side-sub">All 300 solutions in one printable PDF, numbered exactly as in the book, with every word outlined.</p>
+        <a class="btn btn-wide js-pdf" href="/ws1/pdf/Book1_All_300_solutions.pdf" target="_blank" rel="noopener" download>Download all solutions (PDF)</a>
+        <p class="side-sub" style="margin:0.65rem 0 0;font-size:0.88rem;">Best for printing, or for checking many puzzles at once. For a single puzzle, use <b>Show solution</b>.</p>
+      </aside>
+
+      <aside class="side-card">
+        <h2 class="side-heading">How to play</h2>
+        <ul class="feature-list">
+          <li><span class="feature-bullet"></span><span>Pick <b>Classic</b>, <b>Challenging</b> or <b>Expert</b>, or choose the puzzle number from the book.</span></li>
+          <li><span class="feature-bullet"></span><span><b>Drag</b> across a word to circle it, or <b>tap</b> its first letter and then its last.</span></li>
+          <li><span class="feature-bullet"></span><span>Words run in any straight line: across, down, diagonally and backwards.</span></li>
+          <li><span class="feature-bullet"></span><span>Entries with two or three words, like <b>ICE CAP</b>, are written without the space in the grid.</span></li>
+          <li><span class="feature-bullet"></span><span>A <b>&#10033;</b> next to a word means a hint showed it. Your progress is saved in this browser, so you can come back later.</span></li>
+        </ul>
+        <div class="side-section-title">Keyboard</div>
+        <div class="legend">
+          <div><span class="key">H</span> &ndash; hint</div>
+          <div><span class="key">P</span> &ndash; pause timer</div>
+          <div><span class="key">&larr; &rarr;</span> &ndash; previous / next</div>
+          <div><span class="key">Esc</span> &ndash; cancel selection</div>
+        </div>
+      </aside>
+
+      <aside class="side-card">
+        <h2 class="side-heading">More puzzles</h2>
+        <div class="link-list">
+          <a class="text-link" href="/bonus/">Free bonus puzzles &rsaquo;</a>
+          <a class="text-link" href="/printables/wordsearch.html">Free word search printables &rsaquo;</a>
+          <a class="text-link" href="/catalogue/">More books by Alex Liam &rsaquo;</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <span>&copy; <span id="year"></span> Alex Liam Puzzles</span>
+    <span class="footer-note">This page is new. If something doesn&rsquo;t work, please
+      <a href="mailto:contact@alexliampuzzles.com?subject=Word%20search%20companion%20feedback">email me</a>.</span>
+  </footer>
+</div>
+
+
+<script>
+(function () {
+  "use strict";
+  const N = 17, TOTAL = 300, PER = 100;
+  const SECTIONS = [
+    { key: "classic", label: "Classic", first: 1 },
+    { key: "challenging", label: "Challenging", first: 101 },
+    { key: "expert", label: "Expert", first: 201 }
+  ];
+  /* Book layout: puzzles start on page 3, two per page. Used for the "on this page" pair. */
+  const FIRST_PUZZLE_PAGE = 3;
+  /* Data files live next to this page. On the live site use an absolute path so the
+     page also works when opened as /ws1 without the trailing slash. */
+  const BASE = (/alexliampuzzles\.com$/.test(location.hostname)) ? "/ws1/" : "";
+  const STORE = "ws1:";
+  const COLORS = ["#f97316", "#22c55e", "#3b82f6", "#a855f7", "#ec4899", "#14b8a6", "#eab308", "#ef4444"];
+  const DIRS = { "0,1": "left to right", "0,-1": "right to left (backwards)", "1,0": "downwards", "-1,0": "upwards",
+    "1,1": "diagonally down and to the right", "-1,-1": "diagonally up and to the left",
+    "1,-1": "diagonally down and to the left", "-1,1": "diagonally up and to the right" };
+  const ARROWS = { "0,1": "→", "0,-1": "←", "1,0": "↓", "-1,0": "↑", "1,1": "↘", "-1,-1": "↖", "1,-1": "↙", "-1,1": "↗" };
+
+  const $ = id => document.getElementById(id);
+  const svg = $("board"), wordsEl = $("words");
+  const NS = "http://www.w3.org/2000/svg";
+
+  function track(name, params) { try { if (typeof gtag === "function") gtag("event", name, params || {}); } catch (e) {} }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+  /* ---------- Theme (shares the site's saved choice) ---------- */
+  const themeBtn = $("theme-toggle");
+  function applyTheme(t) {
+    document.body.classList.remove("theme-dark", "theme-light");
+    document.body.classList.add("theme-" + t);
+    themeBtn.textContent = t === "dark" ? "🌙 Dark" : "☀ Light";
+  }
+  applyTheme(lsGet("sudokuTheme") || ((window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches) ? "light" : "dark"));
+  themeBtn.addEventListener("click", () => {
+    const next = document.body.classList.contains("theme-dark") ? "light" : "dark";
+    applyTheme(next); lsSet("sudokuTheme", next);
+  });
+  $("year").textContent = new Date().getFullYear();
+  const ddT = $("header-printables-toggle"), ddM = $("header-printables-menu");
+  ddT.addEventListener("click", e => { e.preventDefault(); ddM.classList.toggle("show"); });
+  document.addEventListener("click", e => { if (!ddT.contains(e.target) && !ddM.contains(e.target)) ddM.classList.remove("show"); });
+
+  /* ---------- Data loading ---------- */
+  window.WS1 = window.WS1 || {};
+  const pending = {};
+  function sectionOf(n) { return SECTIONS[Math.min(2, Math.floor((n - 1) / PER))]; }
+  function loadSection(key) {
+    if (window.WS1[key]) return Promise.resolve(window.WS1[key]);
+    if (pending[key]) return pending[key];
+    pending[key] = new Promise((res, rej) => {
+      const s = document.createElement("script");
+      s.src = BASE + "data/" + key + ".js?v=1";
+      s.onload = () => window.WS1[key] ? res(window.WS1[key]) : rej(new Error("empty"));
+      s.onerror = () => { delete pending[key]; rej(new Error("load failed")); };
+      document.head.appendChild(s);
+    });
+    return pending[key];
+  }
+
+  /* ---------- State ---------- */
+  let P = null;            // current puzzle {n, t, g, w:[[joined, display|0, r, c, dr, dc], ...]}
+  let st = null;           // saved state {f:{idx:colorIdx}, h:{idx:step}, ms, done}
+  let target = -1;         // word chosen for hints
+  let showSolution = false;
+  let sel = null;          // {r0,c0,r1,c1,dragging}
+  let tapStart = null;
+  let badFlash = null;
+
+  function key(n) { return STORE + "p" + n; }
+  function loadState(n) {
+    let s = null;
+    try { s = JSON.parse(lsGet(key(n)) || "null"); } catch (e) {}
+    return s && s.f ? s : { f: {}, h: {}, ms: 0, done: false };
+  }
+  function save() { if (P) lsSet(key(P.n), JSON.stringify(st)); }
+  function foundCount() { return Object.keys(st.f).length; }
+  function display(w) { return w[1] || w[0]; }
+  function cellsOf(w) { const a = []; for (let i = 0; i < w[0].length; i++) a.push([w[2] + i * w[4], w[3] + i * w[5]]); return a; }
+
+  /* ---------- Drawing ---------- */
+  function el(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    (parent || svg).appendChild(e); return e;
+  }
+  let layerCaps, layerHint, layerSel, layerText;
+  function buildBoard() {
+    svg.innerHTML = "";
+    layerHint = el("g", {}); layerCaps = el("g", {}); layerSel = el("g", {}); layerText = el("g", {});
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+      const t = el("text", { x: c + 0.5, y: r + 0.53 }, layerText);
+      t.textContent = P.g[r * N + c];
+    }
+  }
+  function capsule(r0, c0, r1, c1, cls, color, parent) {
+    const a = el("line", { x1: c0 + 0.5, y1: r0 + 0.5, x2: c1 + 0.5, y2: r1 + 0.5, "class": "cap " + cls }, parent);
+    if (color) a.setAttribute("stroke", color);
+    return a;
+  }
+  function drawCaps() {
+    layerCaps.innerHTML = "";
+    P.w.forEach((w, i) => {
+      const r1 = w[2] + (w[0].length - 1) * w[4], c1 = w[3] + (w[0].length - 1) * w[5];
+      if (i in st.f) {
+        const hinted = st.h[i] >= 3;
+        const col = COLORS[st.f[i] % COLORS.length];
+        capsule(w[2], w[3], r1, c1, hinted ? "hinted" : "found", col, layerCaps);
+        if (hinted) rails(w[2], w[3], r1, c1, "#f97316", "0.18 0.12");
+      } else if (showSolution) {
+        rails(w[2], w[3], r1, c1, "#ef4444", null);
+      }
+    });
+  }
+  /* Outline capsule: a rounded rectangle along the word, like the printed solutions. */
+  function rails(r0, c0, r1, c1, color, dash) {
+    const x0 = c0 + 0.5, y0 = r0 + 0.5, x1 = c1 + 0.5, y1 = r1 + 0.5;
+    const len = Math.hypot(x1 - x0, y1 - y0), ang = Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI;
+    const h = 0.38;
+    const rect = el("rect", { x: -h, y: -h, width: len + 2 * h, height: 2 * h, rx: h, ry: h,
+      transform: "translate(" + x0 + " " + y0 + ") rotate(" + ang + ")",
+      fill: "none", stroke: color, "stroke-width": dash ? 0.07 : 0.055, "stroke-opacity": dash ? 1 : 0.8 }, layerCaps);
+    if (dash) rect.setAttribute("stroke-dasharray", dash);
+  }
+  function drawSel() {
+    layerSel.innerHTML = "";
+    if (tapStart && !sel) el("rect", { x: tapStart[1] + 0.1, y: tapStart[0] + 0.1, width: 0.8, height: 0.8, rx: 0.4, "class": "tapstart" }, layerSel);
+    if (sel) capsule(sel.r0, sel.c0, sel.r1, sel.c1, "sel", null, layerSel);
+    if (badFlash) capsule(badFlash[0], badFlash[1], badFlash[2], badFlash[3], "bad", null, layerSel);
+  }
+  function drawHint() {
+    layerHint.innerHTML = "";
+    if (target < 0 || showSolution || (target in st.f)) return;
+    const step = st.h[target] || 0, w = P.w[target];
+    if (step >= 1) {
+      const a = hintArea(target);
+      el("rect", { x: a.c + 0.04, y: a.r + 0.04, width: 4.92, height: 4.92, rx: 0.3, "class": "area" }, layerHint);
+    }
+    if (step >= 2) {
+      el("rect", { x: w[3] + 0.08, y: w[2] + 0.08, width: 0.84, height: 0.84, rx: 0.42, "class": "first" }, layerHint);
+      const x = w[3] + 0.5, y = w[2] + 0.5, dx = w[5], dy = w[4], m = Math.hypot(dx, dy);
+      const ux = dx / m, uy = dy / m, s = 0.55, e = 1.55;
+      const ax = x + ux * e, ay = y + uy * e;
+      el("path", { d: "M" + (x + ux * s) + " " + (y + uy * s) + " L" + ax + " " + ay +
+        " M" + (ax - ux * 0.3 - uy * 0.22) + " " + (ay - uy * 0.3 + ux * 0.22) + " L" + ax + " " + ay +
+        " L" + (ax - ux * 0.3 + uy * 0.22) + " " + (ay - uy * 0.3 - ux * 0.22), "class": "arrow" }, layerHint);
+    }
+  }
+  /* A 5x5 window that contains the word's first letter. The offset is fixed per word,
+     so the first letter is not always in the middle and the area doesn't move between visits. */
+  function hintArea(i) {
+    const w = P.w[i];
+    let h = 0; for (const ch of (P.n + w[0])) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    const or = h % 5, oc = (h >>> 3) % 5;
+    const r = Math.max(0, Math.min(N - 5, w[2] - or)), c = Math.max(0, Math.min(N - 5, w[3] - oc));
+    return { r, c };
+  }
+  function drawAll() { drawCaps(); drawHint(); drawSel(); }
+
+  /* ---------- Word list ---------- */
+  function buildWords() {
+    wordsEl.innerHTML = "";
+    P.w.forEach((w, i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "word"; b.dataset.i = i;
+      const sw = document.createElement("span"); sw.className = "swatch";
+      b.appendChild(sw); b.appendChild(document.createTextNode(display(w)));
+      b.addEventListener("click", () => chooseTarget(i));
+      wordsEl.appendChild(b);
+    });
+    refreshWords();
+  }
+  function refreshWords() {
+    wordsEl.querySelectorAll(".word").forEach(b => {
+      const i = +b.dataset.i, f = i in st.f;
+      b.classList.toggle("found", f);
+      b.classList.toggle("hinted", f && st.h[i] >= 3);
+      b.classList.toggle("target", i === target && !f);
+      b.firstChild.style.background = f ? COLORS[st.f[i] % COLORS.length] : "transparent";
+      b.setAttribute("aria-label", display(P.w[i]) + (f ? ", found" : ""));
+    });
+    const n = foundCount();
+    $("progress-text").textContent = n + " / " + P.w.length + " found";
+    $("progress-fill").style.width = (100 * n / P.w.length) + "%";
+  }
+
+  /* ---------- Selecting ---------- */
+  function cellAt(ev) {
+    const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+    const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    return [Math.max(0, Math.min(N - 1, Math.floor(p.y))), Math.max(0, Math.min(N - 1, Math.floor(p.x)))];
+  }
+  /* Snap the end point to the nearest of the 8 directions and keep it on the grid. */
+  function snap(r0, c0, r, c) {
+    const dr = r - r0, dc = c - c0;
+    if (!dr && !dc) return [r0, c0];
+    const ang = Math.atan2(dr, dc), oct = Math.round(ang / (Math.PI / 4));
+    const ur = Math.round(Math.sin(oct * Math.PI / 4)), uc = Math.round(Math.cos(oct * Math.PI / 4));
+    let len = Math.max(Math.abs(dr), Math.abs(dc));
+    if (ur && uc) len = Math.round((Math.abs(dr) + Math.abs(dc)) / 2);
+    while (len > 0) {
+      const er = r0 + ur * len, ec = c0 + uc * len;
+      if (er >= 0 && er < N && ec >= 0 && ec < N) return [er, ec];
+      len--;
+    }
+    return [r0, c0];
+  }
+  function blocked() { return !P || showSolution || paused; }
+
+  let downAt = null, moved = false;
+  svg.addEventListener("pointerdown", ev => {
+    if (blocked()) return;
+    ev.preventDefault();
+    svg.setPointerCapture(ev.pointerId);
+    const [r, c] = cellAt(ev);
+    downAt = [r, c]; moved = false;
+    sel = { r0: r, c0: c, r1: r, c1: c };
+    startTimerIfNeeded();
+    drawSel();
+  });
+  svg.addEventListener("pointermove", ev => {
+    if (!sel || !downAt) return;
+    const [r, c] = cellAt(ev);
+    const [er, ec] = snap(sel.r0, sel.c0, r, c);
+    if (er !== sel.r1 || ec !== sel.c1) { sel.r1 = er; sel.c1 = ec; moved = true; drawSel(); }
+  });
+  function endPointer() {
+    if (!sel || !downAt) return;
+    const s = sel; sel = null; downAt = null;
+    if (!moved || (s.r0 === s.r1 && s.c0 === s.c1)) {
+      // Tap: first tap marks the start, second tap the end.
+      if (tapStart && !(tapStart[0] === s.r0 && tapStart[1] === s.c0)) {
+        const [er, ec] = snap(tapStart[0], tapStart[1], s.r0, s.c0);
+        const ts = tapStart; tapStart = null;
+        tryWord(ts[0], ts[1], er, ec);
+      } else {
+        tapStart = tapStart ? null : [s.r0, s.c0];
+        drawSel();
+      }
+      return;
+    }
+    tapStart = null;
+    tryWord(s.r0, s.c0, s.r1, s.c1);
+  }
+  svg.addEventListener("pointerup", endPointer);
+  svg.addEventListener("pointercancel", () => { sel = null; downAt = null; drawSel(); });
+
+  function tryWord(r0, c0, r1, c1) {
+    let hit = -1;
+    P.w.forEach((w, i) => {
+      if (hit >= 0) return;
+      const er = w[2] + (w[0].length - 1) * w[4], ec = w[3] + (w[0].length - 1) * w[5];
+      if ((w[2] === r0 && w[3] === c0 && er === r1 && ec === c1) || (w[2] === r1 && w[3] === c1 && er === r0 && ec === c0)) hit = i;
+    });
+    if (hit >= 0 && !(hit in st.f)) {
+      markFound(hit, false);
+      status("Found " + display(P.w[hit]) + "!");
+    } else if (hit >= 0) {
+      status(display(P.w[hit]) + " is already found.");
+      drawSel();
+    } else {
+      badFlash = [r0, c0, r1, c1]; drawSel();
+      setTimeout(() => { badFlash = null; drawSel(); }, 450);
+      const letters = lineLetters(r0, c0, r1, c1);
+      if (letters.length > 1) status(letters + " isn’t in the list.");
+    }
+  }
+  function lineLetters(r0, c0, r1, c1) {
+    const n = Math.max(Math.abs(r1 - r0), Math.abs(c1 - c0)), dr = Math.sign(r1 - r0), dc = Math.sign(c1 - c0);
+    let s = ""; for (let i = 0; i <= n; i++) s += P.g[(r0 + i * dr) * N + (c0 + i * dc)];
+    return s;
+  }
+  function markFound(i, byHint) {
+    st.f[i] = foundCount();
+    if (byHint) st.h[i] = 3;
+    if (target === i) { target = -1; hideHintPanel(); }
+    if (foundCount() === P.w.length && !st.done) {
+      st.done = true; st.ms = elapsed(); stopTimer();
+      track("puzzle_complete", { puzzle: P.n, hints: hintsUsed() });
+      const opt = selectEl.querySelector('option[value="' + P.n + '"]'); if (opt) opt.textContent = "Puzzle " + P.n + "  \u2713";
+    }
+    save(); refreshWords(); drawAll(); refreshDone();
+  }
+  function hintsUsed() { return Object.keys(st.h).filter(k => st.h[k] > 0).length; }
+  function status(t) { $("status-line").textContent = t; }
+
+  /* ---------- Hints ---------- */
+  function chooseTarget(i) {
+    if (showSolution || (i in st.f)) return;
+    target = (target === i) ? -1 : i;
+    refreshWords(); drawHint();
+    if (target >= 0) showHintPanel(); else hideHintPanel();
+  }
+  function pickTarget() {
+    const open = P.w.map((w, i) => i).filter(i => !(i in st.f));
+    if (!open.length) return -1;
+    const started = open.filter(i => st.h[i] > 0);
+    if (started.length) return started[0];
+    return open[Math.floor(Math.random() * open.length)];
+  }
+  function hint() {
+    if (!P || showSolution || st.done) return;
+    if (target < 0 || (target in st.f)) { target = pickTarget(); if (target < 0) return; }
+    const step = Math.min(3, (st.h[target] || 0) + 1);
+    st.h[target] = step;
+    markUsed("hint");
+    if (step === 3) {
+      const i = target;
+      showHintPanel(true);
+      markFound(i, true);
+      status(display(P.w[i]) + " is outlined for you.");
+    } else {
+      save(); refreshWords(); drawHint(); showHintPanel();
+    }
+  }
+  function showHintPanel(final) {
+    const i = target; if (i < 0) return;
+    const w = P.w[i], step = st.h[i] || 0, d = w[4] + "," + w[5];
+    $("hint-panel").classList.add("show");
+    $("hint-word").textContent = display(w) + (w[1] ? "  (" + w[0] + " in the grid)" : "");
+    $("hint-panel").querySelectorAll(".hint-steps span").forEach((s, k) => s.classList.toggle("on", k < step));
+    let body;
+    if (step === 0) body = "Press <b>Hint</b> or <b>Next step</b> to see which part of the grid to search.";
+    else if (step === 1) body = "The first letter, <b>" + w[0][0] + "</b>, is inside the highlighted 5&times;5 area.";
+    else if (step === 2) body = "It starts at the highlighted <b>" + w[0][0] + "</b> and runs " + DIRS[d] + " " + ARROWS[d] + ".";
+    else body = "Here it is, outlined on the grid.";
+    $("hint-body").innerHTML = body;
+    $("btn-hint-more").style.display = step >= 3 ? "none" : "";
+    if (final) { $("btn-hint-more").style.display = "none"; }
+  }
+  function hideHintPanel() { $("hint-panel").classList.remove("show"); }
+  $("btn-hint").addEventListener("click", hint);
+  $("btn-hint-more").addEventListener("click", hint);
+  $("btn-hint-close").addEventListener("click", () => { target = -1; hideHintPanel(); refreshWords(); drawHint(); });
+
+  /* One companion_used event per puzzle per visit. */
+  const usedOn = new Set();
+  function markUsed(action) {
+    if (usedOn.has(P.n)) return; usedOn.add(P.n);
+    track("companion_used", { puzzle_id: P.n, level: sectionOf(P.n).key, action });
+  }
+
+  /* ---------- Solution ---------- */
+  let armTimer = null;
+  $("btn-solution").addEventListener("click", () => {
+    const b = $("btn-solution");
+    if (showSolution) { setSolution(false); return; }
+    if (!b.classList.contains("armed")) {
+      b.classList.add("armed"); b.textContent = "Sure? Tap again";
+      clearTimeout(armTimer);
+      armTimer = setTimeout(() => { b.classList.remove("armed"); b.textContent = "Show solution"; }, 3000);
+      return;
+    }
+    clearTimeout(armTimer); b.classList.remove("armed");
+    setSolution(true); markUsed("solution");
+  });
+  $("btn-hide-solution").addEventListener("click", () => setSolution(false));
+  function setSolution(on) {
+    showSolution = on; tapStart = null; sel = null;
+    $("btn-solution").textContent = on ? "Hide solution" : "Show solution";
+    $("solution-banner").classList.toggle("show", on);
+    if (on) hideHintPanel();
+    setUrl(); drawAll();
+  }
+
+  /* ---------- Restart ---------- */
+  let armRestart = null;
+  $("btn-restart").addEventListener("click", () => {
+    const b = $("btn-restart");
+    if (!b.classList.contains("armed")) {
+      b.classList.add("armed"); b.textContent = "Clear progress?";
+      clearTimeout(armRestart);
+      armRestart = setTimeout(() => { b.classList.remove("armed"); b.textContent = "Restart"; }, 3000);
+      return;
+    }
+    clearTimeout(armRestart); b.classList.remove("armed"); b.textContent = "Restart";
+    lsDel(key(P.n)); st = loadState(P.n);
+    const opt = selectEl.querySelector('option[value="' + P.n + '"]'); if (opt) opt.textContent = "Puzzle " + P.n; target = -1; hideHintPanel();
+    stopTimer(); timerBase = 0; renderTime();
+    setSolution(false); refreshWords(); drawAll(); refreshDone(); status("Puzzle restarted.");
+  });
+
+  /* ---------- Timer ---------- */
+  let timerOn = lsGet(STORE + "timer") === "1", running = false, startedAt = 0, timerBase = 0, paused = false, tick = null;
+  $("toggle-timer").checked = timerOn;
+  function elapsed() { return timerBase + (running ? Date.now() - startedAt : 0); }
+  function fmt(ms) { const s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60;
+    return (h ? h + ":" + String(m).padStart(2, "0") : String(m).padStart(2, "0")) + ":" + String(x).padStart(2, "0"); }
+  function renderTime() { $("timer-time").textContent = fmt(elapsed()); }
+  function startTimerIfNeeded() {
+    if (running || st.done || paused) return;
+    running = true; startedAt = Date.now();
+    clearInterval(tick); tick = setInterval(() => { renderTime(); if (Math.floor(elapsed() / 1000) % 10 === 0) { st.ms = elapsed(); save(); } }, 1000);
+  }
+  function stopTimer() {
+    if (running) { timerBase = elapsed(); running = false; }
+    clearInterval(tick); tick = null;
+    if (st) { st.ms = st.done ? st.ms : timerBase; save(); }
+    renderTime();
+  }
+  function setPaused(on) {
+    if (on === paused) return;
+    if (on) { if (!timerOn || st.done) return; stopTimer(); paused = true; }
+    else { paused = false; startTimerIfNeeded(); }
+    $("board-overlay").classList.toggle("show", paused);
+    $("btn-timer-pause").textContent = paused ? "Resume" : "Pause";
+  }
+  function refreshTimerUI() { $("timer-container").classList.toggle("on", timerOn); renderTime(); }
+  $("toggle-timer").addEventListener("change", e => { timerOn = e.target.checked; lsSet(STORE + "timer", timerOn ? "1" : "0"); if (!timerOn) setPaused(false); refreshTimerUI(); });
+  $("btn-timer-pause").addEventListener("click", () => setPaused(!paused));
+  $("btn-resume").addEventListener("click", () => setPaused(false));
+  document.addEventListener("visibilitychange", () => { if (document.hidden) { if (running) { stopTimer(); } } });
+
+  function refreshDone() {
+    const d = st.done;
+    $("done-banner").classList.toggle("show", d);
+    if (d) {
+      const h = hintsUsed();
+      $("done-text").innerHTML = "<b>Puzzle " + P.n + " complete!</b> " +
+        (st.ms ? "Time " + fmt(st.ms) + ". " : "") + (h ? h + (h === 1 ? " hint" : " hints") + " used." : "No hints used.");
+      $("btn-done-next").style.display = P.n < TOTAL ? "" : "none";
+    }
+  }
+  $("btn-done-next").addEventListener("click", () => openPuzzle(P.n + 1));
+
+  /* ---------- Navigation ---------- */
+  const selectEl = $("puzzle-select");
+  function fillSelect() {
+    selectEl.innerHTML = "";
+    SECTIONS.forEach(s => {
+      const g = document.createElement("optgroup"); g.label = s.label;
+      for (let n = s.first; n < s.first + PER; n++) {
+        const o = document.createElement("option"); o.value = n;
+        let mark = "";
+        try { const v = JSON.parse(lsGet(key(n)) || "null"); if (v && v.done) mark = "  ✓"; } catch (e) {}
+        o.textContent = "Puzzle " + n + mark; g.appendChild(o);
+      }
+      selectEl.appendChild(g);
+    });
+  }
+  selectEl.addEventListener("change", () => openPuzzle(+selectEl.value));
+  $("btn-prev").addEventListener("click", () => P && P.n > 1 && openPuzzle(P.n - 1));
+  $("btn-next").addEventListener("click", () => P && P.n < TOTAL && openPuzzle(P.n + 1));
+  document.querySelectorAll(".level-switch button").forEach(b => b.addEventListener("click", () => {
+    const s = SECTIONS.find(x => x.key === b.dataset.level);
+    let last = parseInt(lsGet(STORE + "last-" + s.key) || "", 10);
+    openPuzzle(last >= s.first && last < s.first + PER ? last : s.first);
+  }));
+
+  function setUrl() {
+    if (!P) return;
+    try {
+      const u = new URL(location.href);
+      u.searchParams.delete("pg");
+      u.searchParams.set("p", P.n);
+      if (showSolution) u.searchParams.set("mode", "solution"); else u.searchParams.delete("mode");
+      history.replaceState({}, "", u.toString());
+    } catch (e) {}
+  }
+  function bookPage(n) { return FIRST_PUZZLE_PAGE + Math.floor((n - 1) / 2); }
+  function renderPageMates() {
+    const a = P.n % 2 ? P.n : P.n - 1, b = a + 1, box = $("page-mates");
+    box.innerHTML = "Book page " + bookPage(P.n) + ":";
+    [a, b].forEach(n => {
+      const btn = document.createElement("button"); btn.type = "button"; btn.textContent = "#" + n;
+      if (n === P.n) btn.className = "current"; else btn.addEventListener("click", () => openPuzzle(n));
+      box.appendChild(btn);
+    });
+  }
+
+  let loadId = 0;
+  async function openPuzzle(n, mode) {
+    n = Math.max(1, Math.min(TOTAL, n | 0 || 1));
+    const id = ++loadId, sec = sectionOf(n);
+    if (P) { stopTimer(); }
+    let data;
+    try { data = await loadSection(sec.key); }
+    catch (e) { status("Couldn’t load the puzzles. Please check your connection and reload."); return; }
+    if (id !== loadId) return;
+    P = data[n - sec.first];
+    st = loadState(n);
+    target = -1; sel = null; tapStart = null; badFlash = null; paused = false;
+    timerBase = st.ms || 0; running = false;
+    $("board-overlay").classList.remove("show"); $("btn-timer-pause").textContent = "Pause";
+    hideHintPanel(); status("");
+    lsSet(STORE + "last-" + sec.key, n); lsSet(STORE + "last", n);
+    document.querySelectorAll(".level-switch button").forEach(b => b.classList.toggle("active", b.dataset.level === sec.key));
+    $("pz-num").textContent = n; $("pz-theme").textContent = sec.label + " · " + P.t;
+    document.title = "Puzzle " + n + ": " + P.t + " – 300 Word Search Puzzles | Alex Liam Puzzles";
+    selectEl.value = n;
+    $("btn-prev").disabled = n <= 1; $("btn-next").disabled = n >= TOTAL;
+    renderPageMates();
+    buildBoard(); buildWords();
+    showSolution = false; setSolution(mode === "solution");
+    refreshDone(); refreshTimerUI();
+    // Warm the next section's file when the reader gets close to it.
+    if (n % PER > 95 && n < TOTAL) loadSection(sectionOf(n + 5).key).catch(() => {});
+  }
+
+  /* ---------- Keyboard ---------- */
+  document.addEventListener("keydown", e => {
+    if (e.target.closest && e.target.closest("select, input, textarea")) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key.toLowerCase();
+    if (k === "h") { hint(); e.preventDefault(); }
+    else if (k === "p") { setPaused(!paused); }
+    else if (k === "escape") { tapStart = null; sel = null; drawSel(); }
+    else if (e.key === "ArrowLeft" && P && P.n > 1) openPuzzle(P.n - 1);
+    else if (e.key === "ArrowRight" && P && P.n < TOTAL) openPuzzle(P.n + 1);
+  });
+
+  document.querySelectorAll(".js-pdf").forEach(a => a.addEventListener("click", () => track("solutions_pdf_download", { file: "all" })));
+  window.addEventListener("pagehide", () => { if (P) stopTimer(); });
+
+  /* ---------- Start: ?p=123 opens puzzle 123, ?pg=14 opens the first puzzle on book page 14 ---------- */
+  fillSelect();
+  const q = new URLSearchParams(location.search);
+  let start = parseInt(q.get("p") || q.get("n") || "", 10);
+  const pg = parseInt(q.get("pg") || "", 10);
+  if (!start && pg) start = (pg - FIRST_PUZZLE_PAGE) * 2 + 1;
+  if (!start) start = parseInt(lsGet(STORE + "last") || "1", 10);
+  openPuzzle(start, q.get("mode"));
+})();
+</script>
+</body>
+</html>
