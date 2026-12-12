@@ -6,51 +6,53 @@
 <title>Word hunt for kids</title>
 <meta name="claude:search" content="A playful word search game for young children who are learning to read. Pick a theme like animals, fruits or colors and a small or big grid, then drag or tap to find short words shown with pictures. Bright colors, big letters, a first-letter hint and confetti when the puzzle is done. Also called a word find or word seek puzzle.">
 <style>
-:root{color-scheme:light;--sky:#5ec8f2;--sun:#ffd23f;--pink:#ff6fa5;--grass:#5fd068;--ink:#23305a;--card:#fff;--soft:#eaf7fd}
+:root{color-scheme:light}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
-body{margin:0;background:var(--sky);color:var(--ink);font:18px/1.4 "Chalkboard SE","Comic Sans MS","Comic Neue","Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
-body::before{content:"";position:fixed;inset:auto 0 0 0;height:22vh;background:var(--grass);border-radius:60% 60% 0 0/40px 40px 0 0;z-index:-1}
+html,body{height:100%;overscroll-behavior:none}
+body{margin:0;background:#5ec8f2;color:#23305a;font:18px/1.4 "Chalkboard SE","Comic Sans MS","Comic Neue","Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:22vh;background:#5fd068;border-radius:60% 60% 0 0/40px 40px 0 0;z-index:-1}
 button{font:inherit;color:inherit;cursor:pointer;border:0}
-button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+button:focus-visible{outline:4px solid #23305a;outline-offset:3px}
 .wrap{max-width:1100px;margin:0 auto;padding:14px 14px 40px}
 .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-h1{margin:0;font-size:clamp(30px,6vw,46px);line-height:1.05;color:#fff;text-shadow:0 3px 0 #2a8fc0;flex:1}
-.round{width:52px;height:52px;border-radius:50%;background:#fff;font-size:26px;box-shadow:0 4px 0 #2a8fc0;display:grid;place-items:center}
+h1{margin:0;font-size:36px;font-size:clamp(30px,6vw,46px);line-height:1.05;color:#fff;text-shadow:0 3px 0 #2a8fc0;flex:1}
+.round{width:52px;height:52px;border-radius:50%;background:#fff;font-size:26px;box-shadow:0 4px 0 #2a8fc0;display:grid;place-items:center;text-align:center;line-height:52px;padding:0}
 .round:active{transform:translateY(3px);box-shadow:0 1px 0 #2a8fc0}
 /* Home */
-#home .panel{background:var(--card);border-radius:28px;padding:18px;margin-top:14px;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+#home .panel{background:#fff;border-radius:28px;padding:18px;margin-top:14px;box-shadow:0 6px 0 rgba(0,0,0,.12)}
 .lbl{font-size:20px;font-weight:700;margin:0 0 10px}
 .sizes{display:flex;gap:12px;flex-wrap:wrap}
-.size{flex:1 1 140px;min-height:64px;border-radius:20px;background:var(--soft);font-size:22px;font-weight:700;border:4px solid transparent}
-.size[aria-pressed=true]{background:var(--sun);border-color:var(--ink)}
+.size{flex:1 1 140px;min-height:64px;border-radius:20px;background:#eaf7fd;font-size:22px;font-weight:700;border:4px solid transparent}
+.size[aria-pressed=true]{background:#ffd23f;border-color:#23305a}
 .size small{display:block;font-size:15px;font-weight:400}
-.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}
-.theme{min-height:108px;border-radius:22px;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:18px;font-weight:700;box-shadow:0 4px 0 #c4e3f1;transition:transform .1s}
+.themes{display:flex;flex-wrap:wrap;margin:-6px}
+.theme{flex:1 1 118px;margin:6px}
+.theme{min-height:108px;border-radius:22px;background:#eaf7fd;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:18px;font-weight:700;box-shadow:0 4px 0 #c4e3f1;transition:transform .1s}
 .theme span{font-size:42px;line-height:1}
 .theme:active{transform:scale(.95)}
-.theme.surprise{background:var(--pink);color:#fff;box-shadow:0 4px 0 #d94b84}
+.theme.surprise{background:#ff6fa5;color:#fff;box-shadow:0 4px 0 #d94b84}
 /* Game */
 #game{display:none}
 .game{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin-top:12px;align-items:start}
 @media(max-width:760px){.game{grid-template-columns:minmax(0,1fr)}}
-.board{background:var(--card);border-radius:26px;padding:10px;box-shadow:0 6px 0 rgba(0,0,0,.12);position:relative}
-#svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
-#svg text{font-size:.62px;font-weight:700;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.board{background:#fff;border-radius:26px;padding:10px;box-shadow:0 6px 0 rgba(0,0,0,.12);position:relative}
+#svg{display:block;width:100%;height:auto;touch-action:none;-ms-touch-action:none;user-select:none;-webkit-user-select:none}
+#svg text{font-size:.62px;font-weight:700;fill:#23305a;text-anchor:middle;pointer-events:none}
 #svg .bg{fill:#fff}
 #svg .alt{fill:#f4fbff}
 #svg .cap{opacity:.55}
-#svg .live{fill:var(--sun);opacity:.75}
-#svg .start{fill:var(--sun);opacity:.85}
+#svg .live{fill:#ffd23f;opacity:.75}
+#svg .start{fill:#ffd23f;opacity:.85}
 #svg .bad{fill:#ff9b9b;opacity:.6}
-#svg .glow{fill:var(--sun);animation:pulse .5s ease-in-out 5 alternate}
+#svg .glow{fill:#ffd23f;animation:pulse .5s ease-in-out 5 alternate}
 @keyframes pulse{from{opacity:.15}to{opacity:1}}
-.side{background:var(--card);border-radius:26px;padding:14px;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.side{background:#fff;border-radius:26px;padding:14px;box-shadow:0 6px 0 rgba(0,0,0,.12)}
 .ttl{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:26px;line-height:1.1}
 .ttl span{font-size:38px}
 .stars{font-size:22px;letter-spacing:2px;min-height:30px;margin-bottom:6px}
-#list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
-#list button{width:100%;min-height:54px;border-radius:16px;background:var(--soft);display:flex;align-items:center;gap:8px;padding:6px 10px;font-size:22px;font-weight:700;letter-spacing:1px;text-align:left}
+#list{list-style:none;margin:-4px;padding:0;display:flex;flex-wrap:wrap}
+#list li{flex:1 1 130px;margin:4px}
+#list button{width:100%;min-height:54px;border-radius:16px;background:#eaf7fd;display:flex;align-items:center;gap:8px;padding:6px 10px;font-size:22px;font-weight:700;letter-spacing:1px;text-align:left}
 #list .pic{font-size:30px;line-height:1}
 #list .done{background:#d9f7dc}
 #list .done .w{text-decoration:line-through;text-decoration-thickness:3px;opacity:.6}
@@ -58,15 +60,15 @@ h1{margin:0;font-size:clamp(30px,6vw,46px);line-height:1.05;color:#fff;text-shad
 #list .pop{animation:pop .5s}
 @keyframes pop{50%{transform:scale(1.15)}}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.big{flex:1 1 120px;min-height:58px;border-radius:18px;font-size:20px;font-weight:700;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.big{flex:1 1 120px;margin:4px;min-height:58px;border-radius:18px;font-size:20px;font-weight:700;box-shadow:0 4px 0 rgba(0,0,0,.18)}
 .big:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
-.hint{background:var(--sun)}
-.new{background:var(--pink);color:#fff}
+.hint{background:#ffd23f}
+.new{background:#ff6fa5;color:#fff}
 #msg{min-height:30px;font-size:20px;font-weight:700;text-align:center;margin:8px 0 0;color:#2f9e44}
 .shake{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 /* Overlays */
-.ov{position:fixed;inset:0;background:rgba(35,48,90,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+.ov{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(35,48,90,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
 .ov.on{display:flex}
 .box{background:#fff;border-radius:28px;padding:22px;max-width:440px;width:100%;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.15)}
 .box h2{margin:0 0 8px;font-size:38px;line-height:1.1}
@@ -75,10 +77,11 @@ h1{margin:0;font-size:clamp(30px,6vw,46px);line-height:1.05;color:#fff;text-shad
 .set small{display:block;font-size:14px;opacity:.75}
 .tog{width:64px;height:36px;border-radius:18px;background:#cfd8e3;position:relative;flex:none}
 .tog::after{content:"";position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;transition:left .15s}
-.tog[aria-checked=true]{background:var(--grass)}
+.tog[aria-checked=true]{background:#5fd068}
 .tog[aria-checked=true]::after{left:32px}
-#confetti{position:fixed;inset:0;pointer-events:none;z-index:6}
+#confetti{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:6}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@supports (display:grid){.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px;margin:0}.theme{margin:0}#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:0}#list li{margin:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -150,11 +153,13 @@ h1{margin:0;font-size:clamp(30px,6vw,46px);line-height:1.05;color:#fff;text-shad
 </div>
 <canvas id="confetti"></canvas>
 
+
 <script>
-{
+(function () {
+"use strict";
 /* ---------- Word lists. Add another language as a new key with the same shape. ---------- */
-const LANG = "en";
-const DATA = {
+var LANG = "en";
+var DATA = {
   en: {
     ui: { found: "You found", tryAgain: "Try again!", hintFor: "Look for the letter", cheers: ["Yay!", "Super!", "Great!", "Wow!", "Well done!", "Awesome!"], winT: "You did it!", winP: "You found all {n} words!" },
     themes: [
@@ -185,325 +190,355 @@ const DATA = {
     ]
   }
 };
-const L = DATA[LANG];
+
+var L = DATA[LANG];
 // Turn "COW🐮 PIG🐷" into [{w:"COW", e:"🐮"}, ...]
-L.themes.forEach(t => { t.list = t.words.split(" ").map(s => { const m = s.match(/^([A-Z]+)(.+)$/); return { w: m[1], e: m[2] }; }); });
+each(L.themes, function (t) {
+  t.list = map(t.words.split(" "), function (s) { var m = s.match(/^([A-Z]+)(.+)$/); return { w: m[1], e: m[2] }; });
+});
 
 /* Letter runs that must never appear by accident (stored reversed). Checked in all 8 directions. */
-const BAD = ["SSA","XES","KCUF","KUF","TIHS","KCID","KCOC","MUC","TIT","GAF","EEP","OOP","POOP","FTW","NMAD","LLEH","PARC","SSIP","IZAN","KKK","TAF","YLGU","EID","LLIK","ETAH","BMUD","TOIDI","TTUB","BOOB","YSSUP","TULS","EROHW","EPAR","REGGIN","AGGIN","GIN","PAJ"].map(s => s.split("").reverse().join(""));
-const BAD_SET = BAD;
-const FILL = "AABCDEEEFGHIIKLMNOOPRSSTTUUWY"; // no Q, X, Z, J, V: fewer odd-looking letters
+var BAD_SET = map(["SSA","XES","KCUF","KUF","TIHS","KCID","KCOC","MUC","TIT","GAF","EEP","OOP","POOP","FTW","NMAD","LLEH","PARC","SSIP","IZAN","KKK","TAF","YLGU","EID","LLIK","ETAH","BMUD","TOIDI","TTUB","BOOB","YSSUP","TULS","EROHW","EPAR","REGGIN","AGGIN","GIN","PAJ"], rev);
+var FILL = "AABCDEEEFGHIIKLMNOOPRSSTTUUWY"; // no Q, X, Z, J, V: fewer odd-looking letters
+
+/* ---------- Small helpers (plain old JavaScript so old tablets can run it) ---------- */
+function each(a, f) { for (var i = 0; i < a.length; i++) f(a[i], i); }
+function map(a, f) { var o = []; for (var i = 0; i < a.length; i++) o.push(f(a[i], i)); return o; }
+function some(a, f) { for (var i = 0; i < a.length; i++) if (f(a[i], i)) return true; return false; }
+function rev(s) { return s.split("").reverse().join(""); }
+function has(s, x) { return s.indexOf(x) >= 0; }
+function rnd(n) { return Math.floor(Math.random() * n); }
+function $(id) { return document.getElementById(id); }
+function qsa(s) { return document.querySelectorAll(s); }
+function up(node, tag) { while (node && node.nodeType === 1) { if (node.tagName && node.tagName.toLowerCase() === tag) return node; node = node.parentNode; } return null; }
+function addCls(e, c) { if ((" " + e.className + " ").indexOf(" " + c + " ") < 0) e.className = (e.className + " " + c).replace(/^\s+/, ""); }
+function rmCls(e, c) { e.className = (" " + e.className + " ").replace(" " + c + " ", " ").replace(/^\s+|\s+$/g, ""); }
+function txt(e, s) { e.textContent = s; }
 
 /* ---------- Settings ---------- */
-const store = { get(k, d) { try { const v = localStorage.getItem("kidsws:" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
-                set(k, v) { try { localStorage.setItem("kidsws:" + k, JSON.stringify(v)); } catch (e) {} } };
-const S = { n: store.get("n", 10), diag: store.get("diag", false), lower: store.get("lower", false), speak: store.get("speak", true), sound: store.get("sound", true) };
+function sget(k, d) { try { var v = window.localStorage.getItem("kidsws:" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+function sset(k, v) { try { window.localStorage.setItem("kidsws:" + k, JSON.stringify(v)); } catch (e) {} }
+var S = { n: sget("n", 10), diag: sget("diag", false), lower: sget("lower", false), speak: sget("speak", true), sound: sget("sound", true) };
 
-const $ = id => document.getElementById(id);
-const svg = $("svg"), NS = "http://www.w3.org/2000/svg";
-let theme = null, P = null, found = new Set(), sel = null, tapStart = null, downAt = null, moved = false, hintIdx = 0, colorIdx = 0;
-const COLORS = ["#ff6fa5", "#5ec8f2", "#5fd068", "#ffa94d", "#b197fc", "#ffd23f", "#63e6be", "#ff8787", "#74c0fc", "#d0bfff"];
+var svg = $("svg"), NS = "http://www.w3.org/2000/svg";
+var theme = null, P = null, found = {}, nFound = 0, sel = null, tapStart = null, dragging = false, moved = false, hintIdx = 0, colorIdx = 0;
+var COLORS = ["#ff6fa5", "#5ec8f2", "#5fd068", "#ffa94d", "#b197fc", "#ffd23f", "#63e6be", "#ff8787", "#74c0fc", "#d0bfff"];
+var ALL8 = [[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0],[-1,-1],[1,-1]];
 
 /* ---------- Puzzle generator ---------- */
-function dirs() {
-  const d = [[0, 1], [1, 0]];
-  if (S.diag) d.push([1, 1], [-1, 1]);
-  return d;
-}
-const ALL8 = [[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0],[-1,-1],[1,-1]];
-function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function dirs() { var d = [[0, 1], [1, 0]]; if (S.diag) { d.push([1, 1]); d.push([-1, 1]); } return d; }
+function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function emptyGrid(N, v) { var g = []; for (var r = 0; r < N; r++) { g.push([]); for (var c = 0; c < N; c++) g[r].push(v); } return g; }
 
 function makePuzzle(t, N) {
-  const want = N === 10 ? 6 + Math.floor(Math.random() * 3) : 8 + Math.floor(Math.random() * 3);
-  for (let attempt = 0; attempt < 300; attempt++) {
-    const grid = Array.from({ length: N }, () => Array(N).fill(""));
-    const placed = [];
-    const pool = shuffle(t.list.filter(x => x.w.length <= N).slice());
-    const D = dirs();
-    for (const item of pool) {
-      if (placed.length >= want) break;
-      const w = item.w, spots = [];
+  var want = N === 10 ? 6 + rnd(3) : 8 + rnd(3);
+  for (var attempt = 0; attempt < 300; attempt++) {
+    var grid = emptyGrid(N, ""), placed = [], D = dirs();
+    var pool = shuffle(t.list.filter(function (x) { return x.w.length <= N; }));
+    for (var k = 0; k < pool.length && placed.length < want; k++) {
+      var item = pool[k], w = item.w, spots = [];
       // Skip a word hidden inside another one in this puzzle (EAR in HEART), so every word has one clear answer.
-      const rv = x => x.split("").reverse().join("");
-      if (placed.some(p => p.w.includes(w) || w.includes(p.w) || rv(p.w).includes(w) || rv(w).includes(p.w))) continue;
-      for (const [dr, dc] of D) for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
-        const er = r + dr * (w.length - 1), ec = c + dc * (w.length - 1);
-        if (er < 0 || er >= N || ec < 0 || ec >= N) continue;
-        let ok = true, cross = 0;
-        for (let i = 0; i < w.length; i++) { const g = grid[r + dr * i][c + dc * i]; if (g && g !== w[i]) { ok = false; break; } if (g) cross++; }
-        if (ok && cross < w.length) spots.push([r, c, dr, dc, cross]);
+      if (some(placed, function (p) { return has(p.w, w) || has(w, p.w) || has(rev(p.w), w) || has(rev(w), p.w); })) continue;
+      for (var d = 0; d < D.length; d++) {
+        var dr = D[d][0], dc = D[d][1];
+        for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) {
+          var er = r + dr * (w.length - 1), ec = c + dc * (w.length - 1);
+          if (er < 0 || er >= N || ec < 0 || ec >= N) continue;
+          var ok = true, cross = 0;
+          for (var i = 0; i < w.length; i++) { var g = grid[r + dr * i][c + dc * i]; if (g && g !== w.charAt(i)) { ok = false; break; } if (g) cross++; }
+          if (ok && cross < w.length) spots.push([r, c, dr, dc]);
+        }
       }
       if (!spots.length) continue;
-      // Spread words out: prefer a mix of directions, favour diagonals a bit when on.
-      shuffle(spots);
-      const s = spots[0];
-      for (let i = 0; i < w.length; i++) grid[s[0] + s[2] * i][s[1] + s[3] * i] = w[i];
-      placed.push({ w, e: item.e, r: s[0], c: s[1], dr: s[2], dc: s[3] });
+      var s = spots[rnd(spots.length)];
+      for (var i2 = 0; i2 < w.length; i2++) grid[s[0] + s[2] * i2][s[1] + s[3] * i2] = w.charAt(i2);
+      placed.push({ w: w, e: item.e, r: s[0], c: s[1], dr: s[2], dc: s[3] });
     }
     if (placed.length < want) continue;
-    const isWord = grid.map(row => row.map(ch => !!ch));
-    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (!grid[r][c]) grid[r][c] = FILL[Math.floor(Math.random() * FILL.length)];
-    if (cleanFill(grid, isWord, placed, N)) return { N, grid, words: placed };
+    var isWord = emptyGrid(N, false);
+    for (var r2 = 0; r2 < N; r2++) for (var c2 = 0; c2 < N; c2++) {
+      if (grid[r2][c2]) isWord[r2][c2] = true; else grid[r2][c2] = FILL.charAt(rnd(FILL.length));
+    }
+    if (cleanFill(grid, isWord, placed, N)) return { N: N, grid: grid, words: placed };
   }
   return null;
 }
+function cellsKey(r, c, dr, dc, len) { var a = []; for (var i = 0; i < len; i++) a.push((r + dr * i) + "," + (c + dc * i)); return a.sort().join("|"); }
 
 /* Find every run in 8 directions; reroll filler letters that make a rude run or a second copy of a puzzle word. */
 function cleanFill(grid, isWord, placed, N) {
-  const targets = placed.map(p => p.w);
-  const ownKey = new Set(placed.map(p => cellsKey(p.r, p.c, p.dr, p.dc, p.w.length)));
-  for (let round = 0; round < 200; round++) {
-    let bad = null;
-    outer:
-    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) for (const [dr, dc] of ALL8) {
-      for (const list of [BAD_SET, targets]) for (const w of list) {
-        const er = r + dr * (w.length - 1), ec = c + dc * (w.length - 1);
+  var targets = map(placed, function (p) { return p.w; });
+  var own = {}; each(placed, function (p) { own[cellsKey(p.r, p.c, p.dr, p.dc, p.w.length)] = 1; });
+  var lists = [BAD_SET, targets];
+  for (var round = 0; round < 200; round++) {
+    var bad = null;
+    search:
+    for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) for (var d = 0; d < 8; d++) {
+      var dr = ALL8[d][0], dc = ALL8[d][1];
+      for (var li = 0; li < 2; li++) for (var wi = 0; wi < lists[li].length; wi++) {
+        var w = lists[li][wi], er = r + dr * (w.length - 1), ec = c + dc * (w.length - 1);
         if (er < 0 || er >= N || ec < 0 || ec >= N) continue;
-        let m = true;
-        for (let i = 0; i < w.length; i++) if (grid[r + dr * i][c + dc * i] !== w[i]) { m = false; break; }
+        var m = true;
+        for (var i = 0; i < w.length; i++) if (grid[r + dr * i][c + dc * i] !== w.charAt(i)) { m = false; break; }
         if (!m) continue;
-        if (list === targets && ownKey.has(cellsKey(r, c, dr, dc, w.length))) continue;
-        const fillers = [];
-        for (let i = 0; i < w.length; i++) { const rr = r + dr * i, cc = c + dc * i; if (!isWord[rr][cc]) fillers.push([rr, cc]); }
+        if (li === 1 && own[cellsKey(r, c, dr, dc, w.length)]) continue;
+        var fillers = [], cells = [];
+        for (var j = 0; j < w.length; j++) { var rr = r + dr * j, cc = c + dc * j; cells.push(rr + "," + cc); if (!isWord[rr][cc]) fillers.push([rr, cc]); }
         if (!fillers.length) {
           // Made only of puzzle-word letters. Fine if it sits inside one word (HELL inside SHELL); otherwise start over.
-          const cells = []; for (let i = 0; i < w.length; i++) cells.push((r + dr * i) + "," + (c + dc * i));
-          const inOne = list === BAD_SET && placed.some(p => { const k = new Set(cellsKey(p.r, p.c, p.dr, p.dc, p.w.length).split("|")); return cells.every(x => k.has(x)); });
+          var inOne = li === 0 && some(placed, function (p) {
+            var k = "|" + cellsKey(p.r, p.c, p.dr, p.dc, p.w.length) + "|";
+            return !some(cells, function (x) { return k.indexOf("|" + x + "|") < 0; });
+          });
           if (inOne) continue;
           return false;
         }
-        bad = fillers; break outer;
+        bad = fillers; break search;
       }
     }
     if (!bad) return true;
-    const [rr, cc] = bad[Math.floor(Math.random() * bad.length)];
-    grid[rr][cc] = FILL[Math.floor(Math.random() * FILL.length)];
+    var f = bad[rnd(bad.length)];
+    grid[f[0]][f[1]] = FILL.charAt(rnd(FILL.length));
   }
   return false;
 }
-function cellsKey(r, c, dr, dc, len) {
-  const a = [];
-  for (let i = 0; i < len; i++) a.push((r + dr * i) + "," + (c + dc * i));
-  return a.sort().join("|");
-}
 
 /* ---------- Drawing ---------- */
-function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (parent || svg).appendChild(e); return e; }
-let layerFound, layerSel, layerHint;
+function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); (parent || svg).appendChild(e); return e; }
+function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+var layerFound, layerSel, layerHint;
 function capsule(r0, c0, r1, c1, cls, fill, parent) {
-  const x0 = c0 + .5, y0 = r0 + .5, x1 = c1 + .5, y1 = r1 + .5;
-  const len = Math.hypot(x1 - x0, y1 - y0), ang = Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI;
-  const a = { x: x0 - .42, y: y0 - .42, width: len + .84, height: .84, rx: .42, transform: `rotate(${ang} ${x0} ${y0})`, "class": cls };
+  var x0 = c0 + .5, y0 = r0 + .5, x1 = c1 + .5, y1 = r1 + .5;
+  var len = Math.sqrt((x1 - x0) * (x1 - x0) + (y1 - y0) * (y1 - y0)), ang = Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI;
+  var a = { x: x0 - .42, y: y0 - .42, width: len + .84, height: .84, rx: .42, ry: .42, transform: "rotate(" + ang + " " + x0 + " " + y0 + ")", "class": cls };
   if (fill) a.fill = fill;
   return el("rect", a, parent);
 }
 function drawBoard() {
-  const N = P.N;
-  svg.setAttribute("viewBox", `0 0 ${N} ${N}`);
-  svg.innerHTML = "";
-  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) el("rect", { x: c, y: r, width: 1, height: 1, "class": (r + c) % 2 ? "alt" : "bg" });
+  var N = P.N;
+  svg.setAttribute("viewBox", "0 0 " + N + " " + N);
+  clear(svg);
+  for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) el("rect", { x: c, y: r, width: 1, height: 1, "class": (r + c) % 2 ? "alt" : "bg" });
   layerFound = el("g", {}); layerHint = el("g", {}); layerSel = el("g", {});
-  const tg = el("g", {});
-  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
-    const t = el("text", { x: c + .5, y: r + .54 }, tg);
-    t.textContent = S.lower ? P.grid[r][c].toLowerCase() : P.grid[r][c];
+  var tg = el("g", {});
+  for (var r2 = 0; r2 < N; r2++) for (var c2 = 0; c2 < N; c2++) {
+    var t = el("text", { x: c2 + .5, y: r2 + .72 }, tg);
+    t.textContent = show(P.grid[r2][c2]);
   }
-  P.words.forEach((w, i) => { if (found.has(i)) drawFound(i); });
+  each(P.words, function (w, i) { if (found[i]) drawFound(i); });
 }
-function drawFound(i) {
-  const w = P.words[i], n = w.w.length - 1;
-  capsule(w.r, w.c, w.r + w.dr * n, w.c + w.dc * n, "cap", w.color, layerFound);
-}
+function drawFound(i) { var w = P.words[i], n = w.w.length - 1; capsule(w.r, w.c, w.r + w.dr * n, w.c + w.dc * n, "cap", w.color, layerFound); }
 function drawSel() {
-  layerSel.innerHTML = "";
+  clear(layerSel);
   if (sel) capsule(sel.r0, sel.c0, sel.r1, sel.c1, "live", null, layerSel);
   else if (tapStart) el("circle", { cx: tapStart[1] + .5, cy: tapStart[0] + .5, r: .42, "class": "start" }, layerSel);
 }
 function show(word) { return S.lower ? word.toLowerCase() : word; }
 function drawList() {
-  $("list").innerHTML = P.words.map((w, i) =>
-    `<li><button data-i="${i}" class="${found.has(i) ? "done" : ""}"><span class="pic" aria-hidden="true">${w.e}</span><span class="w">${show(w.w)}</span></button></li>`).join("");
-  $("stars").textContent = "⭐".repeat(found.size) + "☆".repeat(P.words.length - found.size);
+  $("list").innerHTML = map(P.words, function (w, i) {
+    return '<li><button type="button" data-i="' + i + '" class="' + (found[i] ? "done" : "") + '"><span class="pic" aria-hidden="true">' + w.e + '</span><span class="w">' + show(w.w) + '</span></button></li>';
+  }).join("");
+  var s = ""; for (var i = 0; i < P.words.length; i++) s += i < nFound ? "⭐" : "☆";
+  txt($("stars"), s);
 }
 
-/* ---------- Selecting (drag, or tap first letter then last letter) ---------- */
-function cellAt(evt) {
-  const pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
-  const p = pt.matrixTransform(svg.getScreenCTM().inverse()), N = P.N;
-  return [Math.max(0, Math.min(N - 1, Math.floor(p.y))), Math.max(0, Math.min(N - 1, Math.floor(p.x)))];
+/* ---------- Selecting: drag, or tap first letter then last letter. Touch and mouse both work. ---------- */
+function cellAt(x, y) {
+  var b = svg.getBoundingClientRect(), N = P.N;
+  var c = Math.floor((x - b.left) / b.width * N), r = Math.floor((y - b.top) / b.height * N);
+  return [Math.max(0, Math.min(N - 1, r)), Math.max(0, Math.min(N - 1, c))];
 }
 function snap(r0, c0, r, c) {
-  const dr = r - r0, dc = c - c0, N = P.N;
+  var dr = r - r0, dc = c - c0, N = P.N, ur, uc, len;
   if (!dr && !dc) return [r0, c0];
-  let ur, uc, len;
   if (S.diag) {
-    const oct = Math.round(Math.atan2(dr, dc) / (Math.PI / 4));
+    var oct = Math.round(Math.atan2(dr, dc) / (Math.PI / 4));
     ur = Math.round(Math.sin(oct * Math.PI / 4)); uc = Math.round(Math.cos(oct * Math.PI / 4));
     len = ur && uc ? Math.round((Math.abs(dr) + Math.abs(dc)) / 2) : Math.max(Math.abs(dr), Math.abs(dc));
-  } else if (Math.abs(dc) >= Math.abs(dr)) { ur = 0; uc = Math.sign(dc); len = Math.abs(dc); }
-  else { ur = Math.sign(dr); uc = 0; len = Math.abs(dr); }
-  while (len > 0) { const er = r0 + ur * len, ec = c0 + uc * len; if (er >= 0 && er < N && ec >= 0 && ec < N) return [er, ec]; len--; }
+  } else if (Math.abs(dc) >= Math.abs(dr)) { ur = 0; uc = dc > 0 ? 1 : -1; len = Math.abs(dc); }
+  else { ur = dr > 0 ? 1 : -1; uc = 0; len = Math.abs(dr); }
+  while (len > 0) { var er = r0 + ur * len, ec = c0 + uc * len; if (er >= 0 && er < N && ec >= 0 && ec < N) return [er, ec]; len--; }
   return [r0, c0];
 }
-svg.addEventListener("pointerdown", e => {
+function startSel(x, y) {
   if (!P) return;
-  e.preventDefault(); svg.setPointerCapture(e.pointerId); unlockAudio();
-  const [r, c] = cellAt(e);
-  downAt = [r, c]; moved = false; sel = { r0: r, c0: c, r1: r, c1: c }; drawSel();
-});
-svg.addEventListener("pointermove", e => {
-  if (!sel || !downAt) return;
-  const [r, c] = cellAt(e), [er, ec] = snap(sel.r0, sel.c0, r, c);
-  if (er !== sel.r1 || ec !== sel.c1) { sel.r1 = er; sel.c1 = ec; moved = true; drawSel(); }
-});
-svg.addEventListener("pointerup", () => {
-  if (!sel || !downAt) return;
-  const s = sel; sel = null; downAt = null;
+  unlockAudio();
+  var p = cellAt(x, y);
+  dragging = true; moved = false; sel = { r0: p[0], c0: p[1], r1: p[0], c1: p[1] }; drawSel();
+}
+function moveSel(x, y) {
+  if (!dragging || !sel) return;
+  var p = cellAt(x, y), e = snap(sel.r0, sel.c0, p[0], p[1]);
+  if (e[0] !== sel.r1 || e[1] !== sel.c1) { sel.r1 = e[0]; sel.c1 = e[1]; moved = true; drawSel(); }
+}
+function endSel() {
+  if (!dragging || !sel) return;
+  var s = sel; sel = null; dragging = false;
   if (!moved || (s.r0 === s.r1 && s.c0 === s.c1)) {
     if (tapStart && !(tapStart[0] === s.r0 && tapStart[1] === s.c0)) {
-      const [er, ec] = snap(tapStart[0], tapStart[1], s.r0, s.c0), ts = tapStart; tapStart = null;
-      tryWord(ts[0], ts[1], er, ec);
+      var e = snap(tapStart[0], tapStart[1], s.r0, s.c0), ts = tapStart; tapStart = null;
+      tryWord(ts[0], ts[1], e[0], e[1]);
     } else { tapStart = tapStart ? null : [s.r0, s.c0]; drawSel(); }
     return;
   }
   tapStart = null; tryWord(s.r0, s.c0, s.r1, s.c1);
-});
-svg.addEventListener("pointercancel", () => { sel = null; downAt = null; drawSel(); });
+}
+function cancelSel() { sel = null; dragging = false; if (P) drawSel(); }
+
+var passiveNo = false;
+try { var opts = Object.defineProperty({}, "passive", { get: function () { passiveNo = { passive: false }; return true; } }); window.addEventListener("test", null, opts); window.removeEventListener("test", null, opts); } catch (e) {}
+function listen(node, ev, fn) { node.addEventListener(ev, fn, passiveNo || false); }
+// Touch: preventDefault stops the page from scrolling, zooming or bouncing while she drags on the grid.
+listen(svg, "touchstart", function (e) { e.preventDefault(); var t = e.changedTouches[0]; startSel(t.clientX, t.clientY); });
+listen(svg, "touchmove", function (e) { e.preventDefault(); var t = e.changedTouches[0]; moveSel(t.clientX, t.clientY); });
+listen(svg, "touchend", function (e) { e.preventDefault(); endSel(); });
+listen(svg, "touchcancel", function () { cancelSel(); });
+// Mouse (computers).
+svg.addEventListener("mousedown", function (e) { e.preventDefault(); startSel(e.clientX, e.clientY); }, false);
+window.addEventListener("mousemove", function (e) { if (dragging) moveSel(e.clientX, e.clientY); }, false);
+window.addEventListener("mouseup", function () { endSel(); }, false);
+// Belt and braces: no page scroll from a drag that starts on the board edge.
+listen($("boardBox"), "touchmove", function (e) { e.preventDefault(); });
 
 function tryWord(r0, c0, r1, c1) {
-  let hit = -1;
-  P.words.forEach((w, i) => {
-    const n = w.w.length - 1, er = w.r + w.dr * n, ec = w.c + w.dc * n;
+  var hit = -1;
+  each(P.words, function (w, i) {
+    var n = w.w.length - 1, er = w.r + w.dr * n, ec = w.c + w.dc * n;
     if (hit < 0 && ((w.r === r0 && w.c === c0 && er === r1 && ec === c1) || (w.r === r1 && w.c === c1 && er === r0 && ec === c0))) hit = i;
   });
   drawSel();
-  if (hit >= 0 && !found.has(hit)) {
-    found.add(hit);
+  if (hit >= 0 && !found[hit]) {
+    found[hit] = true; nFound++;
     P.words[hit].color = COLORS[colorIdx++ % COLORS.length];
     drawFound(hit); drawList();
-    const b = $("list").querySelector(`[data-i="${hit}"]`); if (b) b.classList.add("pop");
-    const cheer = L.ui.cheers[Math.floor(Math.random() * L.ui.cheers.length)];
-    $("msg").textContent = `${cheer} ${P.words[hit].e} ${show(P.words[hit].w)}`;
-    layerHint.innerHTML = "";
-    chime(found.size === P.words.length);
+    var b = $("list").querySelector('[data-i="' + hit + '"]'); if (b) addCls(b, "pop");
+    var cheer = L.ui.cheers[rnd(L.ui.cheers.length)];
+    txt($("msg"), cheer + " " + P.words[hit].e + " " + show(P.words[hit].w));
+    clear(layerHint);
+    chime(nFound === P.words.length);
     say(P.words[hit].w);
-    if (found.size === P.words.length) setTimeout(win, 700);
+    if (nFound === P.words.length) setTimeout(win, 700);
   } else if (hit < 0 && (r0 !== r1 || c0 !== c1)) {
-    $("msg").textContent = L.ui.tryAgain;
-    const box = $("boardBox"); box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake");
+    txt($("msg"), L.ui.tryAgain);
+    var box = $("boardBox"); rmCls(box, "shake"); void box.offsetWidth; addCls(box, "shake");
   }
 }
 
 /* ---------- Hint: flash the first letter of a word still to find ---------- */
 function hint(i) {
   if (!P) return;
-  const left = P.words.map((_, k) => k).filter(k => !found.has(k));
+  var left = []; each(P.words, function (w, k) { if (!found[k]) left.push(k); });
   if (!left.length) return;
-  if (i === undefined || found.has(i)) i = left[hintIdx++ % left.length];
-  const w = P.words[i];
-  layerHint.innerHTML = "";
-  el("rect", { x: w.c + .06, y: w.r + .06, width: .88, height: .88, rx: .25, "class": "glow" }, layerHint);
-  $("msg").textContent = `${w.e} ${show(w.w)}: ${L.ui.hintFor} ${show(w.w[0])}`;
+  if (i === undefined || found[i]) i = left[hintIdx++ % left.length];
+  var w = P.words[i];
+  clear(layerHint);
+  el("rect", { x: w.c + .06, y: w.r + .06, width: .88, height: .88, rx: .25, ry: .25, "class": "glow" }, layerHint);
+  txt($("msg"), w.e + " " + show(w.w) + ": " + L.ui.hintFor + " " + show(w.w.charAt(0)));
 }
-$("hintBtn").onclick = () => hint();
-$("list").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
-  const i = +b.dataset.i; unlockAudio(); say(P.words[i].w);
-  if (!found.has(i)) hint(i);
-});
+$("hintBtn").onclick = function () { hint(); };
+$("list").onclick = function (e) {
+  var b = up(e.target, "button"); if (!b) return;
+  var i = +b.getAttribute("data-i"); unlockAudio(); say(P.words[i].w);
+  if (!found[i]) hint(i);
+};
 
 /* ---------- Sound and speech (all on the device, nothing sent anywhere) ---------- */
-let ac = null;
-function unlockAudio() { if (!S.sound || ac) return; try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+var ac = null;
+function unlockAudio() {
+  if (!S.sound || ac) return;
+  try { var AC = window.AudioContext || window.webkitAudioContext; if (AC) ac = new AC(); } catch (e) { ac = null; }
+}
 function chime(big) {
   if (!S.sound || !ac) return;
-  const notes = big ? [523, 659, 784, 1047, 1319] : [659, 880];
-  notes.forEach((f, i) => {
-    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .11;
-    o.type = "triangle"; o.frequency.value = f;
-    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.25, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .35);
-    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .4);
-  });
+  try {
+    var notes = big ? [523, 659, 784, 1047, 1319] : [659, 880];
+    each(notes, function (f, i) {
+      var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .11;
+      o.type = "triangle"; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.25, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .35);
+      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + .4);
+    });
+  } catch (e) {}
 }
 function say(text) {
-  if (!S.speak || !("speechSynthesis" in window)) return;
-  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.toLowerCase()); u.lang = "en-US"; u.rate = .85; u.pitch = 1.15; speechSynthesis.speak(u); } catch (e) {}
+  if (!S.speak || !window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+  try { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text.toLowerCase()); u.lang = "en-US"; u.rate = .85; u.pitch = 1.15; window.speechSynthesis.speak(u); } catch (e) {}
 }
 
 /* ---------- Win + confetti ---------- */
 function win() {
-  $("winT").textContent = L.ui.winT;
-  $("winP").textContent = L.ui.winP.replace("{n}", P.words.length);
-  $("win").classList.add("on");
+  txt($("winT"), L.ui.winT);
+  txt($("winP"), L.ui.winP.replace("{n}", P.words.length));
+  addCls($("win"), "on");
   confetti();
   say(L.ui.winT);
 }
+var raf = window.requestAnimationFrame || window.webkitRequestAnimationFrame || function (f) { return setTimeout(function () { f(+new Date()); }, 16); };
 function confetti() {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const cv = $("confetti"), ctx = cv.getContext("2d"), dpr = devicePixelRatio || 1;
-  cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; ctx.scale(dpr, dpr);
-  const bits = Array.from({ length: 140 }, () => ({ x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * .5, vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 3, s: 6 + Math.random() * 8, a: Math.random() * 6, va: (Math.random() - .5) * .3, c: COLORS[Math.floor(Math.random() * COLORS.length)], star: Math.random() < .3 }));
-  const end = performance.now() + 3500;
-  (function frame(now) {
-    ctx.clearRect(0, 0, innerWidth, innerHeight);
-    bits.forEach(b => {
-      b.x += b.vx; b.y += b.vy; b.a += b.va;
-      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.a); ctx.fillStyle = b.c;
-      if (b.star) { ctx.font = b.s * 2 + "px sans-serif"; ctx.fillText("⭐", 0, 0); } else ctx.fillRect(-b.s / 2, -b.s / 4, b.s, b.s / 2);
-      ctx.restore();
-    });
-    if (now < end) requestAnimationFrame(frame); else ctx.clearRect(0, 0, innerWidth, innerHeight);
-  })(performance.now());
+  try {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var cv = $("confetti"), ctx = cv.getContext("2d"), dpr = window.devicePixelRatio || 1, W = window.innerWidth, H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var bits = []; for (var i = 0; i < 120; i++) bits.push({ x: Math.random() * W, y: -20 - Math.random() * H * .5, vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 3, s: 6 + Math.random() * 8, a: Math.random() * 6, va: (Math.random() - .5) * .3, c: COLORS[rnd(COLORS.length)] });
+    var end = +new Date() + 3500;
+    (function frame() {
+      ctx.clearRect(0, 0, W, H);
+      each(bits, function (b) {
+        b.x += b.vx; b.y += b.vy; b.a += b.va;
+        ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.a); ctx.fillStyle = b.c; ctx.fillRect(-b.s / 2, -b.s / 4, b.s, b.s / 2); ctx.restore();
+      });
+      if (+new Date() < end) raf(frame); else ctx.clearRect(0, 0, W, H);
+    })();
+  } catch (e) {}
 }
 
 /* ---------- Screens ---------- */
 function startGame(t) {
   theme = t;
   P = makePuzzle(t, S.n);
-  if (!P) { $("msg").textContent = "Oops, try again!"; return; }
-  found = new Set(); tapStart = null; sel = null; hintIdx = 0; colorIdx = Math.floor(Math.random() * COLORS.length);
+  if (!P) return;
+  found = {}; nFound = 0; tapStart = null; sel = null; dragging = false; hintIdx = 0; colorIdx = rnd(COLORS.length);
   $("home").style.display = "none"; $("game").style.display = "block";
-  $("gtitle").textContent = "Word hunt!";
-  $("ttl").innerHTML = `<span aria-hidden="true">${t.icon}</span>`; $("ttl").append(t.name);
-  $("msg").textContent = "";
-  $("win").classList.remove("on");
+  $("ttl").innerHTML = '<span aria-hidden="true">' + t.icon + "</span>" + t.name;
+  txt($("msg"), "");
+  rmCls($("win"), "on");
   drawBoard(); drawList();
-  scrollTo(0, 0);
+  window.scrollTo(0, 0);
 }
-function goHome() { $("game").style.display = "none"; $("home").style.display = "block"; $("win").classList.remove("on"); P = null; }
-$("themes").innerHTML = `<button class="theme surprise" data-i="-1"><span aria-hidden="true">🎁</span>Surprise me!</button>` +
-  L.themes.map((t, i) => `<button class="theme" data-i="${i}"><span aria-hidden="true">${t.icon}</span>${t.name}</button>`).join("");
-$("themes").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
+function goHome() { $("game").style.display = "none"; $("home").style.display = "block"; rmCls($("win"), "on"); P = null; }
+$("themes").innerHTML = '<button type="button" class="theme surprise" data-i="-1"><span aria-hidden="true">🎁</span>Surprise me!</button>' +
+  map(L.themes, function (t, i) { return '<button type="button" class="theme" data-i="' + i + '"><span aria-hidden="true">' + t.icon + "</span>" + t.name + "</button>"; }).join("");
+$("themes").onclick = function (e) {
+  var b = up(e.target, "button"); if (!b) return;
   unlockAudio();
-  const i = +b.dataset.i;
-  startGame(i < 0 ? L.themes[Math.floor(Math.random() * L.themes.length)] : L.themes[i]);
-});
-document.querySelectorAll(".size").forEach(b => b.onclick = () => {
-  S.n = +b.dataset.n; store.set("n", S.n);
-  document.querySelectorAll(".size").forEach(x => x.setAttribute("aria-pressed", x === b));
-});
-document.querySelectorAll(".size").forEach(x => x.setAttribute("aria-pressed", +x.dataset.n === S.n));
-$("newBtn").onclick = () => startGame(theme);
-$("againBtn").onclick = () => startGame(theme);
+  var i = +b.getAttribute("data-i");
+  startGame(i < 0 ? L.themes[rnd(L.themes.length)] : L.themes[i]);
+};
+var sizes = qsa(".size");
+function markSizes() { each(sizes, function (x) { x.setAttribute("aria-pressed", String(+x.getAttribute("data-n") === S.n)); }); }
+each(sizes, function (b) { b.onclick = function () { S.n = +b.getAttribute("data-n"); sset("n", S.n); markSizes(); }; });
+markSizes();
+$("newBtn").onclick = function () { startGame(theme); };
+$("againBtn").onclick = function () { startGame(theme); };
 $("otherBtn").onclick = goHome;
 $("homeBtn").onclick = goHome;
 
 /* ---------- Grown-up settings ---------- */
-const openSet = () => $("settings").classList.add("on");
+function openSet() { addCls($("settings"), "on"); }
 $("gearH").onclick = openSet; $("gearG").onclick = openSet;
-$("closeSet").onclick = () => $("settings").classList.remove("on");
-$("settings").addEventListener("click", e => { if (e.target.id === "settings") $("settings").classList.remove("on"); });
-document.querySelectorAll(".tog").forEach(t => {
-  const k = t.dataset.k;
-  t.setAttribute("aria-checked", S[k]);
-  t.onclick = () => {
-    S[k] = !S[k]; store.set(k, S[k]); t.setAttribute("aria-checked", S[k]);
+$("closeSet").onclick = function () { rmCls($("settings"), "on"); };
+$("settings").onclick = function (e) { if (e.target.id === "settings") rmCls($("settings"), "on"); };
+each(qsa(".tog"), function (t) {
+  var k = t.getAttribute("data-k");
+  t.setAttribute("aria-checked", String(S[k]));
+  t.onclick = function () {
+    S[k] = !S[k]; sset(k, S[k]); t.setAttribute("aria-checked", String(S[k]));
     if (k === "lower" && P) { drawBoard(); drawList(); }
     if (k === "diag" && P) startGame(theme); // new puzzle with the new directions
   };
 });
-}
+
+})();
 </script>
 </body>
 </html>
