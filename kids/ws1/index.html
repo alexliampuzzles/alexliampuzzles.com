@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word hunt for kids</title>
+<meta name="claude:search" content="A playful word search game for young children who are learning to read. Pick a theme like animals, fruits or colors and a small or big grid, then drag or tap to find short words shown with pictures. Bright colors, big letters, a first-letter hint and confetti when the puzzle is done. Also called a word find or word seek puzzle.">
+<style>
+:root{color-scheme:light;--sky:#5ec8f2;--sun:#ffd23f;--pink:#ff6fa5;--grass:#5fd068;--ink:#23305a;--card:#fff;--soft:#eaf7fd}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--sky);color:var(--ink);font:18px/1.4 "Chalkboard SE","Comic Sans MS","Comic Neue","Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:auto 0 0 0;height:22vh;background:var(--grass);border-radius:60% 60% 0 0/40px 40px 0 0;z-index:-1}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:14px 14px 40px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(30px,6vw,46px);line-height:1.05;color:#fff;text-shadow:0 3px 0 #2a8fc0;flex:1}
+.round{width:52px;height:52px;border-radius:50%;background:#fff;font-size:26px;box-shadow:0 4px 0 #2a8fc0;display:grid;place-items:center}
+.round:active{transform:translateY(3px);box-shadow:0 1px 0 #2a8fc0}
+/* Home */
+#home .panel{background:var(--card);border-radius:28px;padding:18px;margin-top:14px;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.lbl{font-size:20px;font-weight:700;margin:0 0 10px}
+.sizes{display:flex;gap:12px;flex-wrap:wrap}
+.size{flex:1 1 140px;min-height:64px;border-radius:20px;background:var(--soft);font-size:22px;font-weight:700;border:4px solid transparent}
+.size[aria-pressed=true]{background:var(--sun);border-color:var(--ink)}
+.size small{display:block;font-size:15px;font-weight:400}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}
+.theme{min-height:108px;border-radius:22px;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:18px;font-weight:700;box-shadow:0 4px 0 #c4e3f1;transition:transform .1s}
+.theme span{font-size:42px;line-height:1}
+.theme:active{transform:scale(.95)}
+.theme.surprise{background:var(--pink);color:#fff;box-shadow:0 4px 0 #d94b84}
+/* Game */
+#game{display:none}
+.game{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin-top:12px;align-items:start}
+@media(max-width:760px){.game{grid-template-columns:minmax(0,1fr)}}
+.board{background:var(--card);border-radius:26px;padding:10px;box-shadow:0 6px 0 rgba(0,0,0,.12);position:relative}
+#svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+#svg text{font-size:.62px;font-weight:700;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#svg .bg{fill:#fff}
+#svg .alt{fill:#f4fbff}
+#svg .cap{opacity:.55}
+#svg .live{fill:var(--sun);opacity:.75}
+#svg .start{fill:var(--sun);opacity:.85}
+#svg .bad{fill:#ff9b9b;opacity:.6}
+#svg .glow{fill:var(--sun);animation:pulse .5s ease-in-out 5 alternate}
+@keyframes pulse{from{opacity:.15}to{opacity:1}}
+.side{background:var(--card);border-radius:26px;padding:14px;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.ttl{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:26px;line-height:1.1}
+.ttl span{font-size:38px}
+.stars{font-size:22px;letter-spacing:2px;min-height:30px;margin-bottom:6px}
+#list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+#list button{width:100%;min-height:54px;border-radius:16px;background:var(--soft);display:flex;align-items:center;gap:8px;padding:6px 10px;font-size:22px;font-weight:700;letter-spacing:1px;text-align:left}
+#list .pic{font-size:30px;line-height:1}
+#list .done{background:#d9f7dc}
+#list .done .w{text-decoration:line-through;text-decoration-thickness:3px;opacity:.6}
+#list .done::after{content:"✔";margin-left:auto;color:#2f9e44}
+#list .pop{animation:pop .5s}
+@keyframes pop{50%{transform:scale(1.15)}}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.big{flex:1 1 120px;min-height:58px;border-radius:18px;font-size:20px;font-weight:700;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.big:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.hint{background:var(--sun)}
+.new{background:var(--pink);color:#fff}
+#msg{min-height:30px;font-size:20px;font-weight:700;text-align:center;margin:8px 0 0;color:#2f9e44}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* Overlays */
+.ov{position:fixed;inset:0;background:rgba(35,48,90,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+.ov.on{display:flex}
+.box{background:#fff;border-radius:28px;padding:22px;max-width:440px;width:100%;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.15)}
+.box h2{margin:0 0 8px;font-size:38px;line-height:1.1}
+.box .em{font-size:64px;line-height:1.1}
+.set{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:12px 0;border-bottom:2px dashed #e1eef5;font-size:18px}
+.set small{display:block;font-size:14px;opacity:.75}
+.tog{width:64px;height:36px;border-radius:18px;background:#cfd8e3;position:relative;flex:none}
+.tog::after{content:"";position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;transition:left .15s}
+.tog[aria-checked=true]{background:var(--grass)}
+.tog[aria-checked=true]::after{left:32px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:6}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section id="home">
+    <div class="top">
+      <h1>Word hunt!</h1>
+      <button class="round" id="gearH" aria-label="Grown-up settings">⚙️</button>
+    </div>
+    <div class="panel">
+      <p class="lbl">1. How big?</p>
+      <div class="sizes">
+        <button class="size" data-n="10" aria-pressed="true">🐣 Small<small>10 × 10</small></button>
+        <button class="size" data-n="12" aria-pressed="false">🦁 Big<small>12 × 12</small></button>
+      </div>
+    </div>
+    <div class="panel">
+      <p class="lbl">2. Pick a theme</p>
+      <div class="themes" id="themes"></div>
+    </div>
+  </section>
+
+  <section id="game">
+    <div class="top">
+      <button class="round" id="homeBtn" aria-label="Back to themes">🏠</button>
+      <h1 id="gtitle">Word hunt!</h1>
+      <button class="round" id="gearG" aria-label="Grown-up settings">⚙️</button>
+    </div>
+    <div class="game">
+      <div class="board" id="boardBox">
+        <svg id="svg" viewBox="0 0 10 10" role="img" aria-label="Letter grid. Drag across a word, or tap its first letter and then its last letter."></svg>
+      </div>
+      <div class="side">
+        <h2 class="ttl" id="ttl"></h2>
+        <div class="stars" id="stars" aria-live="polite"></div>
+        <ul id="list"></ul>
+        <p id="msg" aria-live="polite"></p>
+        <div class="btns">
+          <button class="big hint" id="hintBtn">💡 Hint</button>
+          <button class="big new" id="newBtn">🔄 New puzzle</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="ov" id="win">
+  <div class="box">
+    <div class="em">🎉🌟🎉</div>
+    <h2 id="winT">You did it!</h2>
+    <p id="winP">You found every word!</p>
+    <div class="btns">
+      <button class="big new" id="againBtn">🔄 Play again</button>
+      <button class="big hint" id="otherBtn">🏠 New theme</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="settings">
+  <div class="box">
+    <h2>For grown-ups</h2>
+    <div class="set"><span>Diagonal words<small>Adds words that go down or up at a slant. Never backwards.</small></span><button class="tog" role="switch" data-k="diag" aria-checked="false" aria-label="Diagonal words"></button></div>
+    <div class="set"><span>Small letters<small>Show a b c instead of A B C.</small></span><button class="tog" role="switch" data-k="lower" aria-checked="false" aria-label="Small letters"></button></div>
+    <div class="set"><span>Say words out loud<small>Reads each word when it is found or tapped.</small></span><button class="tog" role="switch" data-k="speak" aria-checked="true" aria-label="Say words out loud"></button></div>
+    <div class="set"><span>Sounds<small>Happy chimes.</small></span><button class="tog" role="switch" data-k="sound" aria-checked="true" aria-label="Sounds"></button></div>
+    <div class="btns"><button class="big hint" id="closeSet">Done</button></div>
+  </div>
+</div>
+<canvas id="confetti"></canvas>
+
+<script>
+{
+/* ---------- Word lists. Add another language as a new key with the same shape. ---------- */
+const LANG = "en";
+const DATA = {
+  en: {
+    ui: { found: "You found", tryAgain: "Try again!", hintFor: "Look for the letter", cheers: ["Yay!", "Super!", "Great!", "Wow!", "Well done!", "Awesome!"], winT: "You did it!", winP: "You found all {n} words!" },
+    themes: [
+      { id: "farm", name: "Farm", icon: "🐮", words: "COW🐮 PIG🐷 HEN🐔 DUCK🦆 GOAT🐐 SHEEP🐑 HORSE🐴 CHICK🐤 EGG🥚 MILK🥛 CORN🌽 DOG🐶 CAT🐱 MOUSE🐭" },
+      { id: "wild", name: "Wild animals", icon: "🦁", words: "LION🦁 TIGER🐯 BEAR🐻 FOX🦊 WOLF🐺 ZEBRA🦓 SNAKE🐍 PANDA🐼 DEER🦌 CAMEL🐫 HIPPO🦛 KOALA🐨 MONKEY🐒 SLOTH🦥" },
+      { id: "sea", name: "Under the sea", icon: "🐠", words: "FISH🐟 CRAB🦀 SHARK🦈 WHALE🐳 SEAL🦭 SQUID🦑 SHELL🐚 CORAL🪸 OTTER🦦 WAVE🌊 BOAT⛵ SHIP🚢 SAND🏖️ DIVER🤿" },
+      { id: "colors", name: "Colors", icon: "🎨", words: "RED🔴 BLUE🔵 GREEN🟢 PINK🩷 BLACK⚫ WHITE⚪ BROWN🟤 GRAY🩶 GOLD🥇 YELLOW🟡 ORANGE🟠 PURPLE🟣" },
+      { id: "fruit", name: "Fruit", icon: "🍎", words: "APPLE🍎 PEAR🍐 LEMON🍋 MANGO🥭 PEACH🍑 GRAPE🍇 MELON🍈 KIWI🥝 BANANA🍌 CHERRY🍒 BERRY🫐 OLIVE🫒 ORANGE🍊 LIME🟢" },
+      { id: "food", name: "Yummy food", icon: "🍕", words: "PIZZA🍕 CAKE🍰 BREAD🍞 RICE🍚 SOUP🍲 HONEY🍯 PIE🥧 TACO🌮 CHEESE🧀 COOKIE🍪 CANDY🍬 DONUT🍩 PASTA🍝 SALAD🥗 JAM🍓" },
+      { id: "toys", name: "Toys", icon: "🧸", words: "BALL⚽ DOLL🪆 KITE🪁 BLOCK🧱 TEDDY🧸 YOYO🪀 DRUM🥁 ROBOT🤖 TRAIN🚂 CAR🚗 DICE🎲 PUZZLE🧩 CRAYON🖍️ BUBBLE🫧" },
+      { id: "family", name: "Family", icon: "👪", words: "MOM👩 DAD👨 BABY👶 NANA👵 PAPA👴 AUNT👩 UNCLE👨 SISTER👧 KID🧒 HUG🤗 HOME🏠 LOVE❤️ GIRL👧 BOY👦 PET🐶" },
+      { id: "body", name: "My body", icon: "🙂", words: "EYE👁️ EAR👂 NOSE👃 HAND✋ FOOT🦶 LEG🦵 ARM💪 LIPS👄 HAIR💇 TOOTH🦷 TOE🦶 HEAD🙂 HEART❤️ BRAIN🧠" },
+      { id: "weather", name: "Weather", icon: "🌦️", words: "SUN☀️ RAIN🌧️ SNOW❄️ WIND🌬️ CLOUD☁️ FOG🌫️ STORM⛈️ HOT🥵 COLD🥶 ICE🧊 SKY🌤️ WARM😎" },
+      { id: "go", name: "Things that go", icon: "🚗", words: "CAR🚗 BUS🚌 VAN🚐 TRAIN🚆 PLANE✈️ BOAT⛵ SHIP🚢 BIKE🚲 TRUCK🚚 TAXI🚕 ROCKET🚀 TRAM🚊 SLED🛷 TRACTOR🚜" },
+      { id: "space", name: "Space", icon: "🚀", words: "SUN☀️ MOON🌙 STAR⭐ PLANET🪐 ROCKET🚀 EARTH🌍 COMET☄️ ALIEN👽 MARS🔴 UFO🛸 SKY🌌 ORBIT🛰️" },
+      { id: "garden", name: "Garden", icon: "🌷", words: "ROSE🌹 TULIP🌷 TREE🌳 LEAF🍃 SEED🌱 BUG🐛 BEE🐝 ANT🐜 WORM🪱 SNAIL🐌 GRASS🌿 DAISY🌼 FLY🪰 SPIDER🕷️" },
+      { id: "clothes", name: "Clothes", icon: "👕", words: "HAT🎩 CAP🧢 SOCK🧦 SHOE👟 COAT🧥 DRESS👗 SHIRT👕 BOOT🥾 SCARF🧣 GLOVE🧤 JEANS👖 BAG👜 SKIRT👗" },
+      { id: "home", name: "At home", icon: "🏠", words: "BED🛏️ DOOR🚪 SOFA🛋️ LAMP💡 CUP☕ BATH🛁 CHAIR🪑 CLOCK⏰ KEY🔑 BOOK📖 SOAP🧼 SPOON🥄 FORK🍴 TOWEL🧻" },
+      { id: "school", name: "School", icon: "✏️", words: "BOOK📖 PEN🖊️ BAG🎒 RULER📏 PAINT🎨 BUS🚌 MATH➕ PENCIL✏️ CRAYON🖍️ CLOCK⏰ GLUE🧴 PAPER📄 READ📚 DRAW🖌️" },
+      { id: "birds", name: "Birds", icon: "🐦", words: "OWL🦉 DUCK🦆 HEN🐔 SWAN🦢 EAGLE🦅 PARROT🦜 DODO🦤 CHICK🐤 GOOSE🪿 DOVE🕊️ NEST🪺 EGG🥚 WING🪽 ROBIN🐦" },
+      { id: "music", name: "Music", icon: "🎵", words: "DRUM🥁 BELL🔔 SONG🎵 BANJO🪕 PIANO🎹 FLUTE🪈 HORN📯 SING🎤 DANCE💃 NOTE🎶 HARP🎼 BAND🎸" },
+      { id: "party", name: "Party", icon: "🎉", words: "CAKE🎂 GIFT🎁 HAT🥳 PARTY🎉 CANDY🍬 BOW🎀 FUN😄 GAMES🎲 CARD💌 CANDLE🕯️ SMILE😊 DANCE💃" },
+      { id: "sports", name: "Sports", icon: "⚽", words: "BALL⚽ BAT🏏 GOAL🥅 SWIM🏊 RUN🏃 KICK🦵 SKATE⛸️ SKI⛷️ GOLF⛳ JUMP🤸 BIKE🚲 RACE🏁 NET🏐" },
+      { id: "feelings", name: "Feelings", icon: "😊", words: "HAPPY😊 SAD😢 MAD😠 GLAD😁 LOVE❤️ SCARED😨 CALM😌 SILLY🤪 SHY😳 TIRED😴 KIND🥰 BRAVE🦸" },
+      { id: "numbers", name: "Numbers", icon: "🔢", words: "ONE1️⃣ TWO2️⃣ THREE3️⃣ FOUR4️⃣ FIVE5️⃣ SIX6️⃣ SEVEN7️⃣ EIGHT8️⃣ NINE9️⃣ TEN🔟" },
+      { id: "shapes", name: "Shapes", icon: "🔷", words: "CIRCLE⭕ SQUARE🟥 STAR⭐ HEART❤️ OVAL🥚 CUBE🧊 CONE🍦 LINE➖ DOT⚫ CROSS❌" },
+      { id: "winter", name: "Winter fun", icon: "⛄", words: "SNOW❄️ ICE🧊 SLED🛷 SCARF🧣 GLOVE🧤 COLD🥶 SKI⛷️ BOOTS🥾 COCOA☕ SANTA🎅 TREE🎄 GIFT🎁 BELL🔔 STAR⭐ ELF🧝" }
+    ]
+  }
+};
+const L = DATA[LANG];
+// Turn "COW🐮 PIG🐷" into [{w:"COW", e:"🐮"}, ...]
+L.themes.forEach(t => { t.list = t.words.split(" ").map(s => { const m = s.match(/^([A-Z]+)(.+)$/); return { w: m[1], e: m[2] }; }); });
+
+/* Letter runs that must never appear by accident (stored reversed). Checked in all 8 directions. */
+const BAD = ["SSA","XES","KCUF","KUF","TIHS","KCID","KCOC","MUC","TIT","GAF","EEP","OOP","POOP","FTW","NMAD","LLEH","PARC","SSIP","IZAN","KKK","TAF","YLGU","EID","LLIK","ETAH","BMUD","TOIDI","TTUB","BOOB","YSSUP","TULS","EROHW","EPAR","REGGIN","AGGIN","GIN","PAJ"].map(s => s.split("").reverse().join(""));
+const BAD_SET = BAD;
+const FILL = "AABCDEEEFGHIIKLMNOOPRSSTTUUWY"; // no Q, X, Z, J, V: fewer odd-looking letters
+
+/* ---------- Settings ---------- */
+const store = { get(k, d) { try { const v = localStorage.getItem("kidsws:" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+                set(k, v) { try { localStorage.setItem("kidsws:" + k, JSON.stringify(v)); } catch (e) {} } };
+const S = { n: store.get("n", 10), diag: store.get("diag", false), lower: store.get("lower", false), speak: store.get("speak", true), sound: store.get("sound", true) };
+
+const $ = id => document.getElementById(id);
+const svg = $("svg"), NS = "http://www.w3.org/2000/svg";
+let theme = null, P = null, found = new Set(), sel = null, tapStart = null, downAt = null, moved = false, hintIdx = 0, colorIdx = 0;
+const COLORS = ["#ff6fa5", "#5ec8f2", "#5fd068", "#ffa94d", "#b197fc", "#ffd23f", "#63e6be", "#ff8787", "#74c0fc", "#d0bfff"];
+
+/* ---------- Puzzle generator ---------- */
+function dirs() {
+  const d = [[0, 1], [1, 0]];
+  if (S.diag) d.push([1, 1], [-1, 1]);
+  return d;
+}
+const ALL8 = [[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0],[-1,-1],[1,-1]];
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function makePuzzle(t, N) {
+  const want = N === 10 ? 6 + Math.floor(Math.random() * 3) : 8 + Math.floor(Math.random() * 3);
+  for (let attempt = 0; attempt < 300; attempt++) {
+    const grid = Array.from({ length: N }, () => Array(N).fill(""));
+    const placed = [];
+    const pool = shuffle(t.list.filter(x => x.w.length <= N).slice());
+    const D = dirs();
+    for (const item of pool) {
+      if (placed.length >= want) break;
+      const w = item.w, spots = [];
+      // Skip a word hidden inside another one in this puzzle (EAR in HEART), so every word has one clear answer.
+      const rv = x => x.split("").reverse().join("");
+      if (placed.some(p => p.w.includes(w) || w.includes(p.w) || rv(p.w).includes(w) || rv(w).includes(p.w))) continue;
+      for (const [dr, dc] of D) for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+        const er = r + dr * (w.length - 1), ec = c + dc * (w.length - 1);
+        if (er < 0 || er >= N || ec < 0 || ec >= N) continue;
+        let ok = true, cross = 0;
+        for (let i = 0; i < w.length; i++) { const g = grid[r + dr * i][c + dc * i]; if (g && g !== w[i]) { ok = false; break; } if (g) cross++; }
+        if (ok && cross < w.length) spots.push([r, c, dr, dc, cross]);
+      }
+      if (!spots.length) continue;
+      // Spread words out: prefer a mix of directions, favour diagonals a bit when on.
+      shuffle(spots);
+      const s = spots[0];
+      for (let i = 0; i < w.length; i++) grid[s[0] + s[2] * i][s[1] + s[3] * i] = w[i];
+      placed.push({ w, e: item.e, r: s[0], c: s[1], dr: s[2], dc: s[3] });
+    }
+    if (placed.length < want) continue;
+    const isWord = grid.map(row => row.map(ch => !!ch));
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (!grid[r][c]) grid[r][c] = FILL[Math.floor(Math.random() * FILL.length)];
+    if (cleanFill(grid, isWord, placed, N)) return { N, grid, words: placed };
+  }
+  return null;
+}
+
+/* Find every run in 8 directions; reroll filler letters that make a rude run or a second copy of a puzzle word. */
+function cleanFill(grid, isWord, placed, N) {
+  const targets = placed.map(p => p.w);
+  const ownKey = new Set(placed.map(p => cellsKey(p.r, p.c, p.dr, p.dc, p.w.length)));
+  for (let round = 0; round < 200; round++) {
+    let bad = null;
+    outer:
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) for (const [dr, dc] of ALL8) {
+      for (const list of [BAD_SET, targets]) for (const w of list) {
+        const er = r + dr * (w.length - 1), ec = c + dc * (w.length - 1);
+        if (er < 0 || er >= N || ec < 0 || ec >= N) continue;
+        let m = true;
+        for (let i = 0; i < w.length; i++) if (grid[r + dr * i][c + dc * i] !== w[i]) { m = false; break; }
+        if (!m) continue;
+        if (list === targets && ownKey.has(cellsKey(r, c, dr, dc, w.length))) continue;
+        const fillers = [];
+        for (let i = 0; i < w.length; i++) { const rr = r + dr * i, cc = c + dc * i; if (!isWord[rr][cc]) fillers.push([rr, cc]); }
+        if (!fillers.length) {
+          // Made only of puzzle-word letters. Fine if it sits inside one word (HELL inside SHELL); otherwise start over.
+          const cells = []; for (let i = 0; i < w.length; i++) cells.push((r + dr * i) + "," + (c + dc * i));
+          const inOne = list === BAD_SET && placed.some(p => { const k = new Set(cellsKey(p.r, p.c, p.dr, p.dc, p.w.length).split("|")); return cells.every(x => k.has(x)); });
+          if (inOne) continue;
+          return false;
+        }
+        bad = fillers; break outer;
+      }
+    }
+    if (!bad) return true;
+    const [rr, cc] = bad[Math.floor(Math.random() * bad.length)];
+    grid[rr][cc] = FILL[Math.floor(Math.random() * FILL.length)];
+  }
+  return false;
+}
+function cellsKey(r, c, dr, dc, len) {
+  const a = [];
+  for (let i = 0; i < len; i++) a.push((r + dr * i) + "," + (c + dc * i));
+  return a.sort().join("|");
+}
+
+/* ---------- Drawing ---------- */
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (parent || svg).appendChild(e); return e; }
+let layerFound, layerSel, layerHint;
+function capsule(r0, c0, r1, c1, cls, fill, parent) {
+  const x0 = c0 + .5, y0 = r0 + .5, x1 = c1 + .5, y1 = r1 + .5;
+  const len = Math.hypot(x1 - x0, y1 - y0), ang = Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI;
+  const a = { x: x0 - .42, y: y0 - .42, width: len + .84, height: .84, rx: .42, transform: `rotate(${ang} ${x0} ${y0})`, "class": cls };
+  if (fill) a.fill = fill;
+  return el("rect", a, parent);
+}
+function drawBoard() {
+  const N = P.N;
+  svg.setAttribute("viewBox", `0 0 ${N} ${N}`);
+  svg.innerHTML = "";
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) el("rect", { x: c, y: r, width: 1, height: 1, "class": (r + c) % 2 ? "alt" : "bg" });
+  layerFound = el("g", {}); layerHint = el("g", {}); layerSel = el("g", {});
+  const tg = el("g", {});
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    const t = el("text", { x: c + .5, y: r + .54 }, tg);
+    t.textContent = S.lower ? P.grid[r][c].toLowerCase() : P.grid[r][c];
+  }
+  P.words.forEach((w, i) => { if (found.has(i)) drawFound(i); });
+}
+function drawFound(i) {
+  const w = P.words[i], n = w.w.length - 1;
+  capsule(w.r, w.c, w.r + w.dr * n, w.c + w.dc * n, "cap", w.color, layerFound);
+}
+function drawSel() {
+  layerSel.innerHTML = "";
+  if (sel) capsule(sel.r0, sel.c0, sel.r1, sel.c1, "live", null, layerSel);
+  else if (tapStart) el("circle", { cx: tapStart[1] + .5, cy: tapStart[0] + .5, r: .42, "class": "start" }, layerSel);
+}
+function show(word) { return S.lower ? word.toLowerCase() : word; }
+function drawList() {
+  $("list").innerHTML = P.words.map((w, i) =>
+    `<li><button data-i="${i}" class="${found.has(i) ? "done" : ""}"><span class="pic" aria-hidden="true">${w.e}</span><span class="w">${show(w.w)}</span></button></li>`).join("");
+  $("stars").textContent = "⭐".repeat(found.size) + "☆".repeat(P.words.length - found.size);
+}
+
+/* ---------- Selecting (drag, or tap first letter then last letter) ---------- */
+function cellAt(evt) {
+  const pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+  const p = pt.matrixTransform(svg.getScreenCTM().inverse()), N = P.N;
+  return [Math.max(0, Math.min(N - 1, Math.floor(p.y))), Math.max(0, Math.min(N - 1, Math.floor(p.x)))];
+}
+function snap(r0, c0, r, c) {
+  const dr = r - r0, dc = c - c0, N = P.N;
+  if (!dr && !dc) return [r0, c0];
+  let ur, uc, len;
+  if (S.diag) {
+    const oct = Math.round(Math.atan2(dr, dc) / (Math.PI / 4));
+    ur = Math.round(Math.sin(oct * Math.PI / 4)); uc = Math.round(Math.cos(oct * Math.PI / 4));
+    len = ur && uc ? Math.round((Math.abs(dr) + Math.abs(dc)) / 2) : Math.max(Math.abs(dr), Math.abs(dc));
+  } else if (Math.abs(dc) >= Math.abs(dr)) { ur = 0; uc = Math.sign(dc); len = Math.abs(dc); }
+  else { ur = Math.sign(dr); uc = 0; len = Math.abs(dr); }
+  while (len > 0) { const er = r0 + ur * len, ec = c0 + uc * len; if (er >= 0 && er < N && ec >= 0 && ec < N) return [er, ec]; len--; }
+  return [r0, c0];
+}
+svg.addEventListener("pointerdown", e => {
+  if (!P) return;
+  e.preventDefault(); svg.setPointerCapture(e.pointerId); unlockAudio();
+  const [r, c] = cellAt(e);
+  downAt = [r, c]; moved = false; sel = { r0: r, c0: c, r1: r, c1: c }; drawSel();
+});
+svg.addEventListener("pointermove", e => {
+  if (!sel || !downAt) return;
+  const [r, c] = cellAt(e), [er, ec] = snap(sel.r0, sel.c0, r, c);
+  if (er !== sel.r1 || ec !== sel.c1) { sel.r1 = er; sel.c1 = ec; moved = true; drawSel(); }
+});
+svg.addEventListener("pointerup", () => {
+  if (!sel || !downAt) return;
+  const s = sel; sel = null; downAt = null;
+  if (!moved || (s.r0 === s.r1 && s.c0 === s.c1)) {
+    if (tapStart && !(tapStart[0] === s.r0 && tapStart[1] === s.c0)) {
+      const [er, ec] = snap(tapStart[0], tapStart[1], s.r0, s.c0), ts = tapStart; tapStart = null;
+      tryWord(ts[0], ts[1], er, ec);
+    } else { tapStart = tapStart ? null : [s.r0, s.c0]; drawSel(); }
+    return;
+  }
+  tapStart = null; tryWord(s.r0, s.c0, s.r1, s.c1);
+});
+svg.addEventListener("pointercancel", () => { sel = null; downAt = null; drawSel(); });
+
+function tryWord(r0, c0, r1, c1) {
+  let hit = -1;
+  P.words.forEach((w, i) => {
+    const n = w.w.length - 1, er = w.r + w.dr * n, ec = w.c + w.dc * n;
+    if (hit < 0 && ((w.r === r0 && w.c === c0 && er === r1 && ec === c1) || (w.r === r1 && w.c === c1 && er === r0 && ec === c0))) hit = i;
+  });
+  drawSel();
+  if (hit >= 0 && !found.has(hit)) {
+    found.add(hit);
+    P.words[hit].color = COLORS[colorIdx++ % COLORS.length];
+    drawFound(hit); drawList();
+    const b = $("list").querySelector(`[data-i="${hit}"]`); if (b) b.classList.add("pop");
+    const cheer = L.ui.cheers[Math.floor(Math.random() * L.ui.cheers.length)];
+    $("msg").textContent = `${cheer} ${P.words[hit].e} ${show(P.words[hit].w)}`;
+    layerHint.innerHTML = "";
+    chime(found.size === P.words.length);
+    say(P.words[hit].w);
+    if (found.size === P.words.length) setTimeout(win, 700);
+  } else if (hit < 0 && (r0 !== r1 || c0 !== c1)) {
+    $("msg").textContent = L.ui.tryAgain;
+    const box = $("boardBox"); box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake");
+  }
+}
+
+/* ---------- Hint: flash the first letter of a word still to find ---------- */
+function hint(i) {
+  if (!P) return;
+  const left = P.words.map((_, k) => k).filter(k => !found.has(k));
+  if (!left.length) return;
+  if (i === undefined || found.has(i)) i = left[hintIdx++ % left.length];
+  const w = P.words[i];
+  layerHint.innerHTML = "";
+  el("rect", { x: w.c + .06, y: w.r + .06, width: .88, height: .88, rx: .25, "class": "glow" }, layerHint);
+  $("msg").textContent = `${w.e} ${show(w.w)}: ${L.ui.hintFor} ${show(w.w[0])}`;
+}
+$("hintBtn").onclick = () => hint();
+$("list").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const i = +b.dataset.i; unlockAudio(); say(P.words[i].w);
+  if (!found.has(i)) hint(i);
+});
+
+/* ---------- Sound and speech (all on the device, nothing sent anywhere) ---------- */
+let ac = null;
+function unlockAudio() { if (!S.sound || ac) return; try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+function chime(big) {
+  if (!S.sound || !ac) return;
+  const notes = big ? [523, 659, 784, 1047, 1319] : [659, 880];
+  notes.forEach((f, i) => {
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .11;
+    o.type = "triangle"; o.frequency.value = f;
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.25, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .35);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .4);
+  });
+}
+function say(text) {
+  if (!S.speak || !("speechSynthesis" in window)) return;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.toLowerCase()); u.lang = "en-US"; u.rate = .85; u.pitch = 1.15; speechSynthesis.speak(u); } catch (e) {}
+}
+
+/* ---------- Win + confetti ---------- */
+function win() {
+  $("winT").textContent = L.ui.winT;
+  $("winP").textContent = L.ui.winP.replace("{n}", P.words.length);
+  $("win").classList.add("on");
+  confetti();
+  say(L.ui.winT);
+}
+function confetti() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cv = $("confetti"), ctx = cv.getContext("2d"), dpr = devicePixelRatio || 1;
+  cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; ctx.scale(dpr, dpr);
+  const bits = Array.from({ length: 140 }, () => ({ x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * .5, vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 3, s: 6 + Math.random() * 8, a: Math.random() * 6, va: (Math.random() - .5) * .3, c: COLORS[Math.floor(Math.random() * COLORS.length)], star: Math.random() < .3 }));
+  const end = performance.now() + 3500;
+  (function frame(now) {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    bits.forEach(b => {
+      b.x += b.vx; b.y += b.vy; b.a += b.va;
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.a); ctx.fillStyle = b.c;
+      if (b.star) { ctx.font = b.s * 2 + "px sans-serif"; ctx.fillText("⭐", 0, 0); } else ctx.fillRect(-b.s / 2, -b.s / 4, b.s, b.s / 2);
+      ctx.restore();
+    });
+    if (now < end) requestAnimationFrame(frame); else ctx.clearRect(0, 0, innerWidth, innerHeight);
+  })(performance.now());
+}
+
+/* ---------- Screens ---------- */
+function startGame(t) {
+  theme = t;
+  P = makePuzzle(t, S.n);
+  if (!P) { $("msg").textContent = "Oops, try again!"; return; }
+  found = new Set(); tapStart = null; sel = null; hintIdx = 0; colorIdx = Math.floor(Math.random() * COLORS.length);
+  $("home").style.display = "none"; $("game").style.display = "block";
+  $("gtitle").textContent = "Word hunt!";
+  $("ttl").innerHTML = `<span aria-hidden="true">${t.icon}</span>`; $("ttl").append(t.name);
+  $("msg").textContent = "";
+  $("win").classList.remove("on");
+  drawBoard(); drawList();
+  scrollTo(0, 0);
+}
+function goHome() { $("game").style.display = "none"; $("home").style.display = "block"; $("win").classList.remove("on"); P = null; }
+$("themes").innerHTML = `<button class="theme surprise" data-i="-1"><span aria-hidden="true">🎁</span>Surprise me!</button>` +
+  L.themes.map((t, i) => `<button class="theme" data-i="${i}"><span aria-hidden="true">${t.icon}</span>${t.name}</button>`).join("");
+$("themes").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  unlockAudio();
+  const i = +b.dataset.i;
+  startGame(i < 0 ? L.themes[Math.floor(Math.random() * L.themes.length)] : L.themes[i]);
+});
+document.querySelectorAll(".size").forEach(b => b.onclick = () => {
+  S.n = +b.dataset.n; store.set("n", S.n);
+  document.querySelectorAll(".size").forEach(x => x.setAttribute("aria-pressed", x === b));
+});
+document.querySelectorAll(".size").forEach(x => x.setAttribute("aria-pressed", +x.dataset.n === S.n));
+$("newBtn").onclick = () => startGame(theme);
+$("againBtn").onclick = () => startGame(theme);
+$("otherBtn").onclick = goHome;
+$("homeBtn").onclick = goHome;
+
+/* ---------- Grown-up settings ---------- */
+const openSet = () => $("settings").classList.add("on");
+$("gearH").onclick = openSet; $("gearG").onclick = openSet;
+$("closeSet").onclick = () => $("settings").classList.remove("on");
+$("settings").addEventListener("click", e => { if (e.target.id === "settings") $("settings").classList.remove("on"); });
+document.querySelectorAll(".tog").forEach(t => {
+  const k = t.dataset.k;
+  t.setAttribute("aria-checked", S[k]);
+  t.onclick = () => {
+    S[k] = !S[k]; store.set(k, S[k]); t.setAttribute("aria-checked", S[k]);
+    if (k === "lower" && P) { drawBoard(); drawList(); }
+    if (k === "diag" && P) startGame(theme); // new puzzle with the new directions
+  };
+});
+}
+</script>
+</body>
+</html>
