@@ -443,28 +443,92 @@ $("list").onclick = function (e) {
 };
 
 /* ---------- Sound and speech (all on the device, nothing sent anywhere) ---------- */
-var ac = null;
+var ac = null, spoke = false, unlockedTag = false, voice = null;
+// A tiny silent WAV played through an <audio> tag. On iPhone/iPad this lets the chimes play
+// even when the ring/silent switch is on (otherwise iOS mutes web sounds).
+function silentWav() {
+  var n = 800, b = [], i;
+  function s(x) { for (var k = 0; k < x.length; k++) b.push(x.charCodeAt(k)); }
+  function u32(v) { b.push(v & 255, (v >> 8) & 255, (v >> 16) & 255, (v >> 24) & 255); }
+  function u16(v) { b.push(v & 255, (v >> 8) & 255); }
+  s("RIFF"); u32(36 + n); s("WAVE"); s("fmt "); u32(16); u16(1); u16(1); u32(8000); u32(8000); u16(1); u16(8); s("data"); u32(n);
+  for (i = 0; i < n; i++) b.push(128);
+  var bin = ""; for (i = 0; i < b.length; i++) bin += String.fromCharCode(b[i]);
+  return "data:audio/wav;base64," + btoa(bin);
+}
+var tag = null;
 function unlockAudio() {
-  if (!S.sound || ac) return;
-  try { var AC = window.AudioContext || window.webkitAudioContext; if (AC) ac = new AC(); } catch (e) { ac = null; }
+  if (S.sound) {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!ac && AC) ac = new AC();
+      if (ac) {
+        if (ac.state === "suspended" && ac.resume) ac.resume();
+        // Play one silent sample: iOS only starts web audio from inside a tap.
+        var buf = ac.createBuffer(1, 1, 22050), src = ac.createBufferSource();
+        src.buffer = buf; src.connect(ac.destination);
+        if (src.start) src.start(0); else if (src.noteOn) src.noteOn(0);
+      }
+    } catch (e) {}
+    if (!unlockedTag) {
+      try {
+        tag = tag || document.createElement("audio");
+        tag.setAttribute("x-webkit-airplay", "deny"); tag.preload = "auto"; tag.loop = true; tag.src = silentWav();
+        var pr = tag.play(); if (pr && pr.then) pr.then(function () { unlockedTag = true; }, function () {}); else unlockedTag = true;
+      } catch (e) {}
+    }
+  }
+  if (S.speak && !spoke && window.speechSynthesis && window.SpeechSynthesisUtterance) {
+    // iOS needs the first speech to start inside a tap. Say nothing, quietly.
+    try { var u = new SpeechSynthesisUtterance(" "); u.volume = 0; window.speechSynthesis.speak(u); spoke = true; } catch (e) {}
+  }
+}
+// Every tap or click (after the finger lifts, which is what iOS counts) re-unlocks sound if needed.
+document.addEventListener("touchend", unlockAudio, true);
+document.addEventListener("click", unlockAudio, true);
+document.addEventListener("visibilitychange", function () { if (document.hidden && tag) { try { tag.pause(); } catch (e) {} unlockedTag = false; } if (!document.hidden && ac && ac.state === "suspended" && ac.resume) { try { ac.resume(); } catch (e) {} } }, false);
+function pickVoice() {
+  try {
+    var vs = window.speechSynthesis.getVoices(), best = null;
+    for (var i = 0; i < vs.length; i++) {
+      var l = (vs[i].lang || "").replace("_", "-");
+      if (l.indexOf("en-US") === 0 && (!best || vs[i].localService)) best = vs[i];
+      else if (!best && l.indexOf("en") === 0) best = vs[i];
+    }
+    if (best) voice = best;
+  } catch (e) {}
+}
+if (window.speechSynthesis) {
+  pickVoice();
+  try { window.speechSynthesis.onvoiceschanged = pickVoice; } catch (e) {}
 }
 function chime(big) {
   if (!S.sound || !ac) return;
   try {
+    if (ac.state === "suspended" && ac.resume) ac.resume();
     var notes = big ? [523, 659, 784, 1047, 1319] : [659, 880];
     each(notes, function (f, i) {
-      var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .11;
+      var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + .02 + i * .11;
       o.type = "triangle"; o.frequency.value = f;
-      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.25, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .35);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.3, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .35);
       o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + .4);
     });
   } catch (e) {}
 }
 function say(text) {
   if (!S.speak || !window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
-  try { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text.toLowerCase()); u.lang = "en-US"; u.rate = .85; u.pitch = 1.15; window.speechSynthesis.speak(u); } catch (e) {}
+  try {
+    var ss = window.speechSynthesis;
+    // On iOS 15, cancel() right before speak() can swallow the new word, so only cancel when something is talking.
+    if (ss.speaking || ss.pending) ss.cancel();
+    var u = new SpeechSynthesisUtterance(text.toLowerCase());
+    if (!voice) pickVoice();
+    if (voice) u.voice = voice;
+    u.lang = "en-US"; u.rate = .85; u.pitch = 1.15; u.volume = 1;
+    ss.speak(u);
+    if (ss.paused && ss.resume) ss.resume();
+  } catch (e) {}
 }
-
 /* ---------- Win + confetti ---------- */
 function win() {
   txt($("winT"), L.ui.winT);
@@ -533,6 +597,7 @@ each(qsa(".tog"), function (t) {
   t.setAttribute("aria-checked", String(S[k]));
   t.onclick = function () {
     S[k] = !S[k]; sset(k, S[k]); t.setAttribute("aria-checked", String(S[k]));
+    if (k === "sound" && !S[k] && tag) { try { tag.pause(); } catch (e) {} unlockedTag = false; }
     if (k === "lower" && P) { drawBoard(); drawList(); }
     if (k === "diag" && P) startGame(theme); // new puzzle with the new directions
   };
