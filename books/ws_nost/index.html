@@ -275,6 +275,13 @@
     body.theme-light .memory-card { background: #fafaf9; }
     .side-quiet { padding-top: 1rem; padding-bottom: 1rem; }
     @media (pointer: coarse) { .decade-switch button { min-height: 44px; } }
+    .pdf-card { border-color: rgba(249, 115, 22, 0.65); }
+    .btn-big { font-size: 0.9rem; padding: 0.7rem 1rem; }
+    .no-reg { margin-top: 0.55rem; text-align: center; font-weight: 700; font-size: 0.95rem; }
+    .pdf-shortcut { display: none; align-items: center; gap: 0.3rem; text-decoration: none; font-weight: 700; font-size: 0.85rem; color: #111827; background: linear-gradient(135deg, #f97316, #fb923c); border-radius: 999px; padding: 0.35rem 0.8rem; white-space: nowrap; }
+    @media (max-width: 900px) { .pdf-shortcut { display: inline-flex; } }
+    @media (pointer: coarse) { .pdf-shortcut { min-height: 44px; } }
+    @media (max-width: 520px) { #board text { font-size: 0.78px; } }
     @media (max-width: 520px) { .words { grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: 0.98rem; } .decade-switch button { font-size: 0.85rem; } }
   </style>
 </head>
@@ -316,6 +323,7 @@
             <button type="button" data-coll="book" disabled>Book puzzles</button>
             <button type="button" data-coll="bonus" disabled>Bonus puzzles</button>
           </div>
+          <a class="pdf-shortcut js-pdf" data-file="bonus" data-where="shortcut" href="/ws2/pdf/Nostalgic_Word_Search_Bonus_Puzzles.pdf" target="_blank" rel="noopener" download aria-label="Download the 50 bonus puzzles (PDF)">&#8681; Bonus PDF</a>
         </div>
 
         <div class="decade-switch" role="group" aria-label="Decade">
@@ -394,6 +402,13 @@
     </section>
 
     <div class="side-column">
+      <aside class="side-card pdf-card" id="bonus-pdf" aria-labelledby="pdf-heading">
+        <h2 id="pdf-heading" class="side-heading">50 Free Bonus Puzzles</h2>
+        <p class="side-sub">All 50 bonus puzzles in one printable PDF, ten from each decade, with large print and complete solutions at the back.</p>
+        <a class="btn btn-primary btn-wide btn-big js-pdf" data-file="bonus" href="/ws2/pdf/Nostalgic_Word_Search_Bonus_Puzzles.pdf" target="_blank" rel="noopener" download>Download the bonus puzzles (PDF)</a>
+        <p class="no-reg">No registration. No email required.</p>
+        <p class="side-sub" style="margin:0.6rem 0 0;font-size:0.88rem;">Prefer the screen? Choose <b>Bonus puzzles</b> above the grid to play them here.</p>
+      </aside>
       <aside class="side-card">
         <h2 class="side-heading">Stuck? Get a hint</h2>
         <p class="side-sub">
@@ -402,13 +417,6 @@
           Press <b>Hint</b> without choosing a word and one is picked for you.
         </p>
         <p class="side-sub" style="margin:0">To check a whole puzzle, press <b>Show solution</b> twice. Every puzzle, in the book and in the bonus set, has its complete solution here.</p>
-      </aside>
-
-      <aside class="side-card" aria-labelledby="pdf-heading">
-        <h2 id="pdf-heading" class="side-heading">Print the 50 bonus puzzles</h2>
-        <p class="side-sub">All 50 bonus puzzles in one printable PDF, ten from each decade, with large print and complete solutions at the back.</p>
-        <a class="btn btn-wide js-pdf" data-file="bonus" href="/ws2/pdf/Nostalgic_Word_Search_Bonus_Puzzles.pdf" target="_blank" rel="noopener" download>Download the bonus puzzles (PDF)</a>
-        <p class="side-sub" style="margin:0.65rem 0 0;font-size:0.88rem;">Prefer the screen? Choose <b>Bonus puzzles</b> above the grid to play them here.</p>
       </aside>
 
       <aside class="side-card">
@@ -638,7 +646,7 @@
     if (P) { p.puzzle_number = P.n; p.puzzle_code = code(C, P.n); p.level = C; p.decade = P.d; }
     track(name, Object.assign(p, extra || {}));
   }
-  /* One companion_used event per puzzle per visit. */
+  /* One companion_used event per puzzle per visit: on the first word found by hand, or the first hint or solution. */
   const usedOn = new Set();
   function markUsed(action) {
     if (!P || usedOn.has(C + P.n)) return; usedOn.add(C + P.n);
@@ -751,6 +759,7 @@
     });
     if (hit >= 0 && !(hit in st.f)) {
       markFound(hit, false);
+      markUsed("found");
       status("Found " + display(P.w[hit]) + "!");
     } else if (hit >= 0) {
       status(display(P.w[hit]) + " is already found.");
@@ -847,13 +856,13 @@
     if (id !== "btn-solution" || !showSolution) b.textContent = ARM[id];
   }
   function disarmAll() { Object.keys(ARM).forEach(disarm); }
-  /* Returns true on the second tap within 3 seconds. */
+  /* Returns true on the second tap within 5 seconds. */
   function confirmTap(id, prompt) {
     const b = $(id);
     if (b.classList.contains("armed")) { disarm(id); return true; }
     disarmAll();
     b.classList.add("armed"); b.textContent = prompt;
-    armTimers[id] = setTimeout(() => disarm(id), 3000);
+    armTimers[id] = setTimeout(() => disarm(id), 5000);
     return false;
   }
 
@@ -1098,7 +1107,7 @@
     else if (e.key === "ArrowRight" && P.n < COLLS[C].total) openPuzzle(C, P.n + 1, null, "next");
   });
 
-  document.querySelectorAll(".js-pdf").forEach(a => a.addEventListener("click", () => ev("solutions_pdf_download", { file: a.dataset.file || "bonus" })));
+  document.querySelectorAll(".js-pdf").forEach(a => a.addEventListener("click", () => ev("solutions_pdf_download", { file: a.dataset.file || "bonus", where: a.dataset.where || "card" })));
   $("catalogue-link").addEventListener("click", () => ev("catalogue_click"));
   window.addEventListener("pagehide", () => { if (P) stopTimer(); });
 
