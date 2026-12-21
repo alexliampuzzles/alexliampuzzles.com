@@ -310,12 +310,28 @@
     #board .h-ring { fill: none; stroke: var(--accent); stroke-width: 0.07; }
     #board .h-block { fill: none; stroke: #3b82f6; stroke-width: 0.06; }
     #board .h-wrong { fill: none; stroke: #ef4444; stroke-width: 0.08; }
-    .pad { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.8rem; }
-    .pad button { appearance: none; border-radius: 0.7rem; border: 1px solid rgba(148, 163, 184, 0.6); background: var(--btn-bg); color: var(--text); font: inherit; font-size: 1.3rem; font-weight: 700; padding: 0.45rem 0; cursor: pointer; min-height: 48px; position: relative; }
+    /* Digit pad as on the site's Sudoku page: 1-9 in a 3x3 block, Undo / Erase / Notes in a fourth column. */
+    .pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.15fr); gap: 0.4rem; margin-top: 0.8rem; }
+    .pad button { appearance: none; border-radius: 999px; border: 1px solid rgba(148, 163, 184, 0.6); background: var(--btn-bg); color: var(--text); font: inherit; cursor: pointer; min-height: 44px; position: relative; }
+    .pad button.digit { font-size: 1.25rem; font-weight: 600; }
     .pad button:hover { border-color: var(--accent); }
-    .pad button:disabled { opacity: 0.35; cursor: default; }
-    .pad button .left { position: absolute; right: 0.3rem; bottom: 0.1rem; font-size: 0.62rem; font-weight: 600; color: var(--text-muted); }
-    .pad-tools { display: flex; gap: 0.5rem; justify-content: center; margin-top: 0.55rem; flex-wrap: wrap; }
+    .pad button:disabled { opacity: 0.4; cursor: default; }
+    .pad button .left { position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%); font-size: 0.62rem; font-weight: 600; color: var(--text-muted); }
+    .pad .side { font-size: 0.95rem; font-weight: 500; }
+    .pad .undo { background: #fef9c3; border-color: #fde68a; color: #a16207; }
+    .pad .erase { background: #fee2e2; border-color: #fecaca; color: #dc2626; }
+    .pad .notes.on { background: var(--accent-strong); border-color: var(--accent); color: var(--accent); font-weight: 700; }
+    body.theme-dark .pad .undo { background: rgba(250, 204, 21, 0.12); border-color: rgba(250, 204, 21, 0.45); color: #facc15; }
+    body.theme-dark .pad .erase { background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.5); color: #f87171; }
+    .btn.tone-cand { border-color: rgba(99, 102, 241, 0.75); }
+    .btn, .pad button, .word { -webkit-tap-highlight-color: transparent; }
+    @media (max-width: 520px) {
+      .pad { gap: 0.3rem; }
+      .pad button .left { right: 0.45rem; }
+      .pad .side { font-size: 0.85rem; }
+      .tool-row { gap: 0.3rem; }
+      .tool-row .btn { font-size: 0.66rem; letter-spacing: 0.02em; padding: 0.4rem 0.35rem; }
+    }
     .btn.on { background: var(--accent-strong); border-color: var(--accent); color: var(--accent); }
     .tip-card { margin-top: 1rem; padding: 0.9rem 1rem; border-radius: 1rem; border: 1px solid var(--border-subtle); }
     body.theme-light .tip-card { background: #fafaf9; }
@@ -327,7 +343,6 @@
       #board .s-given, #board .s-user, #board .s-show { font-size: 0.66px; }
       #board .s-note { font-size: 0.29px; }
       .words { grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: 0.98rem; }
-      .pad { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     }
   </style>
 </head>
@@ -410,17 +425,16 @@
       </div>
 
       <div id="sudoku-tools" hidden>
-        <div class="pad" id="pad" aria-label="Digits"></div>
-        <div class="pad-tools">
-          <button id="btn-notes" class="btn" type="button" aria-pressed="false">Notes: off</button>
-          <button id="btn-cands" class="btn" type="button" aria-pressed="false">Candidates: off</button>
-          <button id="btn-erase" class="btn" type="button">Erase</button>
-          <button id="btn-undo" class="btn" type="button">Undo</button>
+        <div class="pad" id="pad" aria-label="Digits">
+          <button id="btn-undo" class="side undo" type="button" style="grid-row:1;grid-column:4">&#8630; Undo</button>
+          <button id="btn-erase" class="side erase" type="button" style="grid-row:2;grid-column:4">&#9003; Erase</button>
+          <button id="btn-notes" class="side notes" type="button" style="grid-row:3;grid-column:4" aria-pressed="false">&#9998; Notes</button>
         </div>
       </div>
 
       <div class="tool-row">
         <button id="btn-hint" class="btn tone-go" type="button" disabled>Hint</button>
+        <button id="btn-cands" class="btn tone-cand" type="button" aria-pressed="false" hidden>Candidates</button>
         <button id="btn-solution" class="btn tone-alert" type="button" disabled>Show solution</button>
         <button id="btn-restart" class="btn" type="button" disabled>Restart</button>
       </div>
@@ -627,6 +641,38 @@
     (parent || svg).appendChild(e); return e;
   }
 
+  /* ---------- Letter placement ----------
+     Letters and digits are centred on their cell by their cap height, measured in the browser's own
+     font. ("dominant-baseline: central" centres the em box instead, and with some fonts, such as
+     Segoe UI on Windows, that leaves capitals visibly low, so diagonal answer lines looked off-centre.) */
+  let capRatio = 0;
+  const fsCache = {};
+  function capShift(t) {
+    const cs = getComputedStyle(t);
+    if (!capRatio) {
+      let r = 0;
+      try {
+        const ctx = document.createElement("canvas").getContext("2d");
+        ctx.font = (cs.fontWeight || "600") + " 100px " + cs.fontFamily;
+        r = ctx.measureText("H").actualBoundingBoxAscent / 100;
+      } catch (e) {}
+      capRatio = (r > 0.4 && r < 1) ? r : 0.7;
+    }
+    const k = t.getAttribute("class") || "", fs = fsCache[k] || (fsCache[k] = parseFloat(cs.fontSize) || 0.68);
+    return capRatio * fs / 2;
+  }
+  /* Puts a text element's capitals on the centre line cy. */
+  function centre(t, cy) { t.style.dominantBaseline = "alphabetic"; t.setAttribute("y", cy + capShift(t)); }
+  const narrow = window.matchMedia ? matchMedia("(max-width: 520px)") : null;
+  if (narrow) {
+    const relayout = () => {
+      Object.keys(fsCache).forEach(k => delete fsCache[k]);
+      if (!P || loading) return;
+      if (G === "sudoku") { sBuildBoard(); sDraw(); } else { wsBuildBoard(); wsDrawAll(); }
+    };
+    if (narrow.addEventListener) narrow.addEventListener("change", relayout); else if (narrow.addListener) narrow.addListener(relayout);
+  }
+
   /* ---------- Analytics (same event names as ws1/ws2, book_id "ws3") ---------- */
   const BOOK_ID = "ws3";
   function ev(name, extra) {
@@ -656,8 +702,9 @@
     svg.innerHTML = "";
     layerHint = el("g", {}); layerCaps = el("g", {}); layerSel = el("g", {}); layerText = el("g", {});
     for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
-      const t = el("text", { x: c + 0.5, y: r + 0.53 }, layerText);
+      const t = el("text", { x: c + 0.5, y: r + 0.5 }, layerText);
       t.textContent = P.g[r * N + c];
+      centre(t, r + 0.5);
     }
   }
   function capsule(r0, c0, r1, c1, cls, color, parent) {
@@ -997,12 +1044,12 @@
     if (sHint && !showSolution) sDrawHint();
     const hinted = new Set(st.hc);
     for (let i = 0; i < 81; i++) {
-      const x = colOf(i) + 0.5, y = rowOf(i) + 0.54;
+      const x = colOf(i) + 0.5, y = rowOf(i) + 0.5;
       if (v[i] && (!showSolution || given(i) || v[i] === +P.s[i])) {
         const cls = given(i) ? "s-given" : "s-user" + (bad.has(i) ? " s-bad" : hinted.has(i) ? " s-hinted" : "");
-        el("text", { x, y, "class": cls }, sTxt).textContent = v[i];
+        const t = el("text", { x, y, "class": cls }, sTxt); t.textContent = v[i]; centre(t, y);
       } else if (showSolution) {
-        el("text", { x, y, "class": "s-show" }, sTxt).textContent = P.s[i];
+        const t = el("text", { x, y, "class": "s-show" }, sTxt); t.textContent = P.s[i]; centre(t, y);
       } else if (marks(v, i)) {
         bits(marks(v, i)).forEach(d => {
           el("text", { x: colOf(i) + 0.2 + ((d - 1) % 3) * 0.3, y: rowOf(i) + 0.22 + Math.floor((d - 1) / 3) * 0.29, "class": "s-note" }, sTxt).textContent = d;
@@ -1020,7 +1067,7 @@
   function marks(v, i) { return autoOn ? candOf(v, i) & ~st.x[i] : st.n[i]; }
   function sRefreshPad(v) {
     const cnt = new Array(10).fill(0); v.forEach(x => { if (x) cnt[x]++; });
-    $("pad").querySelectorAll("button").forEach(b => {
+    $("pad").querySelectorAll("button.digit").forEach(b => {
       const d = +b.dataset.d;
       b.querySelector(".left").textContent = Math.max(0, 9 - cnt[d]) || "";
       b.disabled = loading || showSolution || !P || st.done;
@@ -1031,7 +1078,8 @@
   (function buildPad() {
     for (let d = 1; d <= 9; d++) {
       const b = document.createElement("button");
-      b.type = "button"; b.dataset.d = d; b.innerHTML = d + '<span class="left"></span>';
+      b.type = "button"; b.className = "digit"; b.dataset.d = d; b.innerHTML = d + '<span class="left"></span>';
+      b.style.gridRow = Math.ceil(d / 3); b.style.gridColumn = (d - 1) % 3 + 1;
       b.setAttribute("aria-label", "Digit " + d);
       b.addEventListener("click", () => sInput(d));
       $("pad").appendChild(b);
@@ -1078,13 +1126,13 @@
   }
   function setNotes(on) {
     notesMode = on;
-    $("btn-notes").textContent = "Notes: " + (on ? "on" : "off");
+    $("btn-notes").textContent = "✎ Notes" + (on ? " on" : "");
     $("btn-notes").classList.toggle("on", on); $("btn-notes").setAttribute("aria-pressed", on);
   }
   $("btn-notes").addEventListener("click", () => setNotes(!notesMode));
   function setCands(on, byUser) {
     autoOn = on; lsSet(STORE + "auto", on ? "1" : "0");
-    $("btn-cands").textContent = "Candidates: " + (on ? "on" : "off");
+    $("btn-cands").textContent = on ? "Candidates on" : "Candidates";
     $("btn-cands").classList.toggle("on", on); $("btn-cands").setAttribute("aria-pressed", on);
     if (byUser) { ev("candidates_toggle", { on }); status(on ? "Candidates on: every digit that still fits is shown. In Notes mode, tap a digit to cross it out." : "Candidates off: your own notes are shown."); }
     if (G === "sudoku" && P) sDraw();
@@ -1568,7 +1616,7 @@
     $("pz-total").textContent = "/ " + GAMES[G].total;
     $("pz-theme").textContent = G === "sudoku" ? LEVELS[lk] : LEVELS[lk] + " · " + P.t;
     document.title = label(G, n) + (G === "ws" ? ": " + P.t : "") + " – Sudoku & Word Search for Adults | Alex Liam Puzzles";
-    $("sudoku-tools").hidden = G !== "sudoku"; $("tip-card").hidden = G !== "sudoku"; $("ws-extra").hidden = G !== "ws";
+    $("sudoku-tools").hidden = G !== "sudoku"; $("btn-cands").hidden = G !== "sudoku"; $("tip-card").hidden = G !== "sudoku"; $("ws-extra").hidden = G !== "ws";
     if (G === "sudoku") {
       const tip = window.WS3.tips[Math.floor((n - 1) / 4)];
       $("tip-title").textContent = tip[0]; $("tip-text").textContent = tip[1];
