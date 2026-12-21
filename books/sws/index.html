@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LVF4WGKHE0"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LVF4WGKHE0');
+  </script>
+
+  <meta charset="UTF-8">
+  <title>Sudoku &amp; Word Search for Adults &ndash; Play Online, Hints &amp; Solutions | Official Companion Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Official companion page for Sudoku &amp; Word Search for Adults by Alex Liam. Play the 240 Sudoku and 60 Word Search puzzles from the book online, get step-by-step hints and see the complete solution to every puzzle.">
+  <meta property="og:title" content="Sudoku &amp; Word Search for Adults &ndash; Official Companion Page">
+  <meta property="og:description" content="Play, get step-by-step hints and check solutions for all 300 puzzles from the book.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.alexliampuzzles.com/ws3/">
+  <meta property="og:image" content="https://www.alexliampuzzles.com/assets/social-onlineplay-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://www.alexliampuzzles.com/ws3/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Game",
+    "name": "Sudoku & Word Search for Adults – Companion Player",
+    "description": "Play, get hints and view solutions for the 240 Sudoku and 60 Word Search puzzles from Sudoku & Word Search for Adults.",
+    "genre": "Puzzle",
+    "applicationCategory": "Game",
+    "operatingSystem": "All",
+    "url": "https://www.alexliampuzzles.com/ws3/"
+  }
+  </script>
+
+  <style>
+    :root {
+      --accent: #f97316;
+      --accent-soft: rgba(249, 115, 22, 0.12);
+      --accent-strong: rgba(249, 115, 22, 0.18);
+      --accent-glow: 0 4px 10px rgba(249, 115, 22, 0.20);
+      --text: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(148, 163, 184, 0.35);
+      --btn-bg: #111827;
+      --btn-hover: #1f2933;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.9);
+      --board-bg: #0f172a;
+      --letter: #e5e7eb;
+      --bg-light-1: #f5f7fc;
+      --bg-light-2: #eef1f8;
+      --bg-light-3: #e7ebf5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      display: flex; justify-content: center;
+      padding: 1.25rem 1.25rem 0;
+      color: var(--text);
+      background: radial-gradient(circle at top left, #111827 0, #020617 38%, #020617 100%);
+      overflow-x: hidden;
+    }
+    body.theme-light {
+      color: #111827;
+      background: linear-gradient(180deg, var(--bg-light-1) 0%, var(--bg-light-2) 45%, var(--bg-light-3) 100%);
+      --text: #111827; --text-muted: #6b7280; --btn-bg: #ffffff; --btn-hover: #f3f4f6;
+      --shadow-soft: 0 18px 35px rgba(15, 23, 42, 0.12);
+      --board-bg: #ffffff; --letter: #111827;
+    }
+    .page-shell { max-width: 1100px; width: 100%; margin: auto; display: grid; grid-template-rows: auto 1fr auto; gap: 1.8rem; }
+
+    /* ---------- Header (same as the rest of the site) ---------- */
+    header { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0 1.75rem; color: var(--text-muted); font-size: 0.9rem; }
+    .brand { display: flex; align-items: center; gap: 0.8rem; text-decoration: none; }
+    .logo-img { height: 36px; width: auto; display: block; }
+    .brand-text { display: flex; flex-direction: column; gap: 0.1rem; }
+    .brand-title { font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; font-size: 1.14rem; color: #e5e7eb; }
+    body.theme-light .brand-title { color: #111827; }
+    .brand-sub { font-size: 0.9rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+    .header-right { display: flex; align-items: center; gap: 1.2rem; }
+    .nav-links { display: flex; gap: 1.5rem; font-size: 0.95rem; align-items: center; }
+    .nav-item { position: relative; }
+    .nav-link { text-decoration: none; color: var(--accent); font-weight: 600; }
+    .nav-link:hover { opacity: 0.85; }
+    .dropdown-menu { position: absolute; top: 110%; left: 0; min-width: 190px; background: rgba(15, 23, 42, 0.97); border: 1px solid rgba(148, 163, 184, 0.55); border-radius: 0.75rem; padding: 0.4rem 0; display: none; flex-direction: column; z-index: 50; box-shadow: 0 18px 30px rgba(0, 0, 0, 0.35); }
+    .dropdown-menu.show { display: flex; }
+    .dropdown-menu a { display: block; text-decoration: none; padding: 0.55rem 0.9rem; font-size: 0.85rem; color: #e5e7eb; }
+    .dropdown-menu a:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+    .dropdown-menu hr { border: none; margin: 0.4rem 0; height: 1px; background: rgba(148, 163, 184, 0.3); }
+    body.theme-light .dropdown-menu { background: #ffffff; border-color: rgba(148, 163, 184, 0.5); }
+    body.theme-light .dropdown-menu a { color: #111827; }
+    body.theme-light .dropdown-menu a:hover { background: #f3f4f6; }
+    .btn-theme { border-radius: 999px; border: 1px solid rgba(148, 163, 184, 0.6); background: rgba(15, 23, 42, 0.95); color: #e5e7eb; font-size: 0.78rem; padding: 0.25rem 0.75rem; cursor: pointer; letter-spacing: 0.08em; text-transform: uppercase; }
+    body.theme-light .btn-theme { background: #ffffff; color: #111827; border-color: rgba(148, 163, 184, 0.7); }
+
+    /* ---------- Layout ---------- */
+    main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); gap: 1.8rem; align-items: flex-start; }
+    @media (max-width: 900px) { main { grid-template-columns: minmax(0, 1fr); } }
+    .board-card, .side-card {
+      background: radial-gradient(circle at top left, #111827 0, #020617 55%);
+      border-radius: 1.4rem; border: 1px solid rgba(148, 163, 184, 0.45);
+      box-shadow: var(--shadow-soft); padding: 1.4rem 1.5rem 1.5rem; position: relative;
+    }
+    body.theme-dark .side-card { background: linear-gradient(145deg, #0f172a 0%, #0b1220 100%); }
+    body.theme-light .board-card, body.theme-light .side-card { background: #ffffff; border-color: rgba(148, 163, 184, 0.45); box-shadow: 0 18px 35px rgba(15, 23, 42, 0.10); }
+    .side-column { display: flex; flex-direction: column; gap: 1.2rem; }
+    .side-heading { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.4rem; letter-spacing: 0.04em; }
+    .side-sub { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 0.9rem; line-height: 1.45; }
+    body.theme-light .side-card .side-sub, body.theme-light .side-card .feature-list li, body.theme-light .legend { color: #334155; }
+    .side-section-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted); margin: 0.4rem 0 0.5rem; font-weight: 700; }
+    .feature-list { list-style: none; display: grid; gap: 0.45rem; font-size: 0.95rem; margin-bottom: 0.6rem; }
+    .feature-list li { display: flex; align-items: flex-start; gap: 0.5rem; line-height: 1.4; }
+    .feature-list li > span:last-child { flex: 1 1 auto; min-width: 0; }
+    .feature-bullet { flex: 0 0 7px; margin-top: 0.45em; width: 7px; height: 7px; border-radius: 999px; background: linear-gradient(135deg, #f97316, #facc15); }
+    .legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem 1rem; font-size: 0.9rem; color: var(--text-muted); }
+    .key { font-weight: 600; color: var(--text); }
+    .side-card a.text-link { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .side-card a.text-link:hover { text-decoration: underline; }
+    .link-list { display: grid; gap: 0.55rem; font-size: 0.95rem; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      border-radius: 999px; border: 1px solid rgba(148, 163, 184, 0.6); background: rgba(15, 23, 42, 0.95); color: #e5e7eb;
+      font: inherit; font-size: 0.8rem; padding: 0.4rem 0.85rem; cursor: pointer; display: inline-flex; align-items: center;
+      justify-content: center; gap: 0.4rem; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+    }
+    .btn:hover { background: #111827; border-color: #e5e7eb; }
+    body.theme-light .btn { background: #ffffff; color: #111827; border-color: rgba(148, 163, 184, 0.7); }
+    body.theme-light .btn:hover { background: #f3f4f6; border-color: rgba(55, 65, 81, 0.7); }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.45; cursor: default; }
+    .btn-primary, body.theme-light .btn-primary { background: linear-gradient(135deg, #f97316, #fb923c); color: #111827; border-color: transparent; box-shadow: var(--accent-glow); font-weight: 700; }
+    .btn-primary:hover, body.theme-light .btn-primary:hover { background: linear-gradient(135deg, #fb923c, #fdba74); border-color: transparent; }
+    .btn.tone-go { border-color: rgba(34, 197, 94, 0.8); }
+    .btn.tone-alert { border-color: rgba(239, 68, 68, 0.75); }
+    .btn.armed { background: rgba(239, 68, 68, 0.18); }
+    body.theme-light .btn.armed { background: #fee2e2; }
+    .btn-wide { width: 100%; font-weight: 700; }
+
+    /* ---------- Control deck ---------- */
+    .deck { display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 0.9rem; }
+    .deck-row { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+    .deck-row.split { justify-content: space-between; }
+    .deck-row.centre { justify-content: center; }
+    .board-title { font-size: 1.15rem; font-weight: 600; letter-spacing: 0.03em; }
+    .level-switch { display: inline-flex; gap: 0.2rem; padding: 0.2rem; border: 1px solid var(--border-subtle); border-radius: 999px; background: var(--btn-bg); }
+    .level-switch button { appearance: none; border: 0; background: transparent; color: var(--text-muted); font: inherit; font-size: 0.85rem; font-weight: 500; padding: 0.35rem 0.85rem; border-radius: 999px; cursor: pointer; }
+    .level-switch button:hover { color: var(--text); }
+    .level-switch button.active { background: var(--accent-strong); color: var(--accent); }
+    .framed-display { padding: 0.35rem 0.85rem; border-radius: 999px; border: 1px solid rgba(148, 163, 184, 0.6); background: rgba(15, 23, 42, 0.9); font-weight: 700; letter-spacing: 0.03em; }
+    body.theme-light .framed-display { background: #ffffff; color: #111827; }
+    .puzzle-nav { display: grid; grid-template-columns: auto 1fr auto auto; gap: 0.5rem; align-items: stretch; }
+    .puzzle-label { display: flex; flex-direction: column; justify-content: center; min-width: 0; border-radius: 1rem; padding: 0.35rem 0.9rem; }
+    .puzzle-label .num { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 1.05rem; }
+    .puzzle-label .theme { font-weight: 600; font-size: 0.92rem; color: var(--accent); white-space: normal; overflow-wrap: break-word; line-height: 1.25; }
+    .nav-arrow { padding: 0.35rem 0.75rem; font-size: 1rem; }
+    select#puzzle-select { font: inherit; font-size: 0.9rem; border-radius: 999px; padding: 0.35rem 0.6rem; border: 1px solid rgba(148, 163, 184, 0.6); background: #0f172a; color: #e5e7eb; }
+    body.theme-light select#puzzle-select { background: #ffffff; color: #111827; }
+    .page-mates { font-size: 0.88rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+    .page-mates button { appearance: none; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 700; cursor: pointer; padding: 0.1rem 0.2rem; border-radius: 6px; }
+    .page-mates button.current { color: var(--text); background: var(--accent-strong); cursor: default; }
+    .helper-pill { cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; color: var(--text-muted); padding: 0.2rem 0.75rem; border-radius: 999px; border: 1px solid rgba(148, 163, 184, 0.6); background: rgba(15, 23, 42, 0.9); }
+    body.theme-light .helper-pill { background: #f9fafb; color: #4b5563; }
+    .helper-pill input { appearance: none; width: 14px; height: 14px; border-radius: 999px; border: 1px solid rgba(148, 163, 184, 0.8); position: relative; }
+    .helper-pill input:checked::after { content: ""; position: absolute; inset: 2px; border-radius: 999px; background: linear-gradient(135deg, #f97316, #facc15); }
+    .timer-container { display: none; align-items: center; gap: 0.6rem; padding: 0.18rem 0.7rem; border-radius: 999px; border: 1px solid rgba(148, 163, 184, 0.6); background: rgba(15, 23, 42, 0.95); }
+    body.theme-light .timer-container { background: #f9fafb; }
+    .timer-container.on { display: inline-flex; }
+    .timer-time { font-weight: 600; font-size: 1rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; min-width: 5ch; text-align: center; }
+    .timer-pause { border-radius: 999px; border: 1px solid rgba(148, 163, 184, 0.6); background: transparent; color: inherit; font-size: 0.72rem; padding: 0.15rem 0.6rem; cursor: pointer; text-transform: uppercase; letter-spacing: 0.08em; }
+    .progress { display: flex; align-items: center; gap: 0.6rem; font-size: 0.9rem; color: var(--text-muted); }
+    .progress-bar { flex: 1; height: 6px; border-radius: 999px; background: var(--border-subtle); overflow: hidden; min-width: 80px; }
+    .progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, #f97316, #facc15); transition: width 0.3s ease; }
+
+    /* ---------- Board ---------- */
+    .board-wrapper { position: relative; border-radius: 1.1rem; padding: 0.6rem; background: var(--board-bg); border: 1px solid rgba(148, 163, 184, 0.35); }
+    #board { display: block; width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; }
+    #board text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 0.68px; font-weight: 600; fill: var(--letter); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+    #board .cap { fill: none; stroke-linecap: round; stroke-width: 0.78; }
+    #board .cap.found { stroke-opacity: 0.38; }
+    body.theme-light #board .cap.found { stroke-opacity: 0.32; }
+    #board .cap.hinted { stroke-opacity: 0.30; }
+    #board .ring { fill: none; stroke-linecap: round; stroke-width: 0.07; }
+    #board .cap.sel { stroke: var(--accent); stroke-opacity: 0.45; }
+    #board .cap.bad { stroke: #ef4444; stroke-opacity: 0.45; }
+    #board .area { fill: rgba(249, 115, 22, 0.16); stroke: var(--accent); stroke-width: 0.06; stroke-dasharray: 0.2 0.12; }
+    #board .first { fill: rgba(249, 115, 22, 0.45); }
+    #board .arrow { stroke: var(--accent); stroke-width: 0.09; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    #board .tapstart { fill: rgba(249, 115, 22, 0.35); }
+    #board .soln { fill: none; stroke: #ef4444; stroke-width: 0.06; stroke-linecap: round; }
+    .board-overlay { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 0.9rem; border-radius: 1.1rem; background: var(--board-bg); z-index: 3; }
+    .board-overlay.show { display: flex; }
+    .overlay-title { font-size: 1.4rem; font-weight: 700; letter-spacing: 0.05em; }
+    .done-banner { display: none; margin-top: 0.7rem; padding: 0.75rem 1rem; border-radius: 1rem; border: 1px solid rgba(34, 197, 94, 0.6); background: rgba(34, 197, 94, 0.12); align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; }
+    .done-banner.show { display: flex; }
+    .solution-banner { display: none; margin-top: 0.7rem; padding: 0.6rem 1rem; border-radius: 1rem; border: 1px solid rgba(239, 68, 68, 0.6); background: rgba(239, 68, 68, 0.10); align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; font-size: 0.92rem; }
+    .solution-banner.show { display: flex; }
+
+    /* ---------- Word list ---------- */
+    /* Column width follows the longest entry of the puzzle (--wlen, set by the script),
+       so the list fills whatever width the card has and no entry is ever cut. */
+    .words { margin-top: 1rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--wlen, 10) * 0.74em + 1.6em)), 1fr)); gap: 0.1rem 0.5rem; font-size: 0.9rem; }
+    .word { appearance: none; border: 0; background: none; color: var(--text); font: inherit; font-weight: 500; letter-spacing: 0.03em; text-align: left; padding: 0.3rem 0.35rem; min-height: 2rem; border-radius: 6px; cursor: pointer; white-space: normal; overflow-wrap: normal; word-break: keep-all; display: flex; align-items: center; gap: 0.35rem; }
+    .word:hover { background: var(--accent-soft); }
+    .word.found { color: var(--text-muted); text-decoration: line-through; text-decoration-thickness: 2px; }
+    .word.hinted::after { content: "\2731"; font-size: 0.7rem; color: var(--accent); text-decoration: none; }
+    .word.target { background: var(--accent-strong); outline: 1px solid var(--accent); }
+    .word .swatch { flex: 0 0 auto; width: 8px; height: 8px; border-radius: 999px; background: transparent; }
+    .tool-row { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; margin-top: 0.8rem; }
+    .status-line:empty { display: none; }
+    .retry-row { display: flex; justify-content: center; margin-top: 0.5rem; }
+    .retry-row[hidden] { display: none; }
+    .words.is-loading { opacity: 0.5; pointer-events: none; }
+    .status-line { text-align: center; }
+    /* Touch screens: every control at least 44px tall, words 40px. */
+    @media (pointer: coarse) {
+      .btn, .level-switch button, select#puzzle-select, .helper-pill, .timer-pause { min-height: 44px; }
+      .nav-arrow { min-width: 44px; }
+      .tool-row .btn { flex: 1 1 0; font-size: 0.8rem; letter-spacing: 0.02em; padding: 0.4rem 0.5rem; white-space: nowrap; }
+      .word { min-height: 40px; }
+      .page-mates button { min-height: 40px; min-width: 44px; }
+      .timer-container { padding: 0 0.3rem 0 0.8rem; }
+    }
+
+    /* ---------- Hint panel ---------- */
+    .hint-panel { margin-top: 0.7rem; border-radius: 1rem; border: 1px solid var(--border-subtle); padding: 0.8rem 0.9rem; background: var(--accent-soft); display: none; }
+    .hint-panel.show { display: block; }
+    .hint-word { font-weight: 700; letter-spacing: 0.05em; margin-bottom: 0.3rem; }
+    .hint-steps { display: flex; gap: 0.3rem; margin-bottom: 0.45rem; }
+    .hint-steps span { flex: 1; height: 4px; border-radius: 999px; background: var(--border-subtle); }
+    .hint-steps span.on { background: var(--accent); }
+    .hint-body { font-size: 0.93rem; line-height: 1.45; }
+    .hint-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem; }
+    .status-line { min-height: 1.3em; font-size: 0.9rem; color: var(--text-muted); margin-top: 0.6rem; }
+
+    footer { margin-top: 0.5rem; font-size: 0.78rem; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-top: 1px solid rgba(148, 163, 184, 0.3); padding: 0.8rem 0 1.6rem; }
+    footer a { color: #60a5fa; text-decoration: none; }
+    .footer-note { text-align: right; max-width: 34rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    @media (max-width: 700px) {
+      header { flex-direction: column; align-items: flex-start; gap: 0.9rem; }
+      .header-right { width: 100%; justify-content: space-between; }
+      .nav-links { gap: 1rem; flex-wrap: wrap; }
+      footer { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+      .footer-note { text-align: left; }
+    }
+    @media (max-width: 520px) {
+      body { padding: 0.75rem 0.5rem 0; }
+      .board-card { padding: 1rem 0.6rem 1rem; border-radius: 1.1rem; }
+      .side-card { padding: 1.1rem 1rem; }
+      .board-wrapper { padding: 0.2rem; border-radius: 0.8rem; }
+      .nav-links { font-size: 0.82rem; }
+      .level-switch button { padding: 0.3rem 0.6rem; font-size: 0.8rem; }
+      .puzzle-nav { grid-template-columns: auto 1fr auto; }
+      .puzzle-nav select { grid-column: 1 / -1; }
+    }
+
+    /* ---------- ws3: game and level switches ---------- */
+    .level3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.25rem; padding: 0.2rem; border: 1px solid var(--border-subtle); border-radius: 999px; background: var(--btn-bg); }
+    .level3 button { appearance: none; border: 0; background: transparent; color: var(--text-muted); font: inherit; font-size: 0.92rem; font-weight: 600; padding: 0.35rem 0.2rem; border-radius: 999px; cursor: pointer; }
+    .level3 button:hover { color: var(--text); }
+    .level3 button.active { background: var(--accent-strong); color: var(--accent); }
+    .level3 button:disabled, .level-switch button:disabled { cursor: default; }
+    .puzzle-nav { grid-template-columns: auto 1fr auto; }
+    .puzzle-nav select { grid-column: 1 / -1; }
+    @media (pointer: coarse) { .level3 button { min-height: 44px; } }
+    .words { font-size: 1.02rem; }
+    .word { font-weight: 600; }
+    [hidden] { display: none !important; }
+
+    /* ---------- Mystery Word card ---------- */
+    .mystery-card { margin-top: 1rem; padding: 0.9rem 1rem; border-radius: 1rem; border: 1px solid rgba(249, 115, 22, 0.55); }
+    body.theme-light .mystery-card { background: #fffaf5; }
+    .card-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 700; color: var(--accent); margin-bottom: 0.3rem; }
+    .mystery-clue { font-size: 1.02rem; line-height: 1.45; margin-bottom: 0.7rem; }
+    .mystery-row { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; }
+    .blanks { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+    .blanks span { width: 1.6rem; height: 1.9rem; border-bottom: 2px solid var(--text-muted); display: inline-flex; align-items: flex-end; justify-content: center; font-weight: 700; font-size: 1.15rem; padding-bottom: 0.1rem; }
+    .blanks span.gap { border-bottom-color: transparent; width: 0.6rem; }
+    .blanks span.got { color: var(--accent); border-bottom-color: var(--accent); }
+    .blanks.done span { color: #22c55e; border-bottom-color: #22c55e; }
+    .word.target-m { outline: 1px solid var(--accent); }
+
+    /* ---------- Sudoku board ---------- */
+    #board .s-cell { fill: transparent; }
+    #board .s-peer { fill: rgba(148, 163, 184, 0.13); }
+    #board .s-same { fill: rgba(249, 115, 22, 0.20); }
+    #board .s-sel { fill: rgba(249, 115, 22, 0.38); }
+    #board .s-line { stroke: rgba(148, 163, 184, 0.55); stroke-width: 0.02; }
+    #board .s-box { stroke: var(--letter); stroke-width: 0.055; fill: none; }
+    body.theme-dark #board .s-box { stroke: #cbd5e1; }
+    #board .s-given { font-size: 0.6px; font-weight: 700; fill: var(--letter); }
+    #board .s-user { font-size: 0.6px; font-weight: 500; fill: #2563eb; }
+    body.theme-dark #board .s-user { fill: #93c5fd; }
+    #board text.s-hinted { fill: var(--accent); }
+    #board text.s-bad { fill: #ef4444; }
+    body.theme-dark #board text.s-hinted { fill: var(--accent); }
+    body.theme-dark #board text.s-bad { fill: #f87171; }
+    #board .s-show { font-size: 0.6px; font-weight: 500; fill: #ef4444; opacity: 0.85; }
+    #board .s-note { font-size: 0.26px; font-weight: 500; fill: var(--text-muted); }
+    #board .h-unit { fill: rgba(249, 115, 22, 0.14); }
+    body.theme-dark #board .h-unit { fill: rgba(249, 115, 22, 0.24); }
+    #board .h-key { fill: rgba(34, 197, 94, 0.30); }
+    #board .h-elim { fill: rgba(239, 68, 68, 0.20); }
+    #board .h-ring { fill: none; stroke: var(--accent); stroke-width: 0.07; }
+    #board .h-block { fill: none; stroke: #3b82f6; stroke-width: 0.06; }
+    #board .h-wrong { fill: none; stroke: #ef4444; stroke-width: 0.08; }
+    .pad { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.8rem; }
+    .pad button { appearance: none; border-radius: 0.7rem; border: 1px solid rgba(148, 163, 184, 0.6); background: var(--btn-bg); color: var(--text); font: inherit; font-size: 1.3rem; font-weight: 700; padding: 0.45rem 0; cursor: pointer; min-height: 48px; position: relative; }
+    .pad button:hover { border-color: var(--accent); }
+    .pad button:disabled { opacity: 0.35; cursor: default; }
+    .pad button .left { position: absolute; right: 0.3rem; bottom: 0.1rem; font-size: 0.62rem; font-weight: 600; color: var(--text-muted); }
+    .pad-tools { display: flex; gap: 0.5rem; justify-content: center; margin-top: 0.55rem; flex-wrap: wrap; }
+    .btn.on { background: var(--accent-strong); border-color: var(--accent); color: var(--accent); }
+    .tip-card { margin-top: 1rem; padding: 0.9rem 1rem; border-radius: 1rem; border: 1px solid var(--border-subtle); }
+    body.theme-light .tip-card { background: #fafaf9; }
+    .tip-title { font-weight: 700; margin-bottom: 0.25rem; }
+    .tip-text { line-height: 1.5; }
+    .hint-tech { display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.3rem; }
+    @media (max-width: 520px) {
+      #board text { font-size: 0.78px; }
+      #board .s-given, #board .s-user, #board .s-show { font-size: 0.66px; }
+      #board .s-note { font-size: 0.29px; }
+      .words { grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: 0.98rem; }
+      .pad { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body class="theme-dark">
+<div class="page-shell">
+  <header>
+    <a class="brand" href="/">
+      <img src="/assets/MyLogo.png" alt="Alex Liam Puzzles Logo" class="logo-img" onerror="this.style.display='none'">
+      <div class="brand-text">
+        <div class="brand-title">Alex Liam Puzzles</div>
+        <div class="brand-sub">Relaxing logic puzzles</div>
+      </div>
+    </a>
+    <div class="header-right">
+      <nav class="nav-links">
+        <div class="nav-item"><a class="nav-link" href="/">Home</a></div>
+        <div class="nav-item dropdown">
+          <a href="#" class="nav-link" id="header-printables-toggle" aria-haspopup="true" aria-expanded="false">Printables ▾</a>
+          <div class="dropdown-menu" id="header-printables-menu" role="menu" aria-label="Printables">
+            <a href="/printables/wordsearch.html">Word Search Printables</a>
+            <a href="/printables/easy-sudoku.html">Sudoku Printables</a>
+            <hr>
+            <a href="/bonus/" role="menuitem">Bonus Puzzles</a>
+          </div>
+        </div>
+        <div class="nav-item"><a class="nav-link" href="/sudoku/play/">Play Sudoku</a></div>
+        <div class="nav-item"><a class="nav-link" href="/catalogue/">My Books</a></div>
+      </nav>
+      <button id="theme-toggle" class="btn-theme" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="board-card" aria-label="Puzzle">
+      <div class="deck">
+        <div class="deck-row split">
+          <h1 class="board-title">Sudoku &amp; Word Search for Adults</h1>
+          <div class="level-switch" role="group" aria-label="Puzzle type">
+            <button type="button" data-game="sudoku" disabled>Sudoku</button>
+            <button type="button" data-game="ws" disabled>Word Search</button>
+          </div>
+        </div>
+
+        <div class="level3" role="group" aria-label="Level">
+          <button type="button" data-level="0" disabled>Easy</button>
+          <button type="button" data-level="1" disabled>Medium</button>
+          <button type="button" data-level="2" disabled>Hard</button>
+        </div>
+
+        <div class="puzzle-nav">
+          <button id="btn-prev" class="btn nav-arrow" type="button" disabled aria-label="Previous puzzle">&#8249;</button>
+          <div class="framed-display puzzle-label">
+            <span class="num"><span id="pz-num">Sudoku 1</span> <span id="pz-total" style="opacity:.6;font-weight:500">/ 240</span></span>
+            <span class="theme" id="pz-theme">&nbsp;</span>
+          </div>
+          <button id="btn-next" class="btn nav-arrow" type="button" disabled aria-label="Next puzzle">&#8250;</button>
+          <select id="puzzle-select" disabled aria-label="Choose a puzzle"></select>
+        </div>
+
+        <div class="deck-row split">
+          <div class="page-mates" id="page-mates"></div>
+          <div class="deck-row">
+            <label class="helper-pill"><input type="checkbox" id="toggle-timer" disabled><span>Timer</span></label>
+            <div id="timer-container" class="timer-container">
+              <span id="timer-time" class="timer-time">00:00</span>
+              <button id="btn-timer-pause" class="timer-pause" type="button">Pause</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress"><span id="progress-text">&nbsp;</span><div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div></div>
+      </div>
+
+      <div class="board-wrapper" id="board-wrapper">
+        <svg id="board" viewBox="0 0 9 9" role="img" aria-label="Puzzle grid"></svg>
+        <div id="board-overlay" class="board-overlay">
+          <div class="overlay-title" id="overlay-title">Paused</div>
+          <button id="btn-resume" class="btn btn-primary" type="button">Resume</button>
+        </div>
+      </div>
+
+      <div id="sudoku-tools" hidden>
+        <div class="pad" id="pad" aria-label="Digits"></div>
+        <div class="pad-tools">
+          <button id="btn-notes" class="btn" type="button" aria-pressed="false">Notes: off</button>
+          <button id="btn-erase" class="btn" type="button">Erase</button>
+          <button id="btn-undo" class="btn" type="button">Undo</button>
+        </div>
+      </div>
+
+      <div class="tool-row">
+        <button id="btn-hint" class="btn tone-go" type="button" disabled>Hint</button>
+        <button id="btn-solution" class="btn tone-alert" type="button" disabled>Show solution</button>
+        <button id="btn-restart" class="btn" type="button" disabled>Restart</button>
+      </div>
+      <div id="status-line" class="status-line" aria-live="polite">Loading puzzles&hellip;</div>
+      <div class="retry-row" id="retry-row" hidden><button id="btn-retry" class="btn btn-primary" type="button">Retry</button></div>
+      <div id="hint-panel" class="hint-panel" aria-live="polite">
+        <div class="hint-word" id="hint-word"></div>
+        <div class="hint-steps"><span></span><span></span><span></span></div>
+        <div class="hint-body" id="hint-body"></div>
+        <div class="hint-actions">
+          <button id="btn-hint-more" class="btn tone-go" type="button">Next step</button>
+          <button id="btn-hint-close" class="btn" type="button">Close</button>
+        </div>
+      </div>
+      <div id="solution-banner" class="solution-banner">
+        <span id="solution-text"></span>
+        <button id="btn-hide-solution" class="btn" type="button">Back to my puzzle</button>
+      </div>
+      <div id="done-banner" class="done-banner">
+        <span id="done-text"><b>Puzzle complete!</b></span>
+        <button id="btn-done-next" class="btn btn-primary" type="button">Next puzzle &#8250;</button>
+      </div>
+
+      <div id="ws-extra" hidden>
+        <div id="words" class="words" aria-label="Word list"></div>
+        <div class="mystery-card" id="mystery-card">
+          <div class="card-label">Mystery Word</div>
+          <p class="mystery-clue" id="mystery-clue"></p>
+          <div class="mystery-row">
+            <div class="blanks" id="blanks" aria-live="polite"></div>
+            <button id="btn-mystery-hint" class="btn tone-go" type="button">Mystery Word hint</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-card" id="tip-card" hidden>
+        <div class="card-label">Solving tip from the book</div>
+        <div class="tip-title" id="tip-title"></div>
+        <div class="tip-text" id="tip-text"></div>
+      </div>
+    </section>
+
+    <div class="side-column">
+      <aside class="side-card">
+        <h2 class="side-heading">Stuck? Get a hint</h2>
+        <p class="side-sub">
+          <b>Sudoku:</b> press <b>Hint</b> for the next logical step. First you see where to look, then the reason
+          (it names the technique, like the tips in the book), and finally the digit is placed for you.
+          If one of your digits is wrong, the hint shows you which one first.
+        </p>
+        <p class="side-sub">
+          <b>Word Search:</b> tap a word in the list, then press <b>Hint</b>. Each press gives a little more:
+          the area to search, then the first letter and direction, and finally the word itself.
+          The Mystery Word has its own hint button, which starts with its first letter.
+        </p>
+        <p class="side-sub" style="margin:0">To check a whole puzzle, press <b>Show solution</b> twice.</p>
+      </aside>
+
+      <aside class="side-card">
+        <h2 class="side-heading">How to play</h2>
+        <ul class="feature-list">
+          <li><span class="feature-bullet"></span><span>Puzzles are numbered as in the book: <b>Sudoku 1&ndash;240</b> and <b>Word Search 1&ndash;60</b>. Pick a type, a level or a number.</span></li>
+          <li><span class="feature-bullet"></span><span><b>Sudoku:</b> tap a cell, then a digit. Turn on <b>Notes</b> to pencil in candidates. Clashing digits turn red.</span></li>
+          <li><span class="feature-bullet"></span><span><b>Word Search:</b> drag across a word, or tap its first letter and then its last. Spaces and hyphens are left out of the grid.</span></li>
+          <li><span class="feature-bullet"></span><span>Your progress is saved in this browser, so you can come back later.</span></li>
+          <li><span class="feature-bullet"></span><span>No sign-up and no email address needed.</span></li>
+        </ul>
+        <div class="side-section-title">Keyboard</div>
+        <div class="legend">
+          <div><span class="key">1&ndash;9</span> &ndash; enter a digit</div>
+          <div><span class="key">0 / Del</span> &ndash; erase</div>
+          <div><span class="key">N</span> &ndash; notes on/off</div>
+          <div><span class="key">Arrows</span> &ndash; move (Sudoku)</div>
+          <div><span class="key">H</span> &ndash; hint</div>
+          <div><span class="key">P</span> &ndash; pause timer</div>
+          <div><span class="key">[ ]</span> &ndash; previous / next</div>
+          <div><span class="key">Esc</span> &ndash; cancel</div>
+        </div>
+      </aside>
+
+      <aside class="side-card side-quiet">
+        <div class="link-list">
+          <a class="text-link" href="/catalogue/" id="catalogue-link">Explore More Books by Alex Liam &rsaquo;</a>
+          <a class="text-link" href="/sudoku/play/">Play more Sudoku online &rsaquo;</a>
+          <a class="text-link" href="/printables/wordsearch.html">Word search printables &rsaquo;</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <span>&copy; <span id="year"></span> Alex Liam Puzzles</span>
+    <span class="footer-note">This page is new. If something doesn&rsquo;t work, please
+      <a href="mailto:contact@alexliampuzzles.com?subject=Sudoku%20and%20word%20search%20companion%20feedback">email me</a>.</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  const LEVELS = ["Easy", "Medium", "Hard"];
+  /* Book 3 page map. Sudoku n is on page 6 + 2*floor((n-1)/4) (four per left-hand page),
+     its solution on page 126 + floor((n-1)/20). Word Search n is on page 7 + 2*(n-1),
+     its solution on page 138 + floor((n-1)/2). */
+  const GAMES = {
+    sudoku: { total: 240, per: 80, code: "s", name: "Sudoku", file: "sudoku" },
+    ws:     { total: 60,  per: 20, code: "w", name: "Word Search", file: "wordsearch" }
+  };
+  function pageOf(g, n) { return g === "sudoku" ? 6 + 2 * Math.floor((n - 1) / 4) : 7 + 2 * (n - 1); }
+  function solPageOf(g, n) { return g === "sudoku" ? 126 + Math.floor((n - 1) / 20) : 138 + Math.floor((n - 1) / 2); }
+  function levelOf(g, n) { return Math.min(2, Math.floor((n - 1) / GAMES[g].per)); }
+  function label(g, n) { return GAMES[g].name + " " + n; }
+  function pcode(g, n) { return GAMES[g].code + n; }
+  /* Data files live next to this page. On the live site use an absolute path so the
+     page also works when opened as /ws3 without the trailing slash. */
+  const BASE = (/alexliampuzzles\.com$/.test(location.hostname)) ? "/ws3/" : "";
+  const STORE = "ws3:";
+  const N = 17, WORDS = 24, MI = 24;               // word search size; index 24 is the Mystery Word
+  const COLORS = ["#f97316", "#22c55e", "#3b82f6", "#a855f7", "#ec4899", "#14b8a6", "#eab308", "#ef4444"];
+  const DIRS = { "0,1": "left to right", "0,-1": "right to left (backwards)", "1,0": "downwards", "-1,0": "upwards",
+    "1,1": "diagonally down and to the right", "-1,-1": "diagonally up and to the left",
+    "1,-1": "diagonally down and to the left", "-1,1": "diagonally up and to the right" };
+  const ARROWS = { "0,1": "→", "0,-1": "←", "1,0": "↓", "-1,0": "↑", "1,1": "↘", "-1,-1": "↖", "1,-1": "↙", "-1,1": "↗" };
+
+  const $ = id => document.getElementById(id);
+  const svg = $("board"), wordsEl = $("words");
+  const NS = "http://www.w3.org/2000/svg";
+
+  function track(name, params) { try { if (typeof gtag === "function") gtag("event", name, params || {}); } catch (e) {} }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  /* ---------- Theme (shares the site's saved choice) ---------- */
+  const themeBtn = $("theme-toggle");
+  function applyTheme(t) {
+    document.body.classList.remove("theme-dark", "theme-light");
+    document.body.classList.add("theme-" + t);
+    themeBtn.textContent = t === "dark" ? "🌙 Dark" : "☀ Light";
+  }
+  applyTheme(lsGet("sudokuTheme") || ((window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches) ? "light" : "dark"));
+  themeBtn.addEventListener("click", () => {
+    const next = document.body.classList.contains("theme-dark") ? "light" : "dark";
+    applyTheme(next); lsSet("sudokuTheme", next);
+  });
+  $("year").textContent = new Date().getFullYear();
+  const ddT = $("header-printables-toggle"), ddM = $("header-printables-menu");
+  ddT.addEventListener("click", e => { e.preventDefault(); ddM.classList.toggle("show"); });
+  document.addEventListener("click", e => { if (!ddT.contains(e.target) && !ddM.contains(e.target)) ddM.classList.remove("show"); });
+
+  /* ---------- Data loading ---------- */
+  window.WS3 = window.WS3 || {};
+  const DATA_KEY = { sudoku: "sudoku", ws: "ws" };
+  function validData(g) {
+    const d = window.WS3[DATA_KEY[g]];
+    if (!Array.isArray(d) || d.length !== GAMES[g].total) return false;
+    if (g === "sudoku") return Array.isArray(window.WS3.tips) && window.WS3.tips.length === 60 &&
+      d.every((p, i) => p && p.n === i + 1 && /^[0-9]{81}$/.test(p.g) && /^[1-9]{81}$/.test(p.s));
+    return d.every((p, i) => p && p.n === i + 1 && typeof p.g === "string" && p.g.length === N * N &&
+      Array.isArray(p.w) && p.w.length === WORDS && Array.isArray(p.m) && typeof p.k === "string");
+  }
+  const pending = {};
+  let loadAttempt = 0;
+  function loadData(g) {
+    if (validData(g)) return Promise.resolve(window.WS3[DATA_KEY[g]]);
+    if (pending[g]) return pending[g];
+    pending[g] = new Promise((res, rej) => {
+      const s = document.createElement("script");
+      // A retry asks for a fresh copy, in case a broken file was cached.
+      s.src = BASE + "data/" + GAMES[g].file + ".js?v=1" + (loadAttempt ? "&r=" + loadAttempt : "");
+      const fail = msg => { delete pending[g]; delete window.WS3[DATA_KEY[g]]; s.remove(); rej(new Error(msg)); };
+      s.onload = () => validData(g) ? res(window.WS3[DATA_KEY[g]]) : fail("invalid data");
+      s.onerror = () => fail("load failed");
+      document.head.appendChild(s);
+    });
+    return pending[g];
+  }
+
+  /* ---------- Shared state ---------- */
+  let G = "sudoku";        // current game
+  let P = null;            // current puzzle
+  let st = null;           // saved state of the current puzzle
+  let showSolution = false;
+  let loading = false;
+
+  function key(g, n) { return STORE + pcode(g, n); }
+  function freshState(g) {
+    return g === "sudoku" ? { v: "0".repeat(81), n: new Array(81).fill(0), hc: [], h: 0, ms: 0, done: false }
+                          : { f: {}, h: {}, ms: 0, done: false };
+  }
+  function loadState(g, n) {
+    let s = null;
+    try { s = JSON.parse(lsGet(key(g, n)) || "null"); } catch (e) {}
+    if (g === "sudoku") return (s && typeof s.v === "string" && s.v.length === 81 && Array.isArray(s.n) && s.n.length === 81) ?
+      Object.assign({ hc: [], h: 0, ms: 0, done: false }, s) : freshState(g);
+    return s && s.f ? s : freshState(g);
+  }
+  function save() { if (P && st) lsSet(key(G, P.n), JSON.stringify(st)); }
+  function status(t) { $("status-line").textContent = t; }
+
+  function el(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    (parent || svg).appendChild(e); return e;
+  }
+
+  /* ---------- Analytics (same event names as ws1/ws2, book_id "ws3") ---------- */
+  const BOOK_ID = "ws3";
+  function ev(name, extra) {
+    const p = { book_id: BOOK_ID, game: G };
+    if (P) { p.puzzle_number = P.n; p.puzzle_code = pcode(G, P.n); p.level = LEVELS[levelOf(G, P.n)]; }
+    track(name, Object.assign(p, extra || {}));
+  }
+  const usedOn = new Set();
+  function markUsed(action) {
+    if (!P || usedOn.has(G + P.n)) return; usedOn.add(G + P.n);
+    ev("companion_used", { puzzle_id: pcode(G, P.n), action });
+  }
+
+  /* =====================================================================
+     WORD SEARCH
+     ===================================================================== */
+  let target = -1, sel = null, tapStart = null, badFlash = null;
+  let layerCaps, layerHint, layerSel, layerText;
+  function wAll(i) { return i === MI ? P.m : P.w[i]; }
+  function display(w) { return w[1] || w[0]; }
+  function wFound() { return Object.keys(st.f).filter(k => +k !== MI).length; }
+  function wEnd(w) { return [w[2] + (w[0].length - 1) * w[4], w[3] + (w[0].length - 1) * w[5]]; }
+
+  function wsBuildBoard() {
+    svg.setAttribute("viewBox", "0 0 " + N + " " + N);
+    svg.setAttribute("aria-label", "Word search grid. Drag across a word, or tap its first and last letter.");
+    svg.innerHTML = "";
+    layerHint = el("g", {}); layerCaps = el("g", {}); layerSel = el("g", {}); layerText = el("g", {});
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+      const t = el("text", { x: c + 0.5, y: r + 0.53 }, layerText);
+      t.textContent = P.g[r * N + c];
+    }
+  }
+  function capsule(r0, c0, r1, c1, cls, color, parent) {
+    const a = el("line", { x1: c0 + 0.5, y1: r0 + 0.5, x2: c1 + 0.5, y2: r1 + 0.5, "class": "cap " + cls }, parent);
+    if (color) a.setAttribute("stroke", color);
+    return a;
+  }
+  /* Outline capsule: a rounded rectangle along the word, like the printed solutions. */
+  function rails(r0, c0, r1, c1, color, dash) {
+    const x0 = c0 + 0.5, y0 = r0 + 0.5, x1 = c1 + 0.5, y1 = r1 + 0.5;
+    const len = Math.hypot(x1 - x0, y1 - y0), ang = Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI, h = 0.38;
+    const rect = el("rect", { x: -h, y: -h, width: len + 2 * h, height: 2 * h, rx: h, ry: h,
+      transform: "translate(" + x0 + " " + y0 + ") rotate(" + ang + ")",
+      fill: "none", stroke: color, "stroke-width": dash ? 0.07 : 0.055, "stroke-opacity": dash ? 1 : 0.8 }, layerCaps);
+    if (dash) rect.setAttribute("stroke-dasharray", dash);
+  }
+  function wsDrawCaps() {
+    layerCaps.innerHTML = "";
+    for (let i = 0; i <= MI; i++) {
+      const w = wAll(i), [r1, c1] = wEnd(w);
+      if (i in st.f) {
+        const hinted = st.h[i] >= 3;
+        const col = i === MI ? "#f97316" : COLORS[st.f[i] % COLORS.length];
+        capsule(w[2], w[3], r1, c1, hinted ? "hinted" : "found", col, layerCaps);
+        if (hinted || i === MI) rails(w[2], w[3], r1, c1, "#f97316", "0.18 0.12");   // the Mystery Word is dashed, as in the book
+      } else if (showSolution) {
+        rails(w[2], w[3], r1, c1, "#ef4444", i === MI ? "0.18 0.12" : null);
+      }
+    }
+  }
+  function wsDrawSel() {
+    layerSel.innerHTML = "";
+    if (tapStart && !sel) el("rect", { x: tapStart[1] + 0.1, y: tapStart[0] + 0.1, width: 0.8, height: 0.8, rx: 0.4, "class": "tapstart" }, layerSel);
+    if (sel) capsule(sel.r0, sel.c0, sel.r1, sel.c1, "sel", null, layerSel);
+    if (badFlash) capsule(badFlash[0], badFlash[1], badFlash[2], badFlash[3], "bad", null, layerSel);
+  }
+  function wsDrawHint() {
+    layerHint.innerHTML = "";
+    if (target < 0 || showSolution || (target in st.f)) return;
+    const step = st.h[target] || 0, w = wAll(target);
+    // The Mystery Word's first step only fills in its first letter; the grid help starts at step 2.
+    const areaStep = target === MI ? 2 : 1;
+    if (step >= areaStep) {
+      const a = hintArea(target);
+      el("rect", { x: a.c + 0.04, y: a.r + 0.04, width: 4.92, height: 4.92, rx: 0.3, "class": "area" }, layerHint);
+    }
+    if (step >= 2) {
+      el("rect", { x: w[3] + 0.08, y: w[2] + 0.08, width: 0.84, height: 0.84, rx: 0.42, "class": "first" }, layerHint);
+      const x = w[3] + 0.5, y = w[2] + 0.5, dx = w[5], dy = w[4], m = Math.hypot(dx, dy);
+      const ux = dx / m, uy = dy / m, s = 0.55, e = 1.55, ax = x + ux * e, ay = y + uy * e;
+      el("path", { d: "M" + (x + ux * s) + " " + (y + uy * s) + " L" + ax + " " + ay +
+        " M" + (ax - ux * 0.3 - uy * 0.22) + " " + (ay - uy * 0.3 + ux * 0.22) + " L" + ax + " " + ay +
+        " L" + (ax - ux * 0.3 + uy * 0.22) + " " + (ay - uy * 0.3 - ux * 0.22), "class": "arrow" }, layerHint);
+    }
+  }
+  /* A 5x5 window that contains the word's first letter. The offset is fixed per word,
+     so the first letter is not always in the middle and the area doesn't move between visits. */
+  function hintArea(i) {
+    const w = wAll(i);
+    let h = 0; for (const ch of (pcode(G, P.n) + w[0])) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    const or = h % 5, oc = (h >>> 3) % 5;
+    return { r: Math.max(0, Math.min(N - 5, w[2] - or)), c: Math.max(0, Math.min(N - 5, w[3] - oc)) };
+  }
+  function wsDrawAll() { wsDrawCaps(); wsDrawHint(); wsDrawSel(); }
+
+  function wsBuildWords() {
+    wordsEl.innerHTML = "";
+    wordsEl.style.setProperty("--wlen", Math.max.apply(null, P.w.map(w => display(w).length)));
+    P.w.forEach((w, i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "word"; b.dataset.i = i;
+      const sw = document.createElement("span"); sw.className = "swatch";
+      b.appendChild(sw); b.appendChild(document.createTextNode(display(w)));
+      b.addEventListener("click", () => chooseTarget(i));
+      wordsEl.appendChild(b);
+    });
+    $("mystery-clue").textContent = P.k;
+    wsRefreshWords();
+  }
+  function wsRefreshWords() {
+    wordsEl.querySelectorAll(".word").forEach(b => {
+      const i = +b.dataset.i, f = i in st.f;
+      b.classList.toggle("found", f);
+      b.classList.toggle("hinted", f && st.h[i] >= 3);
+      b.classList.toggle("target", i === target && !f);
+      b.firstChild.style.background = f ? COLORS[st.f[i] % COLORS.length] : "transparent";
+      b.setAttribute("aria-label", display(P.w[i]) + (f ? ", found" : ""));
+    });
+    const n = wFound();
+    $("progress-text").textContent = n + " / " + WORDS + " found" + (MI in st.f ? " · Mystery Word found" : "");
+    $("progress-fill").style.width = (100 * (n + (MI in st.f ? 1 : 0)) / (WORDS + 1)) + "%";
+    // Mystery Word blanks: the letters appear once it is found; hint step 1 shows the first letter.
+    const pr = display(P.m), found = MI in st.f, first = (st.h[MI] || 0) >= 1;
+    const bl = $("blanks"); bl.innerHTML = ""; bl.classList.toggle("done", found);
+    let k = 0;
+    for (const ch of pr) {
+      const s = document.createElement("span");
+      if (ch === " " || ch === "-") { s.className = "gap"; s.textContent = ch === "-" ? "-" : ""; }
+      else { s.textContent = (found || (first && k === 0)) ? ch : ""; if (!found && first && k === 0) s.className = "got"; k++; }
+      bl.appendChild(s);
+    }
+    bl.setAttribute("aria-label", found ? "Mystery Word: " + pr : "Mystery Word, " + P.m[0].length + " letters" + (first ? ", starts with " + P.m[0][0] : ""));
+    $("btn-mystery-hint").disabled = found || showSolution || loading;
+    $("btn-mystery-hint").textContent = target === MI ? "Next Mystery Word hint" : "Mystery Word hint";
+  }
+  function showBoard() {
+    const r = $("board-wrapper").getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight) {
+      const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      $("board-wrapper").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    }
+  }
+
+  function cellAt(evt, n) {
+    const pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+    const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    return [Math.max(0, Math.min(n - 1, Math.floor(p.y))), Math.max(0, Math.min(n - 1, Math.floor(p.x)))];
+  }
+  /* Snap the end point to the nearest of the 8 directions and keep it on the grid. */
+  function snap(r0, c0, r, c) {
+    const dr = r - r0, dc = c - c0;
+    if (!dr && !dc) return [r0, c0];
+    const oct = Math.round(Math.atan2(dr, dc) / (Math.PI / 4));
+    const ur = Math.round(Math.sin(oct * Math.PI / 4)), uc = Math.round(Math.cos(oct * Math.PI / 4));
+    let len = Math.max(Math.abs(dr), Math.abs(dc));
+    if (ur && uc) len = Math.round((Math.abs(dr) + Math.abs(dc)) / 2);
+    while (len > 0) {
+      const er = r0 + ur * len, ec = c0 + uc * len;
+      if (er >= 0 && er < N && ec >= 0 && ec < N) return [er, ec];
+      len--;
+    }
+    return [r0, c0];
+  }
+  function blocked() { return !P || loading || showSolution || paused; }
+
+  let downAt = null, moved = false;
+  svg.addEventListener("pointerdown", evt => {
+    if (blocked()) return;
+    evt.preventDefault();
+    if (G === "sudoku") { const [r, c] = cellAt(evt, 9); selectCell(r * 9 + c); return; }
+    svg.setPointerCapture(evt.pointerId);
+    const [r, c] = cellAt(evt, N);
+    downAt = [r, c]; moved = false;
+    sel = { r0: r, c0: c, r1: r, c1: c };
+    startTimer(); wsDrawSel();
+  });
+  svg.addEventListener("pointermove", evt => {
+    if (G !== "ws" || !sel || !downAt) return;
+    const [r, c] = cellAt(evt, N);
+    const [er, ec] = snap(sel.r0, sel.c0, r, c);
+    if (er !== sel.r1 || ec !== sel.c1) { sel.r1 = er; sel.c1 = ec; moved = true; wsDrawSel(); }
+  });
+  function endPointer() {
+    if (G !== "ws" || !sel || !downAt) return;
+    const s = sel; sel = null; downAt = null;
+    if (!moved || (s.r0 === s.r1 && s.c0 === s.c1)) {
+      // Tap: first tap marks the start, second tap the end.
+      if (tapStart && !(tapStart[0] === s.r0 && tapStart[1] === s.c0)) {
+        const [er, ec] = snap(tapStart[0], tapStart[1], s.r0, s.c0);
+        const ts = tapStart; tapStart = null;
+        tryWord(ts[0], ts[1], er, ec);
+      } else {
+        tapStart = tapStart ? null : [s.r0, s.c0];
+        wsDrawSel();
+      }
+      return;
+    }
+    tapStart = null;
+    tryWord(s.r0, s.c0, s.r1, s.c1);
+  }
+  svg.addEventListener("pointerup", endPointer);
+  svg.addEventListener("pointercancel", () => { if (G === "ws") { sel = null; downAt = null; wsDrawSel(); } });
+
+  function tryWord(r0, c0, r1, c1) {
+    let hit = -1;
+    for (let i = 0; i <= MI && hit < 0; i++) {
+      const w = wAll(i), [er, ec] = wEnd(w);
+      if ((w[2] === r0 && w[3] === c0 && er === r1 && ec === c1) || (w[2] === r1 && w[3] === c1 && er === r0 && ec === c0)) hit = i;
+    }
+    if (hit >= 0 && !(hit in st.f)) {
+      markFound(hit, false);
+      markUsed("found");
+      status(hit === MI ? "You found the Mystery Word: " + display(P.m) + "!" : "Found " + display(P.w[hit]) + "!");
+    } else if (hit >= 0) {
+      status(display(wAll(hit)) + " is already found.");
+      wsDrawSel();
+    } else {
+      badFlash = [r0, c0, r1, c1]; wsDrawSel();
+      setTimeout(() => { badFlash = null; if (G === "ws") wsDrawSel(); }, 450);
+      const letters = lineLetters(r0, c0, r1, c1);
+      if (letters.length > 1) status(letters + " isn’t in the list.");
+    }
+  }
+  function lineLetters(r0, c0, r1, c1) {
+    const n = Math.max(Math.abs(r1 - r0), Math.abs(c1 - c0)), dr = Math.sign(r1 - r0), dc = Math.sign(c1 - c0);
+    let s = ""; for (let i = 0; i <= n; i++) s += P.g[(r0 + i * dr) * N + (c0 + i * dc)];
+    return s;
+  }
+  function markFound(i, byHint) {
+    st.f[i] = Object.keys(st.f).length;
+    if (byHint) st.h[i] = 3;
+    if (target === i) {
+      target = -1;
+      if (!byHint && hintShown === i) hideHintPanel();
+    }
+    if (Object.keys(st.f).length === WORDS + 1 && !st.done) finish();
+    else if (wFound() === WORDS && !(MI in st.f) && i !== MI) status("All " + WORDS + " words found! Now find the Mystery Word.");
+    save(); wsRefreshWords(); wsDrawAll(); refreshDone();
+  }
+  function wsHintsUsed() { return Object.keys(st.h).filter(k => st.h[k] > 0).length; }
+
+  /* Word search hints: three steps for one word. */
+  let hintShown = -1;
+  function chooseTarget(i) {
+    if (blocked() || (i in st.f)) return;
+    target = (target === i) ? -1 : i;
+    wsRefreshWords(); wsDrawHint();
+    if (target >= 0) { showHintPanel(target); showBoard(); } else hideHintPanel();
+  }
+  function pickTarget() {
+    const open = P.w.map((w, i) => i).filter(i => !(i in st.f));
+    if (!open.length) return (MI in st.f) ? -1 : MI;
+    const started = open.filter(i => st.h[i] > 0);
+    if (started.length) return started[0];
+    return open[Math.floor(Math.random() * open.length)];
+  }
+  function wsHint(forMystery) {
+    if (forMystery && target !== MI) { if (MI in st.f) return; target = MI; }
+    if (target < 0 || (target in st.f)) { target = pickTarget(); if (target < 0) return; }
+    const i = target, step = Math.min(3, (st.h[i] || 0) + 1);
+    st.h[i] = step;
+    markUsed("hint");
+    ev("hint_step", { hint_stage: step, mystery: i === MI });
+    startTimer();
+    if (step === 3) {
+      markFound(i, true);
+      status(display(wAll(i)) + " is outlined for you.");
+    } else {
+      save(); wsRefreshWords(); wsDrawHint();
+    }
+    showHintPanel(i);
+    if (i === MI) showBoard();
+  }
+  function showHintPanel(i) {
+    if (i < 0) return;
+    hintShown = i;
+    const w = wAll(i), step = st.h[i] || 0, d = w[4] + "," + w[5];
+    $("hint-panel").classList.add("show");
+    $("hint-word").textContent = i === MI ? "Mystery Word" : display(w) + (w[1] ? "  (" + w[0] + " in the grid)" : "");
+    $("hint-panel").querySelectorAll(".hint-steps span").forEach((s, k) => s.classList.toggle("on", k < step));
+    let body;
+    if (i === MI) {
+      if (step === 0) body = "Press <b>Next step</b> to see the first letter of the Mystery Word.";
+      else if (step === 1) body = "The Mystery Word starts with <b>" + w[0][0] + "</b>. It is shown in the first blank.";
+      else if (step === 2) body = "It starts at the highlighted <b>" + w[0][0] + "</b> and runs " + DIRS[d] + " " + ARROWS[d] + ".";
+      else body = "The Mystery Word is <b>" + display(w) + "</b>. It is outlined on the grid with a dashed line.";
+    } else {
+      if (step === 0) body = "Press <b>Hint</b> or <b>Next step</b> to see which part of the grid to search.";
+      else if (step === 1) body = "The first letter, <b>" + w[0][0] + "</b>, is inside the highlighted 5&times;5 area.";
+      else if (step === 2) body = "It starts at the highlighted <b>" + w[0][0] + "</b> and runs " + DIRS[d] + " " + ARROWS[d] + ".";
+      else body = "It starts at <b>" + w[0][0] + "</b> and runs " + DIRS[d] + " " + ARROWS[d] + ". It is outlined on the grid with a dashed line and counts as found.";
+    }
+    $("hint-body").innerHTML = body;
+    $("btn-hint-more").style.display = step >= 3 ? "none" : "";
+  }
+  function hideHintPanel() { hintShown = -1; sHint = null; $("hint-panel").classList.remove("show"); }
+  $("btn-mystery-hint").addEventListener("click", () => { if (G === "ws" && !blocked() && !st.done) wsHint(true); });
+
+  /* =====================================================================
+     SUDOKU
+     ===================================================================== */
+  const UNITS = [];
+  for (let r = 0; r < 9; r++) UNITS.push([0, 1, 2, 3, 4, 5, 6, 7, 8].map(c => r * 9 + c));
+  for (let c = 0; c < 9; c++) UNITS.push([0, 1, 2, 3, 4, 5, 6, 7, 8].map(r => r * 9 + c));
+  for (let b = 0; b < 9; b++) { const u = []; for (let k = 0; k < 9; k++) u.push((Math.floor(b / 3) * 3 + Math.floor(k / 3)) * 9 + (b % 3) * 3 + k % 3); UNITS.push(u); }
+  const PEERS = [];
+  for (let i = 0; i < 81; i++) {
+    const s = new Set();
+    UNITS.forEach(u => { if (u.includes(i)) u.forEach(j => { if (j !== i) s.add(j); }); });
+    PEERS.push([...s]);
+  }
+  const rowOf = i => Math.floor(i / 9), colOf = i => i % 9, boxOf = i => Math.floor(rowOf(i) / 3) * 3 + Math.floor(colOf(i) / 3);
+  const BOXN = ["top-left", "top-middle", "top-right", "middle-left", "center", "middle-right", "bottom-left", "bottom-middle", "bottom-right"];
+  function unitName(u) { return u < 9 ? "row " + (u + 1) : u < 18 ? "column " + (u - 8) : BOXN[u - 18] + " box"; }
+  function unitKind(u) { return u < 9 ? "row" : u < 18 ? "column" : "box"; }
+  function cellName(i) { return "row " + (rowOf(i) + 1) + ", column " + (colOf(i) + 1); }
+  function bits(m) { const a = []; for (let d = 1; d <= 9; d++) if (m & (1 << d)) a.push(d); return a; }
+  function pop(m) { let n = 0; while (m) { m &= m - 1; n++; } return n; }
+  function list(a) { return a.length < 2 ? String(a[0]) : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
+  function combos(a, k) {
+    const out = [];
+    (function rec(s, cur) { if (cur.length === k) { out.push(cur.slice()); return; } for (let i = s; i < a.length; i++) { cur.push(a[i]); rec(i + 1, cur); cur.pop(); } })(0, []);
+    return out;
+  }
+
+  let selCell = -1, notesMode = false, undo = [], sHint = null;
+  let sBg, sHl, sTxt;
+  function given(i) { return P.g[i] !== "0"; }
+  function valAt(i) { return given(i) ? +P.g[i] : +st.v[i]; }
+  function vals() { const a = []; for (let i = 0; i < 81; i++) a.push(valAt(i)); return a; }
+
+  function sBuildBoard() {
+    svg.setAttribute("viewBox", "-0.04 -0.04 9.08 9.08");
+    svg.setAttribute("aria-label", "Sudoku grid. Tap a cell, then a digit.");
+    svg.innerHTML = "";
+    sBg = el("g", {}); sHl = el("g", {});
+    const lines = el("g", {});
+    for (let k = 1; k < 9; k++) if (k % 3) {
+      el("line", { x1: k, y1: 0, x2: k, y2: 9, "class": "s-line" }, lines);
+      el("line", { x1: 0, y1: k, x2: 9, y2: k, "class": "s-line" }, lines);
+    }
+    for (let k = 0; k < 3; k++) for (let j = 0; j < 3; j++) el("rect", { x: j * 3, y: k * 3, width: 3, height: 3, "class": "s-box" }, lines);
+    sTxt = el("g", {});
+  }
+  function conflicts(v) {
+    const bad = new Set();
+    UNITS.forEach(u => {
+      const seen = {};
+      u.forEach(i => { if (v[i]) (seen[v[i]] = seen[v[i]] || []).push(i); });
+      Object.values(seen).forEach(a => { if (a.length > 1) a.forEach(i => bad.add(i)); });
+    });
+    return bad;
+  }
+  function sDraw() {
+    const v = vals(), bad = conflicts(v), sd = selCell >= 0 ? v[selCell] : 0;
+    sBg.innerHTML = ""; sHl.innerHTML = ""; sTxt.innerHTML = "";
+    for (let i = 0; i < 81; i++) {
+      let cls = "s-cell";
+      if (!showSolution && selCell >= 0 && !(sHint && sHint.step >= 1 && sHint.step <= 2)) {   // an open hint step gets the board to itself
+        if (i === selCell) cls = "s-sel";
+        else if (sd && v[i] === sd) cls = "s-same";
+        else if (PEERS[selCell].includes(i)) cls = "s-peer";
+      }
+      el("rect", { x: colOf(i), y: rowOf(i), width: 1, height: 1, "class": cls }, sBg);
+    }
+    if (sHint && !showSolution) sDrawHint();
+    const hinted = new Set(st.hc);
+    for (let i = 0; i < 81; i++) {
+      const x = colOf(i) + 0.5, y = rowOf(i) + 0.54;
+      if (v[i] && (!showSolution || given(i) || v[i] === +P.s[i])) {
+        const cls = given(i) ? "s-given" : "s-user" + (bad.has(i) ? " s-bad" : hinted.has(i) ? " s-hinted" : "");
+        el("text", { x, y, "class": cls }, sTxt).textContent = v[i];
+      } else if (showSolution) {
+        el("text", { x, y, "class": "s-show" }, sTxt).textContent = P.s[i];
+      } else if (st.n[i]) {
+        bits(st.n[i]).forEach(d => {
+          el("text", { x: colOf(i) + 0.2 + ((d - 1) % 3) * 0.3, y: rowOf(i) + 0.22 + Math.floor((d - 1) / 3) * 0.29, "class": "s-note" }, sTxt).textContent = d;
+        });
+      }
+    }
+    sRefreshPad(v);
+    const filled = v.filter(x => x).length - P.g.replace(/0/g, "").length, empty = 81 - P.g.replace(/0/g, "").length;
+    $("progress-text").textContent = filled + " / " + empty + " cells filled";
+    $("progress-fill").style.width = (100 * filled / empty) + "%";
+  }
+  function sRefreshPad(v) {
+    const cnt = new Array(10).fill(0); v.forEach(x => { if (x) cnt[x]++; });
+    $("pad").querySelectorAll("button").forEach(b => {
+      const d = +b.dataset.d;
+      b.querySelector(".left").textContent = Math.max(0, 9 - cnt[d]) || "";
+      b.disabled = loading || showSolution || !P || st.done;
+    });
+    ["btn-notes", "btn-erase", "btn-undo"].forEach(id => { $(id).disabled = loading || showSolution || !P || st.done; });
+    $("btn-undo").disabled = $("btn-undo").disabled || !undo.length;
+  }
+  (function buildPad() {
+    for (let d = 1; d <= 9; d++) {
+      const b = document.createElement("button");
+      b.type = "button"; b.dataset.d = d; b.innerHTML = d + '<span class="left"></span>';
+      b.setAttribute("aria-label", "Digit " + d);
+      b.addEventListener("click", () => sInput(d));
+      $("pad").appendChild(b);
+    }
+  })();
+  function selectCell(i) {
+    if (G !== "sudoku" || blocked()) return;
+    selCell = i; sDraw();
+  }
+  function snapshot() { undo.push({ v: st.v, n: st.n.slice(), hc: st.hc.slice() }); if (undo.length > 300) undo.shift(); }
+  function setV(i, d) { st.v = st.v.slice(0, i) + d + st.v.slice(i + 1); }
+  /* Any change on the board makes an open hint out of date. */
+  function boardChanged() {
+    if (sHint) { sHint = null; $("hint-panel").classList.remove("show"); }
+    markUsed("play"); startTimer();
+    sCheckDone(); save(); sDraw();
+  }
+  function sInput(d) {
+    if (G !== "sudoku" || blocked() || st.done) return;
+    if (selCell < 0) { status("Tap a cell first, then a digit."); return; }
+    const i = selCell;
+    if (given(i)) { status("That digit is part of the puzzle and can’t be changed."); return; }
+    if (notesMode) {
+      if (+st.v[i]) { status("Erase the digit first to write notes in this cell."); return; }
+      snapshot(); st.n[i] ^= (1 << d); boardChanged(); return;
+    }
+    snapshot();
+    if (+st.v[i] === d) setV(i, "0");
+    else {
+      setV(i, String(d)); st.n[i] = 0;
+      PEERS[i].forEach(j => { st.n[j] &= ~(1 << d); });   // a placed digit clears the same note from its row, column and box
+    }
+    st.hc = st.hc.filter(x => x !== i);
+    boardChanged();
+  }
+  function sErase() {
+    if (G !== "sudoku" || blocked() || st.done || selCell < 0 || given(selCell)) return;
+    if (!+st.v[selCell] && !st.n[selCell]) return;
+    snapshot(); setV(selCell, "0"); st.n[selCell] = 0; st.hc = st.hc.filter(x => x !== selCell); boardChanged();
+  }
+  function sUndo() {
+    if (G !== "sudoku" || blocked() || st.done || !undo.length) return;
+    const u = undo.pop(); st.v = u.v; st.n = u.n; st.hc = u.hc; boardChanged();
+  }
+  function setNotes(on) {
+    notesMode = on;
+    $("btn-notes").textContent = "Notes: " + (on ? "on" : "off");
+    $("btn-notes").classList.toggle("on", on); $("btn-notes").setAttribute("aria-pressed", on);
+  }
+  $("btn-notes").addEventListener("click", () => setNotes(!notesMode));
+  $("btn-erase").addEventListener("click", sErase);
+  $("btn-undo").addEventListener("click", sUndo);
+  function sCheckDone() {
+    const v = vals();
+    if (v.every((x, i) => x === +P.s[i])) { if (!st.done) finish(); return; }
+    if (v.every(x => x)) status("Every cell is filled, but something isn’t right yet. Press Hint to find the wrong digits.");
+  }
+
+  /* ----- Logic engine for hints: works on the digits on the board (not on the notes) ----- */
+  /* Finds the next digit that can be placed by logic, with the shortest chain of elimination steps
+     (none, one, two or three) that makes it possible. Steps are tried simplest first. */
+  function solveStep(v) {
+    const ALL = 0x3fe, base = new Array(81).fill(0);
+    for (let i = 0; i < 81; i++) if (!v[i]) { let m = ALL; PEERS[i].forEach(j => { if (v[j]) m &= ~(1 << v[j]); }); base[i] = m; }
+    const cnt = new Array(10).fill(0); v.forEach(x => { if (x) cnt[x]++; });
+    const order = [1, 2, 3, 4, 5, 6, 7, 8, 9].sort((a, b) => cnt[b] - cnt[a] || a - b);  // scan the most common digit first, as the book's first tip says
+    const empties = u => u.filter(i => !v[i]);
+    function single(cand) {
+      for (const d of order) for (const grp of [[18, 27], [0, 9], [9, 18]]) for (let u = grp[0]; u < grp[1]; u++) {
+        const pos = empties(UNITS[u]).filter(i => cand[i] & (1 << d));
+        if (pos.length === 1) return { type: "hidden", cell: pos[0], d, unit: u };
+      }
+      for (let i = 0; i < 81; i++) if (!v[i] && pop(cand[i]) === 1) return { type: "naked", cell: i, d: bits(cand[i])[0] };
+      return null;
+    }
+    /* Every elimination step available from these candidates; each step lists what it removes (rm). */
+    function steps(cand) {
+      const out = [];
+      const rmOf = (cells, mask) => cells.filter(i => cand[i] & mask).map(i => [i, cand[i] & mask]);
+      for (let b = 18; b < 27; b++) for (let d = 1; d <= 9; d++) {          // pointing: box -> row/column
+        const pos = empties(UNITS[b]).filter(i => cand[i] & (1 << d));
+        if (pos.length < 2) continue;
+        for (const L of [rowOf(pos[0]), 9 + colOf(pos[0])]) {
+          if (!pos.every(i => UNITS[L].includes(i))) continue;
+          const rm = rmOf(empties(UNITS[L]).filter(i => !UNITS[b].includes(i)), 1 << d);
+          if (rm.length) out.push({ tech: "Pointing", rank: 0, box: b, line: L, d, key: pos, rm });
+        }
+      }
+      for (let L = 0; L < 18; L++) for (let d = 1; d <= 9; d++) {           // box-line reduction: row/column -> box
+        const pos = empties(UNITS[L]).filter(i => cand[i] & (1 << d));
+        if (pos.length < 2) continue;
+        const b = 18 + boxOf(pos[0]);
+        if (!pos.every(i => UNITS[b].includes(i))) continue;
+        const rm = rmOf(empties(UNITS[b]).filter(i => !UNITS[L].includes(i)), 1 << d);
+        if (rm.length) out.push({ tech: "Box-line reduction", rank: 1, box: b, line: L, d, key: pos, rm });
+      }
+      for (let k = 2; k <= 4; k++) {
+        const nm = k === 2 ? "pair" : k === 3 ? "triple" : "quad";
+        for (let u = 0; u < 27; u++) {
+          const free = empties(UNITS[u]);
+          if (free.length <= k) continue;
+          for (const cs of combos(free, k)) {                                // naked: k cells holding only k digits
+            let m = 0; cs.forEach(i => { m |= cand[i]; });
+            if (pop(m) !== k) continue;
+            const rm = rmOf(free.filter(i => !cs.includes(i)), m);
+            if (rm.length) out.push({ tech: "Naked " + nm, rank: 2 * k - 2, unit: u, key: cs, digits: bits(m), rm });
+          }
+          const ds = [1, 2, 3, 4, 5, 6, 7, 8, 9].filter(d => free.some(i => cand[i] & (1 << d)));
+          if (ds.length <= k) continue;
+          for (const dd of combos(ds, k)) {                                  // hidden: k digits that fit only in k cells
+            let m = 0; dd.forEach(d => { m |= 1 << d; });
+            const pos = free.filter(i => cand[i] & m);
+            if (pos.length !== k) continue;
+            const rm = pos.filter(i => cand[i] & ~m).map(i => [i, cand[i] & ~m]);
+            if (rm.length) out.push({ tech: "Hidden " + nm, rank: 2 * k - 1, unit: u, key: pos, digits: dd, rm });
+          }
+        }
+      }
+      return out.sort((a, b) => a.rank - b.rank);
+    }
+    function apply(cand, e) { const c = cand.slice(); e.rm.forEach(([i, m]) => { c[i] &= ~m; }); return c; }
+    let s = single(base);
+    if (s) return { single: s, chain: [] };
+    let budget = 4000;                                                        // keeps a hint press fast on any device
+    function search(cand, depth, chain) {
+      const st0 = steps(cand);
+      for (const e of st0) { if (--budget < 0) return null; const t = single(apply(cand, e)); if (t) return { single: t, chain: chain.concat([e]) }; }
+      if (depth > 1) for (const e of st0) { const r = search(apply(cand, e), depth - 1, chain.concat([e])); if (r || budget < 0) return r; }
+      return null;
+    }
+    for (let d = 1; d <= 3; d++) { budget = 4000; const r = search(base, d, []); if (r) return r; }
+    // Longer chains: apply the simplest step each time until a digit can be placed.
+    let cand = base; const chain = [];
+    for (let it = 0; it < 60; it++) {
+      const e = steps(cand)[0];
+      if (!e) return { single: null, chain };
+      chain.push(e); cand = apply(cand, e);
+      s = single(cand); if (s) return { single: s, chain };
+    }
+    return { single: null, chain };
+  }
+  function chainText(e) {
+    if (e.tech === "Pointing")
+      return "In the " + unitName(e.box) + ", " + e.d + " can only go in " + unitName(e.line) + " (green). So " + e.d +
+             " can’t go anywhere else in that " + unitKind(e.line) + " (red).";
+    if (e.tech === "Box-line reduction")
+      return "In " + unitName(e.line) + ", " + e.d + " can only go inside the " + unitName(e.box) + " (green). So " + e.d +
+             " can’t go anywhere else in that box (red).";
+    if (e.tech.indexOf("Naked") === 0)
+      return "In " + (e.unit >= 18 ? "the " : "") + unitName(e.unit) + ", the green cells can only hold " + list(e.digits) +
+             " between them. So no other cell in that " + unitKind(e.unit) + " can hold " + list(e.digits) + " (red).";
+    return "In " + (e.unit >= 18 ? "the " : "") + unitName(e.unit) + ", " + list(e.digits) + " fit only in the green cells. So those cells can’t hold any other digit.";
+  }
+  function sMakeHint() {
+    const v = vals();
+    const wrong = []; for (let i = 0; i < 81; i++) if (!given(i) && +st.v[i] && +st.v[i] !== +P.s[i]) wrong.push(i);
+    if (wrong.length) return { kind: "wrong", cells: wrong, step: 0 };
+    const r = solveStep(v);
+    if (r.single) return { kind: "step", s: r.single, chain: r.chain, step: 0 };
+    // Not expected for the book's puzzles (all solve with these steps); fall back to revealing one cell.
+    let best = -1; for (let i = 0; i < 81; i++) if (!v[i]) { best = i; break; }
+    return best < 0 ? null : { kind: "stuck", s: { type: "reveal", cell: best, d: +P.s[best] }, chain: [], step: 0 };
+  }
+  function techName(h) {
+    if (h.kind === "wrong") return "Check your digits";
+    if (h.kind === "stuck") return "Advanced step";
+    const last = h.s.type === "hidden" ? "Hidden single" : "Naked single";
+    const names = []; h.chain.forEach(e => { if (!names.includes(e.tech)) names.push(e.tech); });
+    return names.concat([last]).join(", then ");
+  }
+  function sHintBody(h) {
+    const s = h.s;
+    if (h.kind === "wrong") {
+      const n = h.cells.length, one = n === 1;
+      if (h.step === 1) return (one ? "One of your digits doesn’t" : n + " of your digits don’t") + " match the solution. Press <b>Next step</b> to see " + (one ? "which one." : "which ones.");
+      if (h.step === 2) return "The wrong " + (one ? "digit is" : "digits are") + " circled in red. Press <b>Next step</b> to erase " + (one ? "it." : "them.");
+      return (one ? "It has" : "They have") + " been erased. Press <b>Hint</b> again for the next logical step.";
+    }
+    if (h.kind === "stuck") {
+      if (h.step < 3) return "Look at the circled cell in " + cellName(s.cell) + ". This position needs a step beyond the techniques these hints explain.";
+      return "<b>" + s.d + "</b> goes in " + cellName(s.cell) + ". It has been placed for you.";
+    }
+    if (h.step === 1) {
+      return (s.type === "hidden" ? "Look at " + (s.unit >= 18 ? "the " : "") + unitName(s.unit) + " (highlighted). One digit has only one possible cell there."
+                                  : "Look at the circled cell in " + cellName(s.cell) + ". Only one digit can go there.") +
+             (h.chain.length ? " You’ll need " + (h.chain.length === 1 ? "one step" : h.chain.length + " steps") + " first (" + h.chain[0].tech.toLowerCase() + ")." : "");
+    }
+    let t = "";
+    const shown = h.chain.slice(0, 3);
+    shown.forEach((e, k) => { t += (k ? "Next, " + chainText(e).charAt(0).toLowerCase() + chainText(e).slice(1) : chainText(e)) + " "; });
+    if (h.chain.length > 3) t += "(" + (h.chain.length - 3) + " more step" + (h.chain.length > 4 ? "s" : "") + " like these.) ";
+    const after = h.chain.length ? "After that, " : "";
+    if (s.type === "hidden")
+      t += after + (after ? "" : "In " + (s.unit >= 18 ? "the " : "") + unitName(s.unit) + ", ") + "<b>" + s.d + "</b> fits in only one cell" + (after ? " of " + (s.unit >= 18 ? "the " : "") + unitName(s.unit) : "") +
+           ". The blue rings show the " + s.d + "s that block the other cells" + (after ? ", and the steps above rule out the rest." : ".");
+    else
+      t += after + "the cell in " + cellName(s.cell) + " can only hold <b>" + s.d + "</b>: every other digit is already in its row, column or box" + (after ? ", or ruled out above" : "") + ".";
+    if (h.step === 2) return t;
+    return "<b>" + s.d + "</b> goes in " + cellName(s.cell) + ". It has been placed for you in orange. Press <b>Hint</b> again for the next step.";
+  }
+  function sDrawHint() {
+    const h = sHint; if (!h || h.step < 1) return;
+    const box = (i, cls) => el("rect", { x: colOf(i) + 0.04, y: rowOf(i) + 0.04, width: 0.92, height: 0.92, rx: 0.12, "class": cls }, sHl);
+    if (h.kind === "wrong") { if (h.step === 2) h.cells.forEach(i => box(i, "h-wrong")); return; }
+    const s = h.s;
+    if (h.step === 1 || h.step === 2) {
+      if (s.type === "hidden") UNITS[s.unit].forEach(i => el("rect", { x: colOf(i), y: rowOf(i), width: 1, height: 1, "class": "h-unit" }, sHl));
+      else [rowOf(s.cell), 9 + colOf(s.cell), 18 + boxOf(s.cell)].forEach(u => { if (h.step === 2) UNITS[u].forEach(i => el("rect", { x: colOf(i), y: rowOf(i), width: 1, height: 1, "class": "h-unit" }, sHl)); });
+    }
+    if (h.step === 2) {
+      h.chain.slice(0, 3).forEach(e => { e.key.forEach(i => box(i, "h-key")); e.rm.forEach(([i]) => box(i, "h-elim")); });
+      if (s.type === "hidden") {
+        const v = vals(), blockers = new Set();
+        UNITS[s.unit].forEach(i => { if (!v[i] && i !== s.cell) PEERS[i].forEach(j => { if (v[j] === s.d) blockers.add(j); }); });
+        blockers.forEach(j => box(j, "h-block"));
+      }
+    }
+    if (s.type !== "hidden" || h.step >= 2) box(s.cell, "h-ring");
+  }
+  function sHintAction() {
+    if (!sHint || sHint.step >= 3) sHint = sMakeHint();
+    if (!sHint) return;
+    sHint.step++;
+    if (sHint.step === 1) { st.h = (st.h || 0) + 1; }
+    markUsed("hint");
+    ev("hint_step", { hint_stage: sHint.step, technique: techName(sHint) });
+    startTimer();
+    const h = sHint;
+    if (h.step === 3) {
+      snapshot();
+      if (h.kind === "wrong") { h.cells.forEach(i => { setV(i, "0"); }); st.hc = st.hc.filter(x => !h.cells.includes(x)); }
+      else {
+        const i = h.s.cell; setV(i, String(h.s.d)); st.n[i] = 0; st.hc.push(i);
+        PEERS[i].forEach(j => { st.n[j] &= ~(1 << h.s.d); });
+        selCell = i;
+      }
+      sCheckDone(); save();
+    }
+    $("hint-panel").classList.add("show");
+    $("hint-word").innerHTML = '<span class="hint-tech">' + techName(h) + "</span>";
+    $("hint-panel").querySelectorAll(".hint-steps span").forEach((s, k) => s.classList.toggle("on", k < h.step));
+    $("hint-body").innerHTML = sHintBody(h);
+    $("btn-hint-more").style.display = h.step >= 3 ? "none" : "";
+    sDraw();
+  }
+
+  /* =====================================================================
+     SHARED: hint button, solution, restart, timer, completion
+     ===================================================================== */
+  function hint() {
+    if (!P || loading || showSolution || st.done) return;
+    if (paused) setPaused(false);           // a hint needs the grid, so it resumes the timer
+    if (G === "sudoku") sHintAction(); else wsHint(false);
+  }
+  $("btn-hint").addEventListener("click", hint);
+  $("btn-hint-more").addEventListener("click", () => { if (G === "ws" && target === MI) wsHint(true); else hint(); });
+  $("btn-hint-close").addEventListener("click", () => {
+    if (G === "ws") { target = -1; hideHintPanel(); wsRefreshWords(); wsDrawHint(); } else { hideHintPanel(); sDraw(); }
+  });
+
+  const ARM = { "btn-solution": "Show solution", "btn-restart": "Restart" };
+  const armTimers = {};
+  function disarm(id) {
+    clearTimeout(armTimers[id]); armTimers[id] = null;
+    const b = $(id); b.classList.remove("armed");
+    if (id !== "btn-solution" || !showSolution) b.textContent = ARM[id];
+  }
+  function disarmAll() { Object.keys(ARM).forEach(disarm); }
+  /* Returns true on the second tap within 5 seconds. */
+  function confirmTap(id, prompt) {
+    const b = $(id);
+    if (b.classList.contains("armed")) { disarm(id); return true; }
+    disarmAll();
+    b.classList.add("armed"); b.textContent = prompt;
+    armTimers[id] = setTimeout(() => disarm(id), 5000);
+    return false;
+  }
+  function progressCount() { return G === "sudoku" ? vals().filter(x => x).length : Object.keys(st.f).length; }
+  $("btn-solution").addEventListener("click", () => {
+    if (!P || loading) return;
+    if (showSolution) { setSolution(false); return; }
+    if (!confirmTap("btn-solution", "Sure? Tap again")) return;
+    if (paused) setPaused(false);
+    setSolution(true);
+    markUsed("solution");
+    ev("solution_view", { found_before: progressCount() });
+  });
+  $("btn-hide-solution").addEventListener("click", () => setSolution(false));
+  function drawBoard() { if (G === "sudoku") sDraw(); else wsDrawAll(); }
+  function setSolution(on) {
+    // Time spent looking at the solution is not solving time.
+    if (on) stopTimer();
+    showSolution = on; tapStart = null; sel = null;
+    $("btn-solution").textContent = on ? "Hide solution" : "Show solution";
+    $("solution-text").textContent = G === "sudoku"
+      ? "Showing the solution. Digits you still need are shown in red. Your progress is kept, and the timer is stopped while you look."
+      : "Showing the solution. Words you hadn’t found yet are outlined in red, and the Mystery Word has a dashed outline. Your progress is kept.";
+    $("solution-banner").classList.toggle("show", on);
+    if (on) hideHintPanel();
+    setUrl(); drawBoard(); renderTime();
+    if (G === "ws") wsRefreshWords();
+  }
+  $("btn-restart").addEventListener("click", () => {
+    if (!P || loading) return;
+    if (!confirmTap("btn-restart", "Clear progress?")) return;
+    clearInterval(tick); tick = null; running = false; timerBase = 0;
+    paused = false; $("board-overlay").classList.remove("show"); $("btn-timer-pause").textContent = "Pause";
+    st = freshState(G);
+    save();
+    setOptionMark(P.n, false);
+    target = -1; tapStart = null; sel = null; undo = []; selCell = -1; hideHintPanel();
+    setSolution(false);
+    if (G === "ws") wsRefreshWords();
+    drawBoard(); refreshDone(); renderTime();
+    status("Puzzle restarted.");
+    ev("puzzle_restart");
+  });
+
+  let timerOn = lsGet(STORE + "timer") === "1", running = false, startedAt = 0, timerBase = 0, paused = false, tick = null;
+  $("toggle-timer").checked = timerOn;
+  function elapsed() { return timerBase + (running ? Date.now() - startedAt : 0); }
+  function fmt(ms) { const s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60;
+    return (h ? h + ":" + String(m).padStart(2, "0") : String(m).padStart(2, "0")) + ":" + String(x).padStart(2, "0"); }
+  function renderTime() { $("timer-time").textContent = fmt(st && st.done ? st.ms : elapsed()); }
+  function startTimer() {
+    if (running || !P || st.done || paused || showSolution || loading) return;
+    running = true; startedAt = Date.now();
+    clearInterval(tick);
+    tick = setInterval(() => {
+      renderTime();
+      if (Math.floor(elapsed() / 1000) % 10 === 0) { st.ms = elapsed(); save(); }
+    }, 1000);
+  }
+  function stopTimer() {
+    clearInterval(tick); tick = null;
+    if (running) { timerBase = elapsed(); running = false; }
+    if (st && !st.done) { st.ms = timerBase; save(); }
+    renderTime();
+  }
+  function setPaused(on) {
+    if (on === paused) return;
+    if (on) {
+      if (!timerOn || !P || st.done || showSolution) return;
+      stopTimer(); paused = true;
+    } else { paused = false; startTimer(); }
+    $("board-overlay").classList.toggle("show", paused);
+    $("btn-timer-pause").textContent = paused ? "Resume" : "Pause";
+  }
+  function refreshTimerUI() { $("timer-container").classList.toggle("on", timerOn); renderTime(); }
+  $("toggle-timer").addEventListener("change", e => {
+    timerOn = e.target.checked; lsSet(STORE + "timer", timerOn ? "1" : "0");
+    if (!timerOn) setPaused(false);
+    refreshTimerUI(); if (P) refreshDone();
+  });
+  $("btn-timer-pause").addEventListener("click", () => setPaused(!paused));
+  $("btn-resume").addEventListener("click", () => setPaused(false));
+  document.addEventListener("visibilitychange", () => { if (document.hidden && running) stopTimer(); });
+
+  function hintsUsed() { return G === "sudoku" ? (st.h || 0) : wsHintsUsed(); }
+  function finish() {
+    stopTimer();
+    st.done = true; st.ms = timerBase;
+    ev("puzzle_complete", { hints_used: hintsUsed(), solve_seconds: Math.round(st.ms / 1000), timer_on: timerOn });
+    setOptionMark(P.n, true);
+    save();
+    if (G === "sudoku") { selCell = -1; hideHintPanel(); }
+    refreshDone();
+  }
+  /* After a Sudoku page, the button offers the Word Search that faces it in the book. */
+  function nextTarget() {
+    if (G === "sudoku") {
+      if (P.n % 4 === 0) return ["ws", P.n / 4];
+      return P.n < 240 ? ["sudoku", P.n + 1] : null;
+    }
+    return P.n < 60 ? ["sudoku", P.n * 4 + 1] : null;
+  }
+  function refreshDone() {
+    const d = st.done;
+    $("done-banner").classList.toggle("show", d);
+    if (d) {
+      const h = hintsUsed();
+      $("done-text").innerHTML = "<b>" + label(G, P.n) + " complete!</b> " +
+        (timerOn && st.ms ? "Time " + fmt(st.ms) + ". " : "") +
+        (G === "sudoku" ? (h ? "Hints used: " + h + "." : "No hints used.")
+                        : (h ? "Hints used for " + h + (h === 1 ? " word." : " words.") : "No hints used."));
+      const nx = nextTarget();
+      $("btn-done-next").style.display = nx ? "" : "none";
+      if (nx) $("btn-done-next").innerHTML = (nx[0] === G ? "Next puzzle" : "Next: " + label(nx[0], nx[1])) + " &#8250;";
+    }
+    if (G === "sudoku" && P) sRefreshPad(vals());
+  }
+  $("btn-done-next").addEventListener("click", () => { const nx = nextTarget(); if (nx) openPuzzle(nx[0], nx[1], null, "next"); });
+
+  /* ---------- Navigation ---------- */
+  const selectEl = $("puzzle-select");
+  let selectFor = null;
+  function optText(g, n, done) {
+    const d = window.WS3[DATA_KEY[g]];
+    return (g === "sudoku" ? "Sudoku " + n + " · page " + pageOf(g, n) : n + " · " + d[n - 1].t) + (done ? "  ✓" : "");
+  }
+  function fillSelect() {
+    if (selectFor === G) return;
+    selectFor = G;
+    selectEl.innerHTML = "";
+    LEVELS.forEach((lv, k) => {
+      const grp = document.createElement("optgroup"); grp.label = lv;
+      const per = GAMES[G].per;
+      for (let n = k * per + 1; n <= (k + 1) * per; n++) {
+        const o = document.createElement("option"); o.value = n;
+        let done = false;
+        try { const v = JSON.parse(lsGet(key(G, n)) || "null"); done = !!(v && v.done); } catch (e) {}
+        o.textContent = optText(G, n, done); grp.appendChild(o);
+      }
+      selectEl.appendChild(grp);
+    });
+  }
+  function setOptionMark(n, done) {
+    const o = selectEl.querySelector('option[value="' + n + '"]');
+    if (o && selectFor === G) o.textContent = optText(G, n, done);
+  }
+  selectEl.addEventListener("change", () => openPuzzle(G, +selectEl.value, null, "select"));
+  $("btn-prev").addEventListener("click", () => P && P.n > 1 && openPuzzle(G, P.n - 1, null, "prev"));
+  $("btn-next").addEventListener("click", () => P && P.n < GAMES[G].total && openPuzzle(G, P.n + 1, null, "next"));
+  function lastIn(g) {
+    const v = parseInt(lsGet(STORE + "last-" + g) || "", 10);
+    return v >= 1 && v <= GAMES[g].total ? v : 1;
+  }
+  document.querySelectorAll(".level-switch button").forEach(b => b.addEventListener("click", () => {
+    if (b.dataset.game === G && P) return;
+    openPuzzle(b.dataset.game, lastIn(b.dataset.game), null, "game");
+  }));
+  document.querySelectorAll(".level3 button").forEach(b => b.addEventListener("click", () => {
+    const k = +b.dataset.level, per = GAMES[G].per;
+    const last = parseInt(lsGet(STORE + "last-" + G + "-" + k) || "", 10);
+    openPuzzle(G, last > k * per && last <= (k + 1) * per ? last : k * per + 1, null, "level");
+  }));
+  function setUrl() {
+    if (!P) return;
+    try {
+      const u = new URL(location.href);
+      ["s", "w", "pg", "src"].forEach(k => u.searchParams.delete(k));
+      u.searchParams.set(GAMES[G].code, P.n);
+      if (showSolution) u.searchParams.set("mode", "solution"); else u.searchParams.delete("mode");
+      history.replaceState({}, "", u.toString());
+    } catch (e) {}
+  }
+  function renderPageInfo() {
+    $("page-mates").textContent = "Book page " + pageOf(G, P.n) + " · solution" + (G === "sudoku" ? "s" : "") + " on page " + solPageOf(G, P.n);
+  }
+
+  const NAV_CONTROLS = () => [selectEl, $("btn-prev"), $("btn-next"), ...document.querySelectorAll(".level-switch button, .level3 button")];
+  const PLAY_CONTROLS = () => [$("btn-hint"), $("btn-solution"), $("btn-restart"), $("toggle-timer"), $("btn-timer-pause")];
+  function setControls() {
+    const ready = !!P && !loading;
+    PLAY_CONTROLS().forEach(c => { c.disabled = !ready; });
+    NAV_CONTROLS().forEach(c => { c.disabled = loading; });
+    $("btn-prev").disabled = !ready || P.n <= 1;
+    $("btn-next").disabled = !ready || P.n >= GAMES[G].total;
+    wordsEl.classList.toggle("is-loading", !ready);
+  }
+
+  let loadId = 0, lastFailed = null;
+  $("btn-retry").addEventListener("click", () => {
+    if (!lastFailed) return;
+    loadAttempt++;
+    $("retry-row").hidden = true; status("Loading puzzles…");
+    openPuzzle(lastFailed.g, lastFailed.n, lastFailed.mode, lastFailed.source);
+  });
+  async function openPuzzle(g, n, mode, source) {
+    if (!GAMES[g]) g = "sudoku";
+    n = Math.max(1, Math.min(GAMES[g].total, n | 0 || 1));
+    const id = ++loadId;
+    if (P) stopTimer();
+    disarmAll();
+    loading = true; setControls();
+    let data;
+    try { data = await loadData(g); }
+    catch (e) {
+      if (id !== loadId) return;
+      loading = false; setControls();
+      if (P) selectEl.value = P.n;
+      status("Couldn’t load the puzzles. Please check your connection and try again.");
+      lastFailed = { g, n, mode, source };
+      $("retry-row").hidden = false;
+      return;
+    }
+    if (id !== loadId) return;
+    loading = false; lastFailed = null; $("retry-row").hidden = true;
+    G = g; P = data[n - 1]; st = loadState(G, n);
+    target = -1; sel = null; tapStart = null; badFlash = null; selCell = -1; undo = []; sHint = null;
+    paused = false; running = false; clearInterval(tick); tick = null;
+    timerBase = st.ms || 0;
+    $("board-overlay").classList.remove("show"); $("btn-timer-pause").textContent = "Pause";
+    hideHintPanel(); status("");
+    const lk = levelOf(G, n);
+    lsSet(STORE + "last-" + G, n); lsSet(STORE + "last-" + G + "-" + lk, n); lsSet(STORE + "last", pcode(G, n));
+    document.querySelectorAll(".level-switch button").forEach(b => b.classList.toggle("active", b.dataset.game === G));
+    document.querySelectorAll(".level3 button").forEach(b => b.classList.toggle("active", +b.dataset.level === lk));
+    $("pz-num").textContent = label(G, n);
+    $("pz-total").textContent = "/ " + GAMES[G].total;
+    $("pz-theme").textContent = G === "sudoku" ? LEVELS[lk] : LEVELS[lk] + " · " + P.t;
+    document.title = label(G, n) + (G === "ws" ? ": " + P.t : "") + " – Sudoku & Word Search for Adults | Alex Liam Puzzles";
+    $("sudoku-tools").hidden = G !== "sudoku"; $("tip-card").hidden = G !== "sudoku"; $("ws-extra").hidden = G !== "ws";
+    if (G === "sudoku") {
+      const tip = window.WS3.tips[Math.floor((n - 1) / 4)];
+      $("tip-title").textContent = tip[0]; $("tip-text").textContent = tip[1];
+      sBuildBoard();
+    } else { wsBuildBoard(); wsBuildWords(); }
+    fillSelect(); selectEl.value = n;
+    renderPageInfo();
+    showSolution = false; setSolution(mode === "solution");
+    if (mode === "solution") ev("solution_view", { found_before: progressCount(), via: "link" });
+    refreshDone(); refreshTimerUI(); setControls();
+    if (G === "ws") wsRefreshWords();
+    ev("puzzle_open", { source: source || "nav", progress: progressCount(), completed: !!st.done });
+  }
+
+  /* ---------- Keyboard ---------- */
+  document.addEventListener("keydown", e => {
+    if (e.target.closest && e.target.closest("select, input, textarea")) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || !P || loading) return;
+    const k = e.key.toLowerCase();
+    if (k === "h") { hint(); e.preventDefault(); }
+    else if (k === "p") { setPaused(!paused); }
+    else if (k === "[" && P.n > 1) openPuzzle(G, P.n - 1, null, "prev");
+    else if (k === "]" && P.n < GAMES[G].total) openPuzzle(G, P.n + 1, null, "next");
+    else if (G === "ws") {
+      if (k === "escape") { tapStart = null; sel = null; wsDrawSel(); }
+      else if (e.key === "ArrowLeft" && P.n > 1) openPuzzle(G, P.n - 1, null, "prev");
+      else if (e.key === "ArrowRight" && P.n < GAMES[G].total) openPuzzle(G, P.n + 1, null, "next");
+    } else {
+      if (/^[1-9]$/.test(e.key)) { sInput(+e.key); e.preventDefault(); }
+      else if (e.key === "0" || e.key === "Backspace" || e.key === "Delete") { sErase(); e.preventDefault(); }
+      else if (k === "n") setNotes(!notesMode);
+      else if (k === "z") sUndo();
+      else if (k === "escape") { selCell = -1; sDraw(); }
+      else if (e.key.indexOf("Arrow") === 0 && !blocked()) {
+        const i = selCell < 0 ? 40 : selCell, r = rowOf(i), c = colOf(i);
+        const m = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+        selectCell(((r + m[0] + 9) % 9) * 9 + (c + m[1] + 9) % 9); e.preventDefault();
+      }
+    }
+  });
+
+  $("catalogue-link").addEventListener("click", () => ev("catalogue_click"));
+  window.addEventListener("pagehide", () => { if (P) stopTimer(); });
+
+  /* ---------- Start ----------
+     ?s=12 opens Sudoku 12, ?w=5 opens Word Search 5, ?pg=28 opens the first puzzle printed on book
+     page 28, &mode=solution opens with the solution showing, and bare /ws3/ (the QR code on page 3)
+     reopens the last puzzle played. Only links carrying src=qr count as QR visits; src=qr is
+     removed from the address bar once recorded, so a copied or bookmarked link is not counted again. */
+  const q = new URLSearchParams(location.search);
+  let startG = "sudoku", start = parseInt(q.get("s") || "", 10);
+  if (!start) { const w = parseInt(q.get("w") || "", 10); if (w) { startG = "ws"; start = w; } }
+  const pg = parseInt(q.get("pg") || "", 10);
+  if (!start && pg >= 6 && pg <= 125) {
+    if (pg % 2 === 0) { startG = "sudoku"; start = (pg - 6) / 2 * 4 + 1; } else { startG = "ws"; start = (pg - 7) / 2 + 1; }
+  }
+  const deepLink = !!start;
+  const qrEntry = q.get("src") === "qr";
+  if (!start) {
+    const m = (lsGet(STORE + "last") || "").match(/^([sw])(\d+)$/);
+    if (m) { startG = m[1] === "w" ? "ws" : "sudoku"; start = parseInt(m[2], 10); } else start = 1;
+  }
+  if (qrEntry) {
+    track("qr_entry", { book_id: BOOK_ID, game: deepLink ? startG : "none", puzzle_number: deepLink ? start : 0,
+      entry: q.get("pg") ? "page" : (deepLink ? "puzzle" : "book") });
+    try { const u = new URL(location.href); u.searchParams.delete("src"); history.replaceState({}, "", u.toString()); } catch (e) {}
+  }
+  setNotes(false);
+  openPuzzle(startG, start, q.get("mode"), qrEntry ? "qr" : (deepLink ? "link" : "resume"));
+})();
+</script>
+</body>
+</html>
