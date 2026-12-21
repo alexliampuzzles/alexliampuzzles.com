@@ -1502,7 +1502,14 @@
     pm.appendChild(document.createTextNode("Book page " + pageOf(G, P.n) + " · solution" + (G === "sudoku" ? "s" : "") + " on page " + solPageOf(G, P.n)));
     const f = facing(), btn = document.createElement("button");
     btn.type = "button"; btn.id = "btn-facing";
-    btn.textContent = f.g === "ws" ? "Facing page " + f.page + " · " + window.WS3.ws[f.n - 1].t + " →"
+    // The theme name needs the Word Search file. Sudoku never waits for it: until it arrives the link
+    // names the puzzle by number, then the name is filled in.
+    const wsReady = validData("ws");
+    if (f.g === "ws" && !wsReady) {
+      const forN = P.n;
+      loadData("ws").then(() => { if (G === "sudoku" && P && P.n === forN) renderPageInfo(); }).catch(() => {});
+    }
+    btn.textContent = f.g === "ws" ? "Facing page " + f.page + " · " + (wsReady ? window.WS3.ws[f.n - 1].t : "Word Search " + f.n) + " →"
                                    : "← Page " + f.page + " · Sudoku " + f.first + "–" + (f.first + 3);
     btn.title = f.g === "ws" ? "Open Word Search " + f.n + ", on the facing page of the book" : "Open the Sudoku page that faces this puzzle in the book";
     btn.addEventListener("click", () => { if (!loading) { ev("facing_page", { to: pcode(f.g, f.n) }); openPuzzle(f.g, f.n, null, "facing"); } });
@@ -1535,7 +1542,7 @@
     disarmAll();
     loading = true; setControls();
     let data;
-    try { data = await loadData(g); if (g === "sudoku") await loadData("ws"); }
+    try { data = await loadData(g); }
     catch (e) {
       if (id !== loadId) return;
       loading = false; setControls();
