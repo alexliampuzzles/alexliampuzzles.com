@@ -411,6 +411,7 @@
         <div class="pad" id="pad" aria-label="Digits"></div>
         <div class="pad-tools">
           <button id="btn-notes" class="btn" type="button" aria-pressed="false">Notes: off</button>
+          <button id="btn-cands" class="btn" type="button" aria-pressed="false">Candidates: off</button>
           <button id="btn-erase" class="btn" type="button">Erase</button>
           <button id="btn-undo" class="btn" type="button">Undo</button>
         </div>
@@ -480,7 +481,7 @@
         <h2 class="side-heading">How to play</h2>
         <ul class="feature-list">
           <li><span class="feature-bullet"></span><span>Puzzles are numbered as in the book: <b>Sudoku 1&ndash;240</b> and <b>Word Search 1&ndash;60</b>. Pick a type, a level or a number.</span></li>
-          <li><span class="feature-bullet"></span><span><b>Sudoku:</b> tap a cell, then a digit. Turn on <b>Notes</b> to pencil in candidates. Clashing digits turn red.</span></li>
+          <li><span class="feature-bullet"></span><span><b>Sudoku:</b> tap a cell, then a digit. Turn on <b>Notes</b> to pencil in candidates yourself, or <b>Candidates</b> to show every digit that still fits (in Notes mode, tap a digit to cross it out). Clashing digits turn red.</span></li>
           <li><span class="feature-bullet"></span><span><b>Word Search:</b> drag across a word, or tap its first letter and then its last. Spaces and hyphens are left out of the grid.</span></li>
           <li><span class="feature-bullet"></span><span>Your progress is saved in this browser, so you can come back later.</span></li>
           <li><span class="feature-bullet"></span><span>No sign-up and no email address needed.</span></li>
@@ -490,6 +491,7 @@
           <div><span class="key">1&ndash;9</span> &ndash; enter a digit</div>
           <div><span class="key">0 / Del</span> &ndash; erase</div>
           <div><span class="key">N</span> &ndash; notes on/off</div>
+          <div><span class="key">C</span> &ndash; candidates on/off</div>
           <div><span class="key">Arrows</span> &ndash; move (Sudoku)</div>
           <div><span class="key">H</span> &ndash; hint</div>
           <div><span class="key">P</span> &ndash; pause timer</div>
@@ -604,14 +606,14 @@
 
   function key(g, n) { return STORE + pcode(g, n); }
   function freshState(g) {
-    return g === "sudoku" ? { v: "0".repeat(81), n: new Array(81).fill(0), hc: [], h: 0, ms: 0, done: false }
+    return g === "sudoku" ? { v: "0".repeat(81), n: new Array(81).fill(0), x: new Array(81).fill(0), hc: [], h: 0, ms: 0, done: false }
                           : { f: {}, h: {}, ms: 0, done: false };
   }
   function loadState(g, n) {
     let s = null;
     try { s = JSON.parse(lsGet(key(g, n)) || "null"); } catch (e) {}
     if (g === "sudoku") return (s && typeof s.v === "string" && s.v.length === 81 && Array.isArray(s.n) && s.n.length === 81) ?
-      Object.assign({ hc: [], h: 0, ms: 0, done: false }, s) : freshState(g);
+      Object.assign({ hc: [], h: 0, ms: 0, done: false }, s, { x: Array.isArray(s.x) && s.x.length === 81 ? s.x : new Array(81).fill(0) }) : freshState(g);
     return s && s.f ? s : freshState(g);
   }
   function save() { if (P && st) lsSet(key(G, P.n), JSON.stringify(st)); }
@@ -949,7 +951,7 @@
     return out;
   }
 
-  let selCell = -1, notesMode = false, undo = [], sHint = null;
+  let selCell = -1, notesMode = false, undo = [], sHint = null, autoOn = lsGet(STORE + "auto") === "1";
   let sBg, sHl, sTxt;
   function given(i) { return P.g[i] !== "0"; }
   function valAt(i) { return given(i) ? +P.g[i] : +st.v[i]; }
@@ -998,8 +1000,8 @@
         el("text", { x, y, "class": cls }, sTxt).textContent = v[i];
       } else if (showSolution) {
         el("text", { x, y, "class": "s-show" }, sTxt).textContent = P.s[i];
-      } else if (st.n[i]) {
-        bits(st.n[i]).forEach(d => {
+      } else if (marks(v, i)) {
+        bits(marks(v, i)).forEach(d => {
           el("text", { x: colOf(i) + 0.2 + ((d - 1) % 3) * 0.3, y: rowOf(i) + 0.22 + Math.floor((d - 1) / 3) * 0.29, "class": "s-note" }, sTxt).textContent = d;
         });
       }
@@ -1009,6 +1011,10 @@
     $("progress-text").textContent = filled + " / " + empty + " cells filled";
     $("progress-fill").style.width = (100 * filled / empty) + "%";
   }
+  /* Pencil marks shown in a cell: the reader's own notes, or with Candidates on, every digit that
+     still fits (from the digits on the board) minus the ones the reader crossed out in Notes mode. */
+  function candOf(v, i) { let m = 0x3fe; PEERS[i].forEach(j => { if (v[j]) m &= ~(1 << v[j]); }); return m; }
+  function marks(v, i) { return autoOn ? candOf(v, i) & ~st.x[i] : st.n[i]; }
   function sRefreshPad(v) {
     const cnt = new Array(10).fill(0); v.forEach(x => { if (x) cnt[x]++; });
     $("pad").querySelectorAll("button").forEach(b => {
@@ -1016,7 +1022,7 @@
       b.querySelector(".left").textContent = Math.max(0, 9 - cnt[d]) || "";
       b.disabled = loading || showSolution || !P || st.done;
     });
-    ["btn-notes", "btn-erase", "btn-undo"].forEach(id => { $(id).disabled = loading || showSolution || !P || st.done; });
+    ["btn-notes", "btn-cands", "btn-erase", "btn-undo"].forEach(id => { $(id).disabled = loading || showSolution || !P || st.done; });
     $("btn-undo").disabled = $("btn-undo").disabled || !undo.length;
   }
   (function buildPad() {
@@ -1032,7 +1038,7 @@
     if (G !== "sudoku" || blocked()) return;
     selCell = i; sDraw();
   }
-  function snapshot() { undo.push({ v: st.v, n: st.n.slice(), hc: st.hc.slice() }); if (undo.length > 300) undo.shift(); }
+  function snapshot() { undo.push({ v: st.v, n: st.n.slice(), x: st.x.slice(), hc: st.hc.slice() }); if (undo.length > 300) undo.shift(); }
   function setV(i, d) { st.v = st.v.slice(0, i) + d + st.v.slice(i + 1); }
   /* Any change on the board makes an open hint out of date. */
   function boardChanged() {
@@ -1047,7 +1053,7 @@
     if (given(i)) { status("That digit is part of the puzzle and can’t be changed."); return; }
     if (notesMode) {
       if (+st.v[i]) { status("Erase the digit first to write notes in this cell."); return; }
-      snapshot(); st.n[i] ^= (1 << d); boardChanged(); return;
+      snapshot(); if (autoOn) st.x[i] ^= (1 << d); else st.n[i] ^= (1 << d); boardChanged(); return;
     }
     snapshot();
     if (+st.v[i] === d) setV(i, "0");
@@ -1065,7 +1071,7 @@
   }
   function sUndo() {
     if (G !== "sudoku" || blocked() || st.done || !undo.length) return;
-    const u = undo.pop(); st.v = u.v; st.n = u.n; st.hc = u.hc; boardChanged();
+    const u = undo.pop(); st.v = u.v; st.n = u.n; st.x = u.x; st.hc = u.hc; boardChanged();
   }
   function setNotes(on) {
     notesMode = on;
@@ -1073,6 +1079,14 @@
     $("btn-notes").classList.toggle("on", on); $("btn-notes").setAttribute("aria-pressed", on);
   }
   $("btn-notes").addEventListener("click", () => setNotes(!notesMode));
+  function setCands(on, byUser) {
+    autoOn = on; lsSet(STORE + "auto", on ? "1" : "0");
+    $("btn-cands").textContent = "Candidates: " + (on ? "on" : "off");
+    $("btn-cands").classList.toggle("on", on); $("btn-cands").setAttribute("aria-pressed", on);
+    if (byUser) { ev("candidates_toggle", { on }); status(on ? "Candidates on: every digit that still fits is shown. In Notes mode, tap a digit to cross it out." : "Candidates off: your own notes are shown."); }
+    if (G === "sudoku" && P) sDraw();
+  }
+  $("btn-cands").addEventListener("click", () => { if (G === "sudoku" && !blocked()) setCands(!autoOn, true); });
   $("btn-erase").addEventListener("click", sErase);
   $("btn-undo").addEventListener("click", sUndo);
   function sCheckDone() {
@@ -1557,6 +1571,7 @@
       if (/^[1-9]$/.test(e.key)) { sInput(+e.key); e.preventDefault(); }
       else if (e.key === "0" || e.key === "Backspace" || e.key === "Delete") { sErase(); e.preventDefault(); }
       else if (k === "n") setNotes(!notesMode);
+      else if (k === "c" && !blocked()) setCands(!autoOn, true);
       else if (k === "z") sUndo();
       else if (k === "escape") { selCell = -1; sDraw(); }
       else if (e.key.indexOf("Arrow") === 0 && !blocked()) {
@@ -1593,7 +1608,7 @@
       entry: q.get("pg") ? "page" : (deepLink ? "puzzle" : "book") });
     try { const u = new URL(location.href); u.searchParams.delete("src"); history.replaceState({}, "", u.toString()); } catch (e) {}
   }
-  setNotes(false);
+  setNotes(false); setCands(autoOn, false);
   openPuzzle(startG, start, q.get("mode"), qrEntry ? "qr" : (deepLink ? "link" : "resume"));
 })();
 </script>
