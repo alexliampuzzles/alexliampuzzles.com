@@ -282,6 +282,8 @@
     .blanks span.gap { border-bottom-color: transparent; width: 0.6rem; }
     .blanks span.got { color: var(--accent); border-bottom-color: var(--accent); }
     .blanks.done span { color: #22c55e; border-bottom-color: #22c55e; }
+    .blanks.sol span { color: #ef4444; border-bottom-color: #ef4444; }
+    .blanks.sol span.gap, .blanks.done span.gap { border-bottom-color: transparent; }
     .word.target-m { outline: 1px solid var(--accent); }
 
     /* ---------- Sudoku board ---------- */
@@ -748,8 +750,9 @@
     $("progress-text").textContent = n + " / " + WORDS + " found" + (MI in st.f ? " · Mystery Word found" : "");
     $("progress-fill").style.width = (100 * (n + (MI in st.f ? 1 : 0)) / (WORDS + 1)) + "%";
     // Mystery Word blanks: the letters appear once it is found; hint step 1 shows the first letter.
-    const pr = display(P.m), found = MI in st.f, first = (st.h[MI] || 0) >= 1;
-    const bl = $("blanks"); bl.innerHTML = ""; bl.classList.toggle("done", found);
+    // In solution mode the answer is spelled out, as in the printed answer key; "Back to my puzzle" restores the blanks.
+    const pr = display(P.m), found = (MI in st.f) || showSolution, first = (st.h[MI] || 0) >= 1;
+    const bl = $("blanks"); bl.innerHTML = ""; bl.classList.toggle("done", MI in st.f); bl.classList.toggle("sol", showSolution && !(MI in st.f));
     let k = 0;
     for (const ch of pr) {
       const s = document.createElement("span");
@@ -757,7 +760,7 @@
       else { s.textContent = (found || (first && k === 0)) ? ch : ""; if (!found && first && k === 0) s.className = "got"; k++; }
       bl.appendChild(s);
     }
-    bl.setAttribute("aria-label", found ? "Mystery Word: " + pr : "Mystery Word, " + P.m[0].length + " letters" + (first ? ", starts with " + P.m[0][0] : ""));
+    bl.setAttribute("aria-label", found ? "Mystery Word" + (showSolution && !(MI in st.f) ? " (solution)" : "") + ": " + pr : "Mystery Word, " + P.m[0].length + " letters" + (first ? ", starts with " + P.m[0][0] : ""));
     $("btn-mystery-hint").disabled = found || showSolution || loading;
     $("btn-mystery-hint").textContent = target === MI ? "Next Mystery Word hint" : "Mystery Word hint";
   }
@@ -922,7 +925,7 @@
     $("btn-hint-more").style.display = step >= 3 ? "none" : "";
   }
   function hideHintPanel() { hintShown = -1; sHint = null; $("hint-panel").classList.remove("show"); }
-  $("btn-mystery-hint").addEventListener("click", () => { if (G === "ws" && !blocked() && !st.done) wsHint(true); });
+  $("btn-mystery-hint").addEventListener("click", () => { if (G === "ws" && P && !loading && !showSolution && !st.done) { if (paused) setPaused(false); wsHint(true); } });
 
   /* =====================================================================
      SUDOKU
@@ -1292,7 +1295,10 @@
     if (G === "sudoku") sHintAction(); else wsHint(false);
   }
   $("btn-hint").addEventListener("click", hint);
-  $("btn-hint-more").addEventListener("click", () => { if (G === "ws" && target === MI) wsHint(true); else hint(); });
+  $("btn-hint-more").addEventListener("click", () => {
+    if (G === "ws" && target === MI) { if (!P || loading || showSolution || st.done) return; if (paused) setPaused(false); wsHint(true); }   // resume first, like Hint
+    else hint();
+  });
   $("btn-hint-close").addEventListener("click", () => {
     if (G === "ws") { target = -1; hideHintPanel(); wsRefreshWords(); wsDrawHint(); } else { hideHintPanel(); sDraw(); }
   });
@@ -1483,8 +1489,24 @@
       history.replaceState({}, "", u.toString());
     } catch (e) {}
   }
+  /* The puzzle on the facing page of the book: Sudoku page p faces Word Search page p + 1. */
+  function facing() {
+    if (G === "sudoku") { const w = Math.floor((P.n - 1) / 4) + 1; return { g: "ws", n: w, page: pageOf("ws", w) }; }
+    const a = 4 * (P.n - 1) + 1;
+    let n = a;                                   // the first unfinished Sudoku on that page, else the first one
+    for (let k = a; k < a + 4; k++) { let d = false; try { const v = JSON.parse(lsGet(key("sudoku", k)) || "null"); d = !!(v && v.done); } catch (e) {} if (!d) { n = k; break; } }
+    return { g: "sudoku", n, page: pageOf("sudoku", a), first: a };
+  }
   function renderPageInfo() {
-    $("page-mates").textContent = "Book page " + pageOf(G, P.n) + " · solution" + (G === "sudoku" ? "s" : "") + " on page " + solPageOf(G, P.n);
+    const pm = $("page-mates"); pm.innerHTML = "";
+    pm.appendChild(document.createTextNode("Book page " + pageOf(G, P.n) + " · solution" + (G === "sudoku" ? "s" : "") + " on page " + solPageOf(G, P.n)));
+    const f = facing(), btn = document.createElement("button");
+    btn.type = "button"; btn.id = "btn-facing";
+    btn.textContent = f.g === "ws" ? "Facing page " + f.page + " · " + window.WS3.ws[f.n - 1].t + " →"
+                                   : "← Page " + f.page + " · Sudoku " + f.first + "–" + (f.first + 3);
+    btn.title = f.g === "ws" ? "Open Word Search " + f.n + ", on the facing page of the book" : "Open the Sudoku page that faces this puzzle in the book";
+    btn.addEventListener("click", () => { if (!loading) { ev("facing_page", { to: pcode(f.g, f.n) }); openPuzzle(f.g, f.n, null, "facing"); } });
+    pm.appendChild(btn);
   }
 
   const NAV_CONTROLS = () => [selectEl, $("btn-prev"), $("btn-next"), ...document.querySelectorAll(".level-switch button, .level3 button")];
@@ -1513,7 +1535,7 @@
     disarmAll();
     loading = true; setControls();
     let data;
-    try { data = await loadData(g); }
+    try { data = await loadData(g); if (g === "sudoku") await loadData("ws"); }
     catch (e) {
       if (id !== loadId) return;
       loading = false; setControls();
