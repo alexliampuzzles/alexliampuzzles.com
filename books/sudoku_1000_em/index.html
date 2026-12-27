@@ -4470,7 +4470,17 @@ const HintEngine = (function () {
   const progressKey = () =>
     "sudokuProgress:" + BOOK_ID + ":" + (loadedLevel || currentLevel) + ":" +
     (loadedNumber || currentPuzzleNumber);
+  /* A verdict describes the grid as it was when Check was pressed. Once the
+     reader changes a digit or a pencil mark, or undoes one, it may no longer
+     be true, so it is cleared and Check can be pressed again. */
+  function invalidateCheckVerdict() {
+    if (!statusFromCheck) return;
+    setStatus("");
+    if (!currentHint) boardEl.querySelectorAll(".cell.hint-eliminate")
+      .forEach(c => c.classList.remove("hint-eliminate"));
+  }
   function saveProgress() {
+    invalidateCheckVerdict();
     if (revealingSolution || currentMode === "solution" || !currentPuzzle) return;
     try { localStorage.setItem(progressKey(), snapshot()); } catch (e) { /* private mode */ }
   }
@@ -4737,7 +4747,11 @@ const HintEngine = (function () {
      Hint UI
      ===================================================================== */
   const statusLineDeck = document.getElementById("status-line-deck");
+  /* True while the message on screen is Check Grid's verdict. Any other
+     message replaces it and clears the flag. */
+  let statusFromCheck = false;
   function setStatus(msg, kind) {
+    statusFromCheck = false;
     [statusLine, statusLineDeck].forEach(el => {
       if (!el) return;
       el.textContent = msg || "";
@@ -4879,6 +4893,7 @@ const HintEngine = (function () {
   }
 
   function renderHint() {
+    statusFromCheck = false;
     const h = currentHint;
     if (!h) return;
     hintTechEl.textContent = hintLevel >= 2 ? h.tech : "Hint";
@@ -5331,6 +5346,10 @@ const HintEngine = (function () {
   }
 
   function checkGrid() {
+    runCheckGrid();
+    statusFromCheck = !!statusLine.textContent;
+  }
+  function runCheckGrid() {
     if (!currentPuzzle) return;
     markCompanionUsed("check_grid");
     clearHint();
@@ -5567,8 +5586,14 @@ const HintEngine = (function () {
   selectEl.addEventListener("keydown", e => {
     if (e.key === "Enter") { e.preventDefault(); selectEl.blur(); }
     else if (e.key === "Escape") { selectEl.value = String(currentPuzzleNumber); selectEl.blur(); }
-    else if (e.key === "ArrowUp") { e.preventDefault(); goToPuzzle(currentPuzzleNumber + 1); }
-    else if (e.key === "ArrowDown") { e.preventDefault(); goToPuzzle(currentPuzzleNumber - 1); }
+    else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+      e.preventDefault();
+      /* Step from what is typed (100, then up = 101), not from the puzzle on
+         screen; fall back to that only when the box is empty. */
+      const typed = parseInt(selectEl.value, 10);
+      const base = isFinite(typed) ? Math.min(BOOK_COUNT, Math.max(1, typed)) : currentPuzzleNumber;
+      goToPuzzle(base + (e.key === "ArrowUp" ? 1 : -1));
+    }
   });
   /* Blur covers Enter, the phone keyboard's Go/Done, and tapping elsewhere. */
   selectEl.addEventListener("blur", () => goToPuzzle(parseInt(selectEl.value, 10)));
