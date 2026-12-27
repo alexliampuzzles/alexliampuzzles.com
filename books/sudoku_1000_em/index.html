@@ -19,7 +19,7 @@
   <meta property="og:title" content="1000+ Sudoku Easy to Medium &ndash; Official Companion Page">
   <meta property="og:description" content="Play, check and get hints for all 1,008 puzzles from the Easy to Medium Sudoku book.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://www.alexliampuzzles.com/books/sudoku_1008_em/">
+  <meta property="og:url" content="https://www.alexliampuzzles.com/books/sudoku_1000_em/">
   <meta property="og:image" content="https://www.alexliampuzzles.com/assets/social-onlineplay-preview.png">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -27,7 +27,7 @@
   <meta name="twitter:description" content="Companion page with online play, mistake checking and graduated hints.">
   <meta name="twitter:image" content="https://www.alexliampuzzles.com/assets/social-onlineplay-preview.png">
 
-  <link rel="canonical" href="https://www.alexliampuzzles.com/books/sudoku_1008_em/">
+  <link rel="canonical" href="https://www.alexliampuzzles.com/books/sudoku_1000_em/">
 
   <script type="application/ld+json">
   {
@@ -38,7 +38,7 @@
     "genre": "Puzzle",
     "applicationCategory": "Game",
     "operatingSystem": "All",
-    "url": "https://www.alexliampuzzles.com/books/sudoku_1008_em/"
+    "url": "https://www.alexliampuzzles.com/books/sudoku_1000_em/"
   }
   </script>
 
@@ -2059,7 +2059,10 @@
          never drift apart. Scales with the viewport as the card narrows. */
       --deck-fs: clamp(0.85rem, 2.5vw, 1.15rem);
       display: grid;
-      grid-template-columns: 3fr 2fr;
+      /* The picker is compact now (arrows, "#", a three-digit box), so it takes
+         its own width and the puzzle label gets the rest. 3fr/2fr left the
+         label ~40px short between 880 and 1024px. */
+      grid-template-columns: minmax(0, 1fr) auto;
       gap: 0.55rem;
       align-items: stretch;
     }
@@ -2077,7 +2080,42 @@
        monospace face reading as the bigger of the two. */
     .deck-row.wide > #puzzle-display { font-weight: 600; letter-spacing: 0.02em; }
     .deck-row.wide .inline-select-label { font-size: inherit; letter-spacing: 0.1em; }
-    .deck-row.wide #puzzle-selection select { font-size: inherit; font-weight: 700; }
+    /* Puzzle picker: a number box instead of a 504-row dropdown, so #323 is
+       three keystrokes rather than a long scroll, plus one-step arrows. */
+    #puzzle-selection { gap: 0.45rem; }
+    #puzzle-selection input {
+      width: 3.4ch; font: inherit; font-weight: 700; text-align: center;
+      color: inherit; background: transparent; border: none;
+      border-bottom: 1px solid var(--border-subtle); border-radius: 0;
+      padding: 0 0.1rem; outline: none;
+    }
+    #puzzle-selection input:focus { border-bottom-color: var(--accent); }
+    .step-btn {
+      flex: 0 0 auto; width: 1.75em; height: 1.75em; padding: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 999px; border: 1px solid var(--border-subtle);
+      background: transparent; color: var(--accent);
+      font-size: 1.1em; line-height: 1; cursor: pointer;
+    }
+    .step-btn:hover:not(:disabled) { border-color: var(--accent); }
+    .step-btn:disabled { opacity: 0.3; cursor: default; }
+    /* Side by side with the puzzle label there is no room for the word; the
+       label beside it already says "Puzzle 174", so "#" alone reads clearly.
+       Below 560px the picker gets its own full-width row and the word returns. */
+    @media (min-width: 561px) { .picker-word { display: none; } }
+    /* 881-1100px: two-column layout with a narrow board card, so the label and
+       picker don't fit side by side. Stack them, as on phones. */
+    @media (min-width: 881px) and (max-width: 1100px) {
+      .deck-row.wide { grid-template-columns: minmax(0, 1fr); }
+      .picker-word { display: inline; }
+    }
+    .deck-note { margin: -0.1rem 0 0; font-size: 0.8rem; line-height: 1.45; text-align: center; color: var(--text-muted); }
+    .deck-note b { color: var(--text); font-weight: 600; }
+    .status-deck { display: none; margin-top: 0; text-align: center; }
+    @media (max-width: 880px) {
+      .status-deck { display: block; }
+      .status-deck:empty { display: none; }
+    }
 
     /* Three equal columns, so Check Grid is exactly the size of Solve Puzzle. */
     .deck-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.55rem; }
@@ -2381,10 +2419,15 @@
               <span id="puzzle-display-dots" class="effort-dots" title="Solving effort within this level &mdash; the same five dots as in the book"></span>
             </div>
             <div id="puzzle-selection" class="puzzle-selection framed-display">
-              <label for="puzzle-select" class="inline-select-label">Puzzle #</label>
-              <select id="puzzle-select"></select>
+              <button type="button" id="btn-prev-puzzle" class="step-btn" aria-label="Previous puzzle">&lsaquo;</button>
+              <label for="puzzle-select" class="inline-select-label"><span class="picker-word">Puzzle </span>#</label>
+              <input id="puzzle-select" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3"
+                     autocomplete="off" enterkeyhint="go" title="Type a puzzle number from 1 to 504">
+              <button type="button" id="btn-next-puzzle" class="step-btn" aria-label="Next puzzle">&rsaquo;</button>
             </div>
           </div>
+
+          <p class="deck-note">Solving in the book? Enter the digits you&rsquo;ve already filled in, then tap <b>Hint</b> for your next step.</p>
 
           <div class="deck-row deck-actions">
             <button id="btn-play" class="btn btn-outline pill" type="button" aria-label="Solve puzzle">
@@ -2394,6 +2437,10 @@
             <button id="btn-check-grid" class="btn btn-outline pill" type="button" aria-label="Check grid">
               <span class="lbl-full">Check Grid</span><span class="lbl-short">Check</span></button>
           </div>
+
+          <!-- Phones: the side card with the main status line sits below the board
+               and the number pad, so Check Grid's verdict is repeated here. -->
+          <div id="status-line-deck" class="status-line status-deck"></div>
 
           <div class="deck-row centre">
             <label class="helper-pill">
@@ -4689,10 +4736,15 @@ const HintEngine = (function () {
   /* =====================================================================
      Hint UI
      ===================================================================== */
+  const statusLineDeck = document.getElementById("status-line-deck");
   function setStatus(msg, kind) {
-    statusLine.textContent = msg || "";
-    statusLine.classList.remove("good", "bad");
-    if (kind) statusLine.classList.add(kind);
+    [statusLine, statusLineDeck].forEach(el => {
+      if (!el) return;
+      el.textContent = msg || "";
+      el.classList.remove("good", "bad");
+      if (kind) el.classList.add(kind);
+    });
+    if (msg) announce(msg);
   }
   function clearHintHighlights() {
     boardEl.querySelectorAll(".cell").forEach(c =>
@@ -5357,13 +5409,18 @@ const HintEngine = (function () {
   const LEVEL_LABELS = { easy: "Easy", medium: "Medium", hard: "Hard", expert: "Expert" };
   const levelLabel = l => LEVEL_LABELS[l] || "Easy";
 
+  const btnPrevPuzzle = document.getElementById("btn-prev-puzzle");
+  const btnNextPuzzle = document.getElementById("btn-next-puzzle");
   function fillSelector() {
-    selectEl.innerHTML = "";
-    for (let i = 1; i <= BOOK_COUNT; i++) {
-      const o = document.createElement("option");
-      o.value = String(i); o.textContent = String(i);
-      selectEl.appendChild(o);
-    }
+    selectEl.placeholder = "1\u2013" + BOOK_COUNT;
+    selectEl.setAttribute("aria-label", "Puzzle number, 1 to " + BOOK_COUNT);
+  }
+  /* Keeps the box, the arrows and the puzzle actually loaded in step. Called
+     from updatePuzzleDisplay, so every path that changes the puzzle syncs it. */
+  function syncPicker(n) {
+    if (document.activeElement !== selectEl) selectEl.value = String(n);
+    if (btnPrevPuzzle) btnPrevPuzzle.disabled = n <= 1;
+    if (btnNextPuzzle) btnNextPuzzle.disabled = n >= BOOK_COUNT;
   }
   /* Printed-book rating: positional fifths of the level, which is sorted by
      solving effort. Must stay identical to the layout script's formula. */
@@ -5371,6 +5428,7 @@ const HintEngine = (function () {
   const puzzleDisplayDotsEl = document.getElementById("puzzle-display-dots");
   function updatePuzzleDisplay(n) {
     puzzleDisplayNumEl.textContent = String(n).padStart(3, "0");
+    syncPicker(n);
     puzzleDisplayLevelEl.textContent = levelLabel(currentLevel);
     if (puzzleDisplayDotsEl) {
       const r = effortRating(n);
@@ -5469,7 +5527,7 @@ const HintEngine = (function () {
     /* setQueryParams reads currentPuzzleNumber, which loadPuzzleByNumber sets.
        Writing the URL first left a stale n= behind, so a bookmarked or shared
        link pointed at the previous puzzle. */
-    await loadPuzzleByNumber(parseInt(selectEl.value, 10), currentMode);
+    await loadPuzzleByNumber(currentPuzzleNumber, currentMode);
     setQueryParams();
   }));
 
@@ -5477,7 +5535,7 @@ const HintEngine = (function () {
     currentMode = "play";
     btnPlay.classList.add("btn-solution-active");
     btnShowSolution.classList.remove("btn-solution-active");
-    await loadPuzzleByNumber(parseInt(selectEl.value, 10), currentMode);
+    await loadPuzzleByNumber(currentPuzzleNumber, currentMode);
     setQueryParams();
   });
   btnShowSolution.addEventListener("click", async () => {
@@ -5487,13 +5545,35 @@ const HintEngine = (function () {
     currentMode = "solution";
     btnShowSolution.classList.add("btn-solution-active");
     btnPlay.classList.remove("btn-solution-active");
-    await loadPuzzleByNumber(parseInt(selectEl.value, 10), currentMode);
+    await loadPuzzleByNumber(currentPuzzleNumber, currentMode);
     setQueryParams();
   });
-  selectEl.addEventListener("change", async () => {
-    await loadPuzzleByNumber(parseInt(selectEl.value, 10), currentMode);
+  async function goToPuzzle(n) {
+    if (!isFinite(n)) { selectEl.value = String(currentPuzzleNumber); return; }
+    n = Math.min(BOOK_COUNT, Math.max(1, n));
+    selectEl.value = String(n);
+    if (n === currentPuzzleNumber && loadedNumber === n && loadedLevel === currentLevel) {
+      syncPicker(n); return;
+    }
+    await loadPuzzleByNumber(n, currentMode);
     setQueryParams();
+  }
+  selectEl.addEventListener("focus", () => selectEl.select());
+  /* Digits only; anything else typed or pasted is dropped. */
+  selectEl.addEventListener("input", () => {
+    const d = selectEl.value.replace(/\D/g, "").slice(0, 3);
+    if (d !== selectEl.value) selectEl.value = d;
   });
+  selectEl.addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); selectEl.blur(); }
+    else if (e.key === "Escape") { selectEl.value = String(currentPuzzleNumber); selectEl.blur(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); goToPuzzle(currentPuzzleNumber + 1); }
+    else if (e.key === "ArrowDown") { e.preventDefault(); goToPuzzle(currentPuzzleNumber - 1); }
+  });
+  /* Blur covers Enter, the phone keyboard's Go/Done, and tapping elsewhere. */
+  selectEl.addEventListener("blur", () => goToPuzzle(parseInt(selectEl.value, 10)));
+  if (btnPrevPuzzle) btnPrevPuzzle.addEventListener("click", () => goToPuzzle(currentPuzzleNumber - 1));
+  if (btnNextPuzzle) btnNextPuzzle.addEventListener("click", () => goToPuzzle(currentPuzzleNumber + 1));
 
   /* The only genuinely destructive action on the page, so it is the only one
      that asks. Solve Puzzle and Show Solution no longer throw work away. */
@@ -5538,8 +5618,8 @@ const HintEngine = (function () {
   currentLevel = init.level;
   currentMode = init.mode;
   levelButtons.forEach(b => b.classList.toggle("active", b.dataset.level === currentLevel));
-  selectEl.value = String(Math.min(BOOK_COUNT, Math.max(1, init.n)));
-  currentPuzzleNumber = parseInt(selectEl.value, 10);
+  currentPuzzleNumber = Math.min(BOOK_COUNT, Math.max(1, isFinite(init.n) ? init.n : 1));
+  selectEl.value = String(currentPuzzleNumber);
   updatePuzzleDisplay(currentPuzzleNumber);
   /* Set BOTH, don't just add to one. The active class used to be hard-coded on
      Solve in the markup, so opening a ?mode=solution link left it there and lit
