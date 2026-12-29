@@ -11,14 +11,14 @@
   </script>
 
   <meta charset="UTF-8">
-  <title>Sudoku Puzzle Books — Full Catalogue | Alex Liam Puzzles</title>
+  <title>Sudoku &amp; Word Search Puzzle Books — Full Catalogue | Alex Liam Puzzles</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description"
-        content="Every Alex Liam sudoku book in one place: full-size and compact editions, large print for seniors, and difficulty ranges from Easy to Extreme. Every puzzle solver-verified.">
+        content="Every Alex Liam puzzle book in one place: sudoku from Easy to Extreme plus large print word search, in full-size and compact editions. Every sudoku solver-verified.">
   <link rel="canonical" href="https://www.alexliampuzzles.com/catalogue/">
 
-  <meta property="og:title" content="Sudoku Puzzle Books — Full Catalogue | Alex Liam Puzzles">
-  <meta property="og:description" content="Every Alex Liam sudoku book in one place, with verified difficulty ranges from Easy to Extreme.">
+  <meta property="og:title" content="Sudoku &amp; Word Search Puzzle Books — Full Catalogue | Alex Liam Puzzles">
+  <meta property="og:description" content="Every Alex Liam puzzle book in one place: sudoku with verified difficulty from Easy to Extreme, plus large print word search.">
   <meta property="og:url" content="https://www.alexliampuzzles.com/catalogue/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://www.alexliampuzzles.com/assets/social-main-preview.png">
@@ -109,6 +109,7 @@
     .tier:hover { background: #e0e7ff; color: #3730a3; }
     .tier.relaxed { background: #ecfdf5; color: #047857; }
     .tier.print { background: #fff7ed; color: #b45309; }
+    .tier.ws { background: #fdf2f8; color: #9d174d; }
     .specs { font-size: 0.83rem; color: var(--text-muted); line-height: 1.5; margin-top: auto; }
     .buy { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
       padding: 0.5rem 1rem; border-radius: 999px; border: 2px solid var(--accent-btn);
@@ -185,9 +186,10 @@
   <main>
     <section class="intro">
       <h1>The full catalogue</h1>
-      <p>Every book below is generated and graded by the same solver: one unique solution, reachable by logic,
+      <p>Every sudoku below is generated and graded by the same solver: one unique solution, reachable by logic,
          never by guessing. Difficulty is measured by the techniques a puzzle actually needs — you can read
-         exactly what each level means in the <a href="/sudoku-techniques/">techniques guide</a>.</p>
+         exactly what each level means in the <a href="/sudoku-techniques/">techniques guide</a>.
+         The word search titles are listed here too; they have themes rather than difficulty levels.</p>
     </section>
 
     <section class="panel">
@@ -203,6 +205,12 @@
     </section>
 
     <section class="controls">
+      <div class="filter-row">
+        <span class="filter-label">Type</span>
+        <button class="chip" data-filter="type" data-value="all" aria-pressed="true">All</button>
+        <button class="chip" data-filter="type" data-value="sudoku">Sudoku</button>
+        <button class="chip" data-filter="type" data-value="wordsearch">Word search</button>
+      </div>
       <div class="filter-row">
         <span class="filter-label">Format</span>
         <button class="chip" data-filter="format" data-value="all" aria-pressed="true">All</button>
@@ -250,13 +258,14 @@
       <p>A puzzle's level is the <em>cheapest</em> set of techniques that solves it, not whichever pattern happens
          to be noticed first. Easy needs scanning and singles; Medium adds locked candidates and pairs; Hard adds
          triples; Expert adds the fish, single-digit and wing patterns; Extreme forces several different advanced
-         patterns in the same grid. Books marked <em>relaxed pace</em> follow the gentler mass-market scale instead.</p>
+         patterns in the same grid. Books marked <em>relaxed pace</em> follow the gentler mass-market scale instead.
+         Word search books carry no difficulty level — pick those by theme and print size.</p>
       <p style="margin-bottom:0"><a href="/sudoku-techniques/">Read the full techniques guide →</a></p>
     </section>
 
     <section class="panel">
       <h2>The Sudoku Challenge Series</h2>
-      <p>Most of the books above belong to one series on Amazon, which lists every volume on a single page.</p>
+      <p>Many of the sudoku books above belong to one series on Amazon, which lists every volume on a single page.</p>
       <p style="margin-bottom:0">
         <a id="series-link" href="https://www.amazon.com/dp/B0DJ6S2S8F?binding=paperback&amp;ref=dbs_dp_rwt_sb_pc_tpbk"
            target="_blank" rel="noopener noreferrer">Browse the whole series on Amazon →</a>
@@ -278,20 +287,27 @@
    puzzles: leave as null when the count is not stated on the cover
    ------------------------------------------------------------------ */
 const BOOKS = [
-  { asin:"B0HJFJ3417", title:"800 Sudoku · Easy to Expert",            trim:"8.5x11", pages:243, puzzles:800,  tiers:["easy","medium","hard","expert"], largePrint:true, rank:1 },
-  { asin:"B0HCVTYQKZ", title:"2027 Sudoku · Easy to Medium",           trim:"8.5x11", pages:123, puzzles:400,  tiers:["easy","medium"],                 largePrint:true, rank:2 },
-  { asin:"B0HBZ686RP", title:"2027 Sudoku · Hard to Expert",           trim:"8.5x11", pages:123, puzzles:400,  tiers:["hard","expert"],                 largePrint:true, rank:3 },
-  { asin:"B0G3VRZP4V", title:"1800 Sudoku · Easy to Expert",            trim:"8.5x11", pages:208, puzzles:1800, tiers:["easy","medium","hard","expert"], rank:4 },
-  { asin:"B0GRQ3YTBG", title:"1000+ Sudoku Compact · Easy to Medium",   trim:"6x9",    pages:171, puzzles:1000, tiers:["easy","medium"], relaxed:true, rank:5 },
-  { asin:"B0GSQDLX6R", title:"1000+ Sudoku Compact · Hard to Expert",   trim:"6x9",    pages:171, puzzles:1000, tiers:["hard","expert"],                 rank:6 },
-  { asin:"B0GSFHH1VS", title:"1000+ Sudoku Compact · Easy to Expert",   trim:"6x9",    pages:171, puzzles:1000, tiers:["easy","medium","hard","expert"], relaxed:true, rank:7 },
-  { asin:"B0GF7L2MJZ", title:"1200+ Sudoku · Easy to Hard",             trim:"8.5x11", pages:173, puzzles:1200, tiers:["easy","medium","hard"], relaxed:true, rank:8 },
-  { asin:"B0H4DBYL27", title:"The 2027 Sudoku Challenge",               trim:"8.5x11", pages:123, puzzles:400,  tiers:["easy","medium","hard","expert"], largePrint:true, rank:9 },
-  { asin:"B0GD6L4Q3V", title:"Easy Sudoku · Large Print for Seniors",   trim:"8.5x11", pages:143, puzzles:120,  tiers:["easy"], largePrint:true, rank:10 },
-  { asin:"B0HGZ2M9ZR", title:"Extreme Sudoku",                          trim:"8.5x11", pages:192, puzzles:180,  tiers:["extreme"], largePrint:true,      rank:11 },
-  { asin:"B0GPMTQYT5", title:"2000+ Sudoku · Easy to Hard",             trim:"8.5x11", pages:172, puzzles:2000, tiers:["easy","medium","hard"],          rank:12 },
-  { asin:"B0G2GKK97Y", title:"420 Easy Sudoku · Compact",               trim:"6x9",    pages:108, puzzles:420,  tiers:["easy"],                          rank:13 },
-  { asin:"B0G6KDFKVC", title:"500+ Sudoku Compact · Easy to Hard",      trim:"6x9",    pages:129, puzzles:500,  tiers:["easy","medium","hard"],          rank:14 }
+  { asin:"B0HBZ686RP", title:"2027 Sudoku · Hard to Expert",           type:"sudoku", trim:"8.5x11", pages:123, puzzles:400,  tiers:["hard","expert"],                 largePrint:true, rank:1 },
+  { asin:"B0HCVTYQKZ", title:"2027 Sudoku · Easy to Medium",           type:"sudoku", trim:"8.5x11", pages:123, puzzles:400,  tiers:["easy","medium"],                 largePrint:true, rank:2 },
+  { asin:"B0HJFJ3417", title:"800 Sudoku · Easy to Expert",            type:"sudoku", trim:"8.5x11", pages:243, puzzles:800,  tiers:["easy","medium","hard","expert"], largePrint:true, rank:3 },
+  { asin:"B0G3VRZP4V", title:"1800 Sudoku · Easy to Expert",           type:"sudoku", trim:"8.5x11", pages:208, puzzles:1800, tiers:["easy","medium","hard","expert"], rank:4 },
+  { asin:"B0HY31MBVG", title:"1000+ Sudoku · Easy to Medium",          type:"sudoku", trim:"8.5x11", pages:215, puzzles:1000, tiers:["easy","medium"],                 rank:5 },
+  { asin:"B0HT63W41Z", title:"1000+ Sudoku · Medium to Hard",          type:"sudoku", trim:"8.5x11", pages:215, puzzles:1000, tiers:["medium","hard"],                 rank:6 },
+  { asin:"B0HWL6JLL3", title:"Nostalgic Word Search · Large Print",    type:"wordsearch", trim:"8.5x11", pages:158, puzzles:100, tiers:[], largePrint:true,            rank:7 },
+  { asin:"B0HVRNG8NY", title:"Word Search for Adults · 12,000 Words",  type:"wordsearch", trim:"8.5x11", pages:152, puzzles:300, tiers:[],                             rank:8 },
+  { asin:"B0H4DBYL27", title:"The 2027 Sudoku Challenge",              type:"sudoku", trim:"8.5x11", pages:123, puzzles:400,  tiers:["easy","medium","hard","expert"], largePrint:true, rank:9 },
+  { asin:"B0HGZ2M9ZR", title:"Extreme Sudoku",                         type:"sudoku", trim:"8.5x11", pages:192, puzzles:180,  tiers:["extreme"], largePrint:true,      rank:10 },
+  { asin:"B0GPMTQYT5", title:"2000+ Sudoku · Easy to Hard",            type:"sudoku", trim:"8.5x11", pages:172, puzzles:2000, tiers:["easy","medium","hard"],          rank:11 },
+  { asin:"B0GD6L4Q3V", title:"Easy Sudoku · Large Print for Seniors",  type:"sudoku", trim:"8.5x11", pages:143, puzzles:120,  tiers:["easy"], largePrint:true,         rank:12 },
+  { asin:"B0GF7L2MJZ", title:"1200+ Sudoku · Easy to Hard",            type:"sudoku", trim:"8.5x11", pages:173, puzzles:1200, tiers:["easy","medium","hard"], relaxed:true, rank:13 },
+  { asin:"B0GRQ3YTBG", title:"1000+ Sudoku Compact · Easy to Medium",  type:"sudoku", trim:"6x9",    pages:171, puzzles:1000, tiers:["easy","medium"], relaxed:true,   rank:14 },
+  { asin:"B0GSQDLX6R", title:"1000+ Sudoku Compact · Hard to Expert",  type:"sudoku", trim:"6x9",    pages:171, puzzles:1000, tiers:["hard","expert"],                 rank:15 },
+  { asin:"B0GSFHH1VS", title:"1000+ Sudoku Compact · Easy to Expert",  type:"sudoku", trim:"6x9",    pages:171, puzzles:1000, tiers:["easy","medium","hard","expert"], relaxed:true, rank:16 },
+  { asin:"B0HQP5JXHG", title:"300 Sudoku Compact · Hard Level",        type:"sudoku", trim:"6x9",    pages:178, puzzles:300,  tiers:["hard"], largePrint:true,         rank:17 },
+  { asin:"B0HQVG4JM9", title:"300 Sudoku Compact · Medium Level",      type:"sudoku", trim:"6x9",    pages:178, puzzles:300,  tiers:["medium"], largePrint:true,       rank:18 },
+  { asin:"B0HQX6Y54J", title:"300 Sudoku Compact · Expert Level",      type:"sudoku", trim:"6x9",    pages:178, puzzles:300,  tiers:["expert"], largePrint:true,       rank:19 },
+  { asin:"B0G2GKK97Y", title:"420 Easy Sudoku · Compact",              type:"sudoku", trim:"6x9",    pages:108, puzzles:420,  tiers:["easy"],                          rank:20 },
+  { asin:"B0G6KDFKVC", title:"500+ Sudoku Compact · Easy to Hard",     type:"sudoku", trim:"6x9",    pages:129, puzzles:500,  tiers:["easy","medium","hard"],          rank:21 }
 ];
 
 /* "Browse the whole series" link — the domain follows the store selector below */
@@ -304,7 +320,7 @@ const TIER_LABEL = { easy:"Easy", medium:"Medium", hard:"Hard", expert:"Expert",
 const TIER_ANCHOR = { easy:"#hidden-single", medium:"#pointing", hard:"#naked-triple",
                       expert:"#x-wing", extreme:"#w-wing" };
 
-const state = { format:"all", tier:"all", sort:"recommended" };
+const state = { type:"all", format:"all", tier:"all", sort:"recommended" };
 
 /* ---- store detection: KDP print titles share one ASIN across marketplaces ---- */
 const LOCALE_STORE = { GB:"co.uk", UK:"co.uk", CA:"ca", DE:"de", AT:"de", CH:"de", FR:"fr",
@@ -333,6 +349,7 @@ function card(b) {
   const tiers = b.tiers.map(t =>
     `<a class="tier" href="/sudoku-techniques/${TIER_ANCHOR[t]}">${TIER_LABEL[t]}</a>`).join("");
   const extra =
+    (b.type === "wordsearch" ? `<span class="tier ws">Word search</span>` : "") +
     (b.relaxed ? `<a class="tier relaxed" href="/sudoku-techniques/#tips" title="Gentler mass-market scale">Relaxed pace</a>` : "") +
     (b.largePrint ? `<span class="tier print">Large print</span>` : "");
   const specs = [
@@ -367,6 +384,7 @@ function card(b) {
 function render() {
   const grid = document.getElementById("grid");
   let list = BOOKS.filter(b =>
+    (state.type === "all" || b.type === state.type) &&
     (state.format === "all" || b.trim === state.format) &&
     (state.tier === "all" || (Array.isArray(state.tier)
         ? state.tier.some(t => b.tiers.includes(t))
@@ -397,16 +415,16 @@ document.querySelectorAll(".chip[data-filter]").forEach(btn => {
 
 /* ---- presets ---- */
 const PRESETS = {
-  relaxed:   { format:"all",    tier:"easy",                  sort:"recommended" },
-  challenge: { format:"all",    tier:["expert","extreme"],    sort:"recommended" },
-  print:     { format:"8.5x11", tier:"all",                   sort:"recommended" },
-  travel:    { format:"6x9",    tier:"all",                   sort:"recommended" },
-  most:      { format:"all",    tier:"all",                   sort:"puzzles" }
+  relaxed:   { type:"all", format:"all",    tier:"easy",               sort:"recommended" },
+  challenge: { type:"all", format:"all",    tier:["expert","extreme"], sort:"recommended" },
+  print:     { type:"all", format:"8.5x11", tier:"all",                sort:"recommended" },
+  travel:    { type:"all", format:"6x9",    tier:"all",                sort:"recommended" },
+  most:      { type:"all", format:"all",    tier:"all",                sort:"puzzles" }
 };
 document.querySelectorAll(".chip[data-preset]").forEach(btn => {
   btn.addEventListener("click", () => {
     Object.assign(state, PRESETS[btn.dataset.preset]);
-    ["format", "tier", "sort"].forEach(f => {
+    ["type", "format", "tier", "sort"].forEach(f => {
       const v = state[f];
       document.querySelectorAll(`.chip[data-filter="${f}"]`).forEach(o =>
         o.setAttribute("aria-pressed", String(Array.isArray(v)
